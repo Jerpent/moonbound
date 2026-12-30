@@ -38,16 +38,18 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 #dock { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; gap: 8px; align-items: center; justify-content: center; z-index: 3; flex-wrap: wrap; } .lead, .chip { background: rgba(251, 248, 238, .94); border-radius: 10px; padding: 7px 12px; font-weight: 700; } .chip.now { background: var(--night); color: #fff; } .chip button { border: 0; background: none; padding: 0 0 0 8px; opacity: .75; }
 .chip.now { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; min-width: 330px; padding: 10px 12px 13px 14px; } .chip.now > * { position: relative; } .chip.now .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #f0b43c; transform-origin: left; transform: scaleX(0); } .chip.now::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255, 255, 255, .2); } .chip.now .what { flex: 1; } .chip.now .left { font-variant-numeric: tabular-nums; font-size: 13px; opacity: .9; white-space: nowrap; }
 #zoom { position: absolute; right: 14px; bottom: 74px; display: grid; gap: 6px; z-index: 2; } #zoom button { width: 40px; height: 40px; border: 0; border-radius: 12px; background: var(--paper); font-weight: 800; font-size: 18px; box-shadow: 0 2px 8px rgba(24, 40, 32, .25); }
-#bag { display: flex; gap: 6px; background: rgba(251, 248, 238, .92); color: var(--ink); text-shadow: none; border-radius: 10px; padding: 6px 11px; min-height: 36px; align-items: center; } #bag span { font-size: 18px; } #bag b { font-size: 13px; margin-left: 1px; }
-#side { position: absolute; right: 14px; top: 12px; width: 290px; max-height: calc(100% - 100px); overflow-y: auto; padding: 14px 16px; z-index: 5; } .tr { display: grid; grid-template-columns: 58px 1fr 22px 28px; gap: 8px; align-items: center; margin-top: 7px; } .tr b { color: var(--c); } .bar { height: 7px; border-radius: 4px; background: #e6e5d3; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--c); } .num { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; } .day { color: var(--soft); font-size: 13px; }
-#side h3 { font-size: 15px; margin: 16px 0 2px; } #keeps { list-style: none; padding: 0; margin: 0; } #keeps li { display: flex; gap: 9px; margin-top: 8px; } #keeps b, #keeps small { display: block; } #side small { color: var(--soft); } #reset, #nightBtn { margin-top: 8px; width: 100%; } #nightBtn { margin-top: 16px; }
+#bag { display: flex; gap: 6px; background: rgba(251, 248, 238, .92); color: var(--ink); text-shadow: none; border-radius: 10px; padding: 6px 11px; min-height: 36px; align-items: center; } #bag span { display: inline-flex; align-items: center; gap: 3px; font-size: 18px; line-height: 1; } #bag b, #bag small { font-size: 13px; line-height: 1; }
+.tr { display: grid; grid-template-columns: 58px 1fr 22px 28px; gap: 8px; align-items: center; margin-top: 7px; } .tr b { color: var(--c); } .bar { height: 7px; border-radius: 4px; background: #e6e5d3; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--c); } .num { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; } .day { color: var(--soft); font-size: 13px; }
+#keeps { list-style: none; padding: 0; margin: 0; } #keeps li { display: flex; gap: 9px; margin-top: 8px; } #keeps b, #keeps small { display: block; } 
 #routes { position: absolute; left: 50%; transform: translateX(-50%); bottom: 66px; width: min(420px, calc(100% - 28px)); max-height: 64%; overflow-y: auto; padding: 14px 16px; z-index: 6; } #routes > p { color: var(--soft); } .r { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 11px; display: grid; gap: 7px; justify-items: start; } .r .row { display: flex; gap: 6px; } .r input:not([type]) { width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 6px 10px; font-weight: 800; } .r ol { margin: 0; padding: 0; list-style: none; width: 100%; } .r li { display: flex; gap: 6px; align-items: center; padding: 4px 0; } .r li span { flex: 1; } .r li button { border: 1px solid var(--line); background: #fff; border-radius: 7px; width: 28px; height: 28px; }
 #planner { position: absolute; right: 14px; top: 12px; bottom: 14px; width: 400px; z-index: 6; padding: 14px 0 0; display: flex; flex-direction: column; overflow: hidden; } #planner > header, .pl-lead { padding: 0 16px; } .pl-lead { color: var(--soft); font-size: 13px; margin-bottom: 8px; } #planner button:disabled { opacity: .4; cursor: default; }
 #planner ol { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0 12px 8px; border-top: 1px solid var(--line); overscroll-behavior: contain; } #planner footer { border-top: 1px solid var(--line); padding: 10px 16px 14px; display: grid; gap: 8px; background: #f5f1e2; border-radius: 0 0 14px 14px; } #planner .row { display: flex; gap: 8px; }
 .pl-row { display: grid; grid-template-columns: 18px 22px 1fr auto; gap: 2px 6px; align-items: start; padding: 8px 2px; border-bottom: 1px solid var(--line); position: relative; } .pl-row.drag { opacity: .4; } .pl-row.over { box-shadow: 0 -3px 0 #f0b43c; } .pl-row.under { box-shadow: 0 3px 0 #f0b43c; }
 .grip { border: 0; background: none; padding: 0; color: #93a08f; cursor: grab; font-size: 16px; line-height: 22px; touch-action: none; } .mk { width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: #dcebc9; color: #2f6b4a; } .part .mk { background: #fbe7b8; color: #6b4a1a; } .skip .mk, .over .mk { background: #f3dccb; color: #7a3d17; } .moon .mk, .none .mk { background: #e2daf3; } .unsure .mk { background: #e6e5d3; color: var(--soft); }
 .pl-t b { display: block; line-height: 1.3; } .pl-t em { font-style: normal; font-size: 13px; color: var(--soft); } .pl-n { display: flex; gap: 3px; } .pl-n button, .pl-tools button { border: 1px solid var(--line); background: #fff; border-radius: 7px; min-width: 25px; height: 25px; padding: 0 5px; font-weight: 700; font-size: 13px; } .pl-n input { width: 32px; height: 25px; border: 1px solid var(--line); border-radius: 7px; text-align: center; padding: 0; font-weight: 800; font-size: 13px; background: #fff; }
-.pl-f { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 1px 10px; font-size: 13px; color: var(--soft); align-items: center; } .pl-f > span { flex: 0 0 auto; max-width: 100%; } .pl-f .pl-way, .pl-f .pl-why, .pl-f .pl-first { flex-basis: 100%; } .pl-why { color: #7a3d17; font-weight: 700; } .moon .pl-why, .none .pl-why, .pl-first { color: #5a3f7d; font-weight: 700; } .pl-bag { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; } .pl-bag b { font-size: 12px; } .pl-bag > span { display: inline-flex; align-items: center; gap: 1px; white-space: nowrap; }
+.pl-f { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 1px 10px; font-size: 13px; color: var(--soft); align-items: center; } .pl-f > span { flex: 0 0 auto; max-width: 100%; } .pl-f .pl-way, .pl-f .pl-why, .pl-f .pl-first { flex-basis: 100%; } .pl-why { color: #7a3d17; font-weight: 700; } .moon .pl-why, .none .pl-why, .pl-first { color: #5a3f7d; font-weight: 700; } .pl-bag { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; } .lean { position: relative; } .lean small { display: block; font-size: 12px; font-weight: 700; color: var(--soft); } .lean[aria-disabled=true] { opacity: .7; }
+.lean.point::before { content: 'You can go back across from here, once today'; position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; white-space: nowrap; padding: 9px 14px; border-radius: 12px; background: var(--night); color: #fff; font-size: 14px; } .lean.point::after { content: ''; position: absolute; left: 50%; bottom: calc(100% + 1px); translate: -50% 0; border: 7px solid transparent; border-top-color: var(--night); border-bottom: 0; }
+.pl-bag b { font-size: 12px; } .pl-bag > span { display: inline-flex; align-items: center; gap: 1px; white-space: nowrap; }
 .pl-tools { position: absolute; right: 2px; bottom: 5px; display: flex; gap: 4px; padding-left: 8px; background: var(--paper); opacity: 0; pointer-events: none; } .pl-row:hover .pl-tools, .pl-row:focus-within .pl-tools { opacity: 1; pointer-events: auto; }    .pl-tools button[aria-pressed=true] { background: #e3efd6; border-color: var(--moss); }
 #planFind { position: relative; padding: 0 16px 10px; } #planQ { width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 7px 10px; } #planHits { position: absolute; left: 16px; right: 16px; top: 38px; z-index: 3; list-style: none; margin: 0; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 22px rgba(24, 40, 32, .25); max-height: 340px; overflow-y: auto; } #planHits li { display: flex; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; } #planHits li[aria-selected=true], #planHits li[data-hit]:hover { background: #e3efd6; } #planHits i { font-style: normal; } #planHits b, #planHits small { display: block; } #planHits small, #planHits .none { color: var(--soft); font-size: 13px; } #planHits .none { cursor: default; } .pl-added { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 0; background: #e3efd6; border-radius: 9px; padding: 5px 6px 5px 10px; font-size: 13px; font-weight: 700; }
 .pl-here { padding: 7px 0; } .pl-here span { display: block; border: 2px dashed #b9c6a4; border-radius: 10px; padding: 6px 10px; text-align: center; font-size: 13px; font-weight: 700; color: #4c6b3c; } .pl-end b, .pl-end > span { display: block; } .pl-end > span { font-size: 13px; color: var(--soft); } .pl-end > .pl-bag { display: flex; } #planName { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 7px 10px; font-weight: 800; } .pl-ask { display: grid; gap: 6px; }
@@ -55,14 +57,14 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 #beat { border: 0; border-radius: 20px; max-width: 580px; width: calc(100% - 32px); max-height: 84vh; padding: 28px 30px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(20, 20, 52, .5); } #beat::backdrop { background: rgba(33, 34, 78, .55); } #beat h2 { font-size: 30px; margin-bottom: 12px; color: var(--night); } #beatB p { margin-bottom: 12px; font-size: 16.5px; line-height: 1.55; } #beat .btn { margin-top: 6px; font-size: 16px; padding: 10px 18px; }
 #night { position: absolute; inset: 0; background: #23244c; opacity: 0; pointer-events: none; transition: opacity .9s; z-index: 8; display: grid; place-items: center; color: #eef0ff; font: 400 26px var(--disp); text-align: center; padding: 20px; } #night.on { opacity: 1; } #flash { position: absolute; inset: 0; background: #f4f5ff; opacity: 0; pointer-events: none; z-index: 7; } #flash.go { animation: fl 1s ease-out; } @keyframes fl { from { opacity: 1; } to { opacity: 0; } }
 .quiet { border-color: transparent; background: none; color: var(--soft); padding: 4px 8px; font-size: 13px; } .quiet.new { color: #85560e; } #coachSkip { pointer-events: auto; margin: 4px 0 0 -8px; }
-#talk { bottom: 14px; } .docked #card { top: 54px; max-height: calc(100% - 300px); } .night.docked #card { top: 12px; max-height: calc(100% - 270px); } #side { width: 340px; max-height: calc(100% - 74px); } .tr { grid-template-columns: 76px 1fr 22px 34px; } #dock { left: 356px; right: 66px; }
+#talk { bottom: 14px; } .docked #card { top: 54px; max-height: calc(100% - 300px); } .night.docked #card { top: 12px; max-height: calc(100% - 270px); } .tr { grid-template-columns: 76px 1fr 22px 34px; } #dock { left: 356px; right: 66px; }
 @media (max-width: 1000px) { .docked #card, .night.docked #card { top: auto; bottom: 74px; max-height: 37%; width: calc(50% - 20px); } #talk { left: auto; right: 14px; width: calc(50% - 20px); bottom: 74px; } #zoom { bottom: auto; top: 12px; } #dock { left: 14px; right: 14px; } #skills { right: auto; left: 14px; top: 54px; } }
 #light { font-size: 26px; white-space: nowrap; padding-top: 5px; } #hint { font-weight: 600; color: var(--ink); } #hint b { color: #4a4d8c; }
 .step .act em { display: flex; gap: 6px; justify-content: flex-end; } .ski { font-style: normal; } .step .act em i { font-style: normal; } .step .f .bar { flex: 1; margin: 0 9px; --c: var(--moss); } .step .bar i { background: var(--moss); } .step .why { color: #6b4a1a; justify-content: flex-start; } .more { display: flex; gap: 4px; flex-wrap: wrap; } .more .btn { margin-top: 5px; padding: 5px 10px; font-size: 13px; }
 .foundlore { margin: 16px 0 4px; padding: 11px 15px; border-radius: 12px; border: 1px solid #ead9b4; border-left: 4px solid #d9a441; background: #fff8e6; font-size: 15px; } .foundlore b { color: #85560e; font-size: 13.5px; } #beatB .foundlore p { margin: 4px 0 0; }
 .lore { display: block; margin-top: 4px; font-size: 13px; } .lore > span { display: block; padding: 5px 0; border-top: 1px solid var(--line); } .lore b { display: inline-block; margin-right: 7px; color: #85560e; } .lore .locked { color: var(--soft); }
 .node.want .pin { animation: want 1.5s ease-in-out infinite; box-shadow: 0 0 0 4px #f0b43c, 0 3px 9px rgba(24, 40, 32, .35); } @keyframes want { 50% { box-shadow: 0 0 0 10px rgba(240, 180, 60, .35), 0 3px 9px rgba(24, 40, 32, .35); } }
-@media (max-width: 720px) { #top { gap: 8px; padding: 0 10px; } #top h1 { display: none; } .lightbox { margin-left: 0; } #talk { bottom: 70px; } #log p:not(:last-child) { display: none; } #card { left: 8px; right: 8px; width: auto; bottom: 66px; max-height: 58%; } #memBtn { padding: 7px 9px; } .seg button { padding: 7px 8px; } .chip:not(.now) { display: none; } }
+@media (max-width: 720px) { #top { gap: 8px; padding: 0 10px; } #top h1 { display: none; } .lightbox { margin-left: 0; } #talk { bottom: 70px; } #log p:not(:last-child) { display: none; } #card { left: 8px; right: 8px; width: auto; bottom: 66px; max-height: 58%; } .seg button { padding: 7px 8px; } .chip:not(.now) { display: none; } }
 #pills { display: flex; gap: 10px; font-weight: 800; font-size: 14px; } #coachNext { pointer-events: auto; margin: 4px 0 0 -8px; } #coachNext + #coachSkip { margin-left: 4px; }
 #talk { max-height: 236px; display: flex; flex-direction: column; align-items: flex-start; } #tips { flex: none; } #hint { flex: 0 1 auto; min-height: 0; overflow-y: auto; } #log { width: 100%; flex: 0 1000 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; } #log:empty { display: none; } #log.back { -webkit-mask-image: linear-gradient(transparent, #000 20px); mask-image: linear-gradient(transparent, #000 20px); } #log .moon { color: #4a4d8c; } #log .dim b { font-weight: 700; }
 .extra { clear: both; padding-top: 3px; display: grid; gap: 3px; font-size: 13px; } .extra:empty { display: none; } .extra .why { color: #6b4a1a; font-weight: 700; } .extra .num { text-align: left; font-weight: 700; } .extra .far { color: #4a4d8c; } .extra .ok, .extra .cross { color: #2f6b4a; font-weight: 700; } .extra .late { color: #5a3f7d; font-weight: 800; }
@@ -87,7 +89,6 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 .songlink a, .roadbook a { color: #4a4d8c; font-weight: 700; } #beatB .songlink { font-size: 15px; margin-top: 4px; } #side .songlink, #log .songlink { font-size: 13px; margin: 2px 0 0; padding: 0; border: 0; }
 .roadbook select { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 6px 10px; max-width: 100%; margin-left: 6px; } .road-pn { display: flex; flex-wrap: wrap; gap: 8px; } #beatB .hint { font-size: 14px; color: var(--soft); }
 #code { display: block; width: 100%; box-sizing: border-box; resize: vertical; border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; font: 12px/1.4 ui-monospace, monospace; background: #fff; color: inherit; } .codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
-@media (max-width: 1100px) { #musicName { display: none; } }
 @media (prefers-reduced-motion: reduce) { .buffup.bye { transform: none; } * { transition: none !important; animation: none !important; } }
 #beat[open]:has(.sb-grid, .lorebook, .roadbook) {
   --page: #fffaf3; --tab: #fcf5ef; --pink: #ee7fae; --plum: #5b3a78; --quiet: #6d5a7c; --edge: #d9c2ea;
@@ -213,14 +214,65 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 #side .ms-pic, #log .ms-pic { width: 26px; height: 26px; grid-row: 1 / span 2; align-self: start; margin-top: 2px; } #side .ms-play, #log .ms-play { grid-column: 2; margin: 0; font-size: 12px; } #side .ms-text b, #log .ms-text b { font-size: 13px; } #side .ms-text small, #log .ms-text small { font-size: 12px; }
 @media (max-width: 480px) { .songlink .msong { grid-template-columns: 34px minmax(0, 1fr); } .ms-pic { grid-row: 1 / span 2; } .ms-play { grid-column: 2; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .mcard { animation: none; } }
+#nav { display: flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--paper); color: #5b3a78; text-shadow: none; }
+#nav button { position: relative; display: grid; justify-items: center; gap: 1px; min-width: 56px; height: 50px; padding: 5px 5px 0; border: 0; border-radius: 10px; background: none; font: 800 12px/1.2 Nunito, sans-serif; color: inherit; }
+#nav svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #nav button[hidden] { display: none; } #nav svg .t { fill: #f6cfe0; }
+#nav [aria-disabled=true] { opacity: .45; } #nav button:hover { background: #f3e8f8; } #nav button[aria-expanded=true] { background: #5b3a78; color: #fff; } #nav button[aria-expanded=true] .t { fill: #a56fc0; }
+#nav .dot { position: absolute; top: 3px; right: 11px; width: 11px; height: 11px; border-radius: 50%; background: #d9327f; border: 2px solid var(--paper); }
+.menu { --page: #fffaf3; --plum: #5b3a78; --quiet: #6d5a7c; --edge: #d9c2ea; --pink: #ee7fae; position: absolute; z-index: 7; top: 8px; right: 14px; max-width: calc(100vw - 28px); max-height: calc(100% - 22px); display: flex; flex-direction: column; padding: 10px 14px 14px; border-radius: 20px; color: var(--ink);
+  background: radial-gradient(300px 150px at 92% -10%, #fffdf2 0, rgba(255, 253, 242, 0) 100%), linear-gradient(155deg, #f9d5e3, #e4d3f6 62%, #d5cbf3); box-shadow: 0 16px 48px rgba(33, 34, 78, .42); animation: mc-in .2s ease-out; }
+.menu .pg { min-width: 0; } #mem { display: flex; flex-direction: column; min-height: 0; } #mem:empty { display: none; } .menu.journal #mem { flex: 1; }
+.menu > header { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 0 0 6px 6px; } .menu h2 { font-size: 23px; color: var(--plum); }
+.menu .mx { width: 34px; height: 34px; border: 0; border-radius: 10px; background: rgba(255, 250, 243, .6); color: var(--plum); font-weight: 800; } .menu .mx:hover { background: #fffaf3; }
+.menu .pg { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 15px 18px 16px; border-radius: 14px; background: var(--page); box-shadow: 0 5px 18px rgba(91, 58, 120, .16); }
+.menu h3 { margin: 0; font: 800 15px/1.3 Nunito, sans-serif; color: var(--plum); } .menu small, .menu .q { font-size: 13px; line-height: 1.4; color: var(--quiet); }
+.menu :focus-visible { outline: 3px solid #8f5fc7; outline-offset: 2px; }
+.menu .sec { margin-top: 14px; padding-top: 13px; border-top: 2px solid #efe3f5; }
+.menued #toast { left: 33%; }   
+.menu.clothes { width: 700px; } .wear { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 20px; }
+.wear .glass { display: block; width: 218px; height: 258px; border-radius: 109px 109px 16px 16px; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--edge), 0 5px 14px rgba(91, 58, 120, .25); margin-top: 6px; }
+.slotrow + .slotrow { margin-top: 10px; } .slotrow .top { display: flex; align-items: baseline; gap: 8px; } .slotrow .top small { flex: none; font-weight: 700; } .slotrow .top b { font-size: 14.5px; color: #4c3266; }
+.slotrow .fx { display: block; margin: 0; color: var(--ink) !important; } .tiles { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.tile { position: relative; width: 48px; height: 48px; padding: 0; border: 2px solid #eadff1; border-radius: 12px; background: #fff; display: grid; place-items: center; } .tile img { width: 38px; height: 38px; }
+.tile:hover { border-color: #b58fd6; } .tile[aria-pressed=true] { border-color: #8f5fc7; background: #f1e6fa; box-shadow: 0 0 0 2px #8f5fc7; } .tile[aria-pressed=true]::after { content: "✓"; position: absolute; right: -7px; top: -7px; width: 18px; height: 18px; border-radius: 50%; background: #8f5fc7; color: #fff; font: 800 11px/18px Nunito, sans-serif; border: 2px solid #fff; box-sizing: content-box; }
+.tile[aria-disabled] { border-style: dashed; background: none; cursor: help; } .tile[aria-disabled] img { opacity: .38; filter: saturate(.4); }
+.tile .em { font-size: 24px; } .many .tile .em { font-size: 21px; } .menu h3.sets { margin-top: 14px; } .menu .under { display: block; margin-top: 8px; } .mset { margin-top: 13px; font-size: 13px; line-height: 1.4; } .mset b { color: #4c3266; font-size: 14px; } .mset small { display: block; } .msets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; } .msets span { padding: 3px 8px; border-radius: 9px; background: #f3e9f8; font-size: 12.5px; font-weight: 700; color: var(--plum); cursor: help; } .msets span.on { background: #e2cff2; }
+.brace { display: flex; align-items: flex-end; justify-content: space-between; } .brace small { text-align: right; } .band { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 6px; padding-top: 5px; } .band + .band { margin-top: 2px; }
+.band::before { content: ""; position: absolute; left: 4px; right: 4px; top: 5px; height: 8px; border-radius: 5px; background: repeating-linear-gradient(115deg, #cfd4e6 0 5px, #9ea6c4 5px 7px, #e9ecf7 7px 11px); box-shadow: 0 1px 2px rgba(60, 50, 90, .35); }
+.band.side { grid-template-columns: repeat(16, minmax(0, 1fr)); } .band.side .ch { width: 37px; }
+.band.side::before { background: repeating-linear-gradient(115deg, #d9b98c 0 5px, #a8814f 5px 7px, #ecd6b2 7px 11px); }
+.ch { position: relative; justify-self: center; width: 40px; height: 47px; padding: 0; border: 0; background: none; display: grid; justify-items: center; align-content: end; } .ch::before { content: ""; position: absolute; top: 4px; width: 9px; height: 9px; border: 2px solid #8d95b5; border-radius: 50%; background: var(--page); box-sizing: border-box; }
+.ch i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 19px; background: radial-gradient(circle at 35% 28%, #fff, #dfe3f1 60%, #b6bdd6); box-shadow: 0 1px 3px rgba(60, 50, 90, .4); } .ch.none i { width: 20px; height: 20px; margin-bottom: 7px; background: none; box-shadow: none; border: 2px dashed #cdb9dc; }
+.ch svg { width: 30px; height: 34px; } .ch[aria-pressed=true] i { box-shadow: 0 0 0 3px #8f5fc7; } .chsay { margin-top: 8px; font-size: 14px; line-height: 1.45; } .chsay b { color: #4c3266; } .chsay small { display: block; }
+.menu.skills { width: 620px; } .menu.skills.few { width: 350px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; } .menu.few .two { grid-template-columns: 1fr; }
+.rows { display: grid; gap: 3px; margin-top: 7px; } .rw { display: grid; grid-template-columns: 22px 118px 1fr 24px; gap: 8px; align-items: center; min-height: 28px; padding: 0 4px; border-radius: 8px; cursor: help; font-size: 14.5px; } .rw:hover { background: #f5ecf9; }
+.rw > i { font-style: normal; text-align: center; } .rw b { color: #4c3266; white-space: nowrap; } .rw .bar { height: 8px; background: #ebe1f0; --c: #8f5fc7; } .rw.t { grid-template-columns: 56px 1fr 40px 46px; } .rw.t b { color: var(--c); } .rw.t .bar { --c: inherit; } .hd { min-height: 0; font-size: 12.5px; font-weight: 700; color: var(--quiet); cursor: default; } .hd:hover { background: none; } .hd span { text-align: right; } .rw .tal { text-align: right; font-weight: 800; color: #85560e; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu.journal { width: 560px; height: calc(100% - 22px); } .menu.journal.few { height: auto; width: 400px; } .menu.journal .pg { overflow: visible; flex: none; } .menu.journal .pg.msgs { flex: 1 1 auto; overflow-y: auto; margin-top: 10px; }
+.shelf4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }   .dawnnote { display: block; margin-top: 12px; }
+.bk { position: relative; height: 104px; padding: 13px 8px 8px 17px; border: 0; border-radius: 5px 11px 11px 5px; color: #fff; text-align: left; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(90deg, rgba(0,0,0,.24) 0 8px, rgba(255,255,255,.2) 8px 10px, transparent 10px), var(--b); box-shadow: 3px 3px 0 -1px #fff8ea, 4px 4px 0 -1px #d8c7a8, 0 6px 12px rgba(60, 40, 90, .32); transition: transform .15s; }
+.bk:hover { transform: translateY(-3px); } .bk b { font: 400 16.5px/1.12 var(--disp); } .bk small { color: #fff !important; font-weight: 700; font-size: 12.5px; } .bk svg { position: absolute; right: 9px; bottom: 29px; width: 26px; height: 26px; opacity: .92; } .bk .nw { position: absolute; top: -7px; right: -5px; background: #d9327f; color: #fff; border: 2px solid var(--page); border-radius: 9px; padding: 0 7px; font: 800 11.5px/17px Nunito, sans-serif; }
+.sky12 { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 13px; padding: 8px 8px; border-radius: 13px; background: radial-gradient(circle at 12% 30%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 47% 76%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 81% 22%, #fff 0 1px, transparent 1.5px), linear-gradient(100deg, #2b2c58, #4a4585); }
+.sg { justify-self: center; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 400 19px/1 "Apple Symbols", "Segoe UI Symbol", sans-serif; color: #aaa7d6; border: 1.5px dashed #7673ad; cursor: help; } .sg.found { color: #4a3a12; background: #ffe9b0; border: 0; box-shadow: 0 0 12px rgba(255, 233, 176, .75); }
+.bk svg { fill: none; stroke: #ffe9b0; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .bk.b-lore { --b: #7a55a8; } .bk.b-stickers { --b: #c94f87; } .bk.b-keeps { --b: #4f5fa3; } .bk.b-road { --b: #3f7a63; }
+.msgs ul { list-style: none; margin: 0; padding: 0; } .msgs li { padding: 8px 0; border-top: 1px solid #efe3f5; font-size: 14.5px; line-height: 1.5; } .msgs li:first-child { border: 0; } .msgs .dim { color: var(--quiet); }
+.menu.settings { width: 390px; } .menu.settings .snd { font-weight: 700; } .menu.settings input { accent-color: #8f5fc7; } .menu.settings textarea { width: 100%; border: 1px solid var(--edge); border-radius: 10px; padding: 7px 9px; font: 12px/1.4 ui-monospace, monospace; background: #fff; resize: none; margin-top: 6px; }
+.menu .btn { border: 1px solid var(--edge); border-radius: 10px; padding: 7px 13px; background: #fff; font-weight: 700; color: var(--plum); } .menu .btn:hover { border-color: #8f5fc7; } .menu .btn.warn { color: #a3244a; border-color: #e6b3c3; }
+.again { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px; } .again .btn { background: rgba(255, 250, 243, .55); }
+.sure { margin-top: 26px; padding: 13px 16px; border-radius: 14px; background: #fff; border: 2px solid #e6b3c3; } .sure b { color: #a3244a; } .sure div { display: flex; gap: 8px; margin-top: 10px; }
+@media (max-height: 780px) { .wear .glass { height: 214px; } .tile { width: 42px; height: 42px; } .tile img { width: 34px; height: 34px; } .slotrow + .slotrow { margin-top: 7px; } .menu .pg { padding-block: 8px 9px; } .menu .sec { margin-top: 8px; padding-top: 7px; } .chsay { margin-top: 4px; } .menu > header { min-height: 34px; padding-bottom: 4px; } .slotrow .fx { font-size: 12.5px; line-height: 1.3; } .bk { height: 88px; } }
+.many .tile { width: 38px; height: 38px; border-radius: 10px; } .many .tile img { width: 30px; height: 30px; } .many .tiles { gap: 5px; } .many .slotrow + .slotrow { margin-top: 7px; } .many .sec { margin-top: 9px; padding-top: 8px; } .many .ch { height: 43px; } .many .ch i { width: 30px; height: 30px; font-size: 17px; } @media (max-height: 780px) { .bk svg { bottom: 25px; width: 20px; height: 20px; } }
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } .bk { transition: none; } }
+@media (max-width: 1100px) { #nav button { min-width: 42px; padding-top: 12px; } #nav .lb { display: none; } #nav .dot { right: 4px; } }   
+@media (max-width: 760px) { .menu, .menu.clothes, .menu.skills, .menu.journal, .menu.settings { right: 8px; width: calc(100% - 16px); } .wear, .two { grid-template-columns: minmax(0, 1fr); } .wear .glass { margin-inline: auto; } .band { grid-template-columns: repeat(6, 1fr) !important; } .band::before { display: none; } .shelf4 { grid-template-columns: 1fr 1fr; } .sky12 { grid-template-columns: repeat(6, 1fr); row-gap: 6px; } #nav button { min-width: 34px; padding-inline: 2px; } }
+@media (max-width: 1000px) { #top { gap: 7px; padding: 0 12px; } #top h1 { display: none; } .lightbox { margin-left: 4px; } #nav button { min-width: 36px; padding-inline: 3px; } }
 .mcard.own { display: block; } .mcard.own[hidden] { display: none; }
 .mc-top { display: flex; align-items: center; gap: 12px; padding: 4px 40px 12px 4px; } .mc-top .mc-cover { width: 56px; height: 56px; min-height: 0; border-radius: 10px; flex: none; } .mc-top .ms-pic { width: 44px; height: 44px; flex: none; } .mc-top .mc-name { margin: 0; font-size: 21px; } .mc-top .mc-where { padding: 0; }
 .player { display: block; width: 100%; border: 0; border-radius: 12px; } .player.track { height: 152px; } .player.playlist { height: min(352px, calc(100vh - 330px)); min-height: 152px; }
 .mc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 2px 0; }
 .songlink .player { margin: 0 0 10px; } .msong:not(.open) .ms-play::after { content: none; }
 </style></head><body>
-<div id="top"><canvas id="sky" aria-hidden="true"></canvas><div><h1>Moonbound</h1><span id="morn">Morning 1</span></div><div class="lightbox"><span id="light">60</span><span id="drain">daylight</span></div><div id="pills" hidden></div><div id="bag" class="push" aria-label="Basket"></div><div class="seg" role="group" aria-label="Speed"><button data-s="0" aria-pressed="false" aria-label="Pause">❚❚</button><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false" hidden>2×</button><button data-s="4" aria-pressed="false" hidden>4×</button><button data-s="8" aria-pressed="false" hidden>8×</button></div><button class="btn" id="musicBtn" hidden aria-haspopup="dialog" aria-expanded="false">🎵 <span id="musicName"></span></button><button class="btn" id="memBtn" aria-expanded="false">Bunny</button></div>
-<main id="stage"><canvas id="map" aria-hidden="true"></canvas><div id="nodes"></div><div id="maps"></div><div id="skills" aria-label="Skills"></div><div id="talk" class="panel"><p id="hint"></p><div id="tips"><button class="btn quiet" id="coachNext" hidden>Got it</button><button class="btn quiet" id="coachSkip" hidden>Skip the tutorial</button></div><div id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div></div><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="find" aria-label="Find Bunny">🐰</button></div><section id="card" class="panel" hidden></section><section id="planner" class="panel" aria-label="Plan a route" hidden></section><section id="side" class="panel" hidden><h2 id="sideT"></h2><small id="sideS"></small><div id="mem"></div><h3>Sound</h3><div class="snd"><label><input type="checkbox" id="sndMusic"> 🎼 Music box</label><input type="range" id="sndMusicVol" min="0" max="100" aria-label="Music box volume"></div><div class="snd"><label><input type="checkbox" id="sndSfx"> 🔔 Sounds</label><input type="range" id="sndSfxVol" min="0" max="100" aria-label="Sounds volume"></div><h3 id="keepsH"></h3><ul id="keeps"></ul><div id="codeBox"><h3>Save code</h3><textarea id="code" rows="2" spellcheck="false" aria-label="Save code" placeholder="Paste a save code here"></textarea><div class="codes"><button class="btn" id="codeCopy">Copy my code</button><button class="btn" id="codeLoad">Load this code</button></div></div><button class="btn" id="nightBtn"></button><button class="btn" id="reset">Start over</button></section><section id="routes" class="panel" hidden></section><div id="dock"></div><div id="buffs" aria-hidden="true"></div><div id="heard" class="sr" role="status"></div><div id="toast" role="status" hidden></div><div id="flash"></div><div id="night">The Moon tries to rise.</div></main>
+<div id="top"><canvas id="sky" aria-hidden="true"></canvas><div><h1>Moonbound</h1><span id="morn">Morning 1</span></div><div class="lightbox"><span id="light">60</span><span id="drain">daylight</span></div><div id="pills" hidden></div><div id="bag" class="push" aria-label="Basket"></div><div class="seg" role="group" aria-label="Speed"><button data-s="0" aria-pressed="false" aria-label="Pause">❚❚</button><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false" hidden>2×</button><button data-s="4" aria-pressed="false" hidden>4×</button><button data-s="8" aria-pressed="false" hidden>8×</button></div><div id="nav" role="group" aria-label="Menus"><button id="musicBtn" hidden aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 18a2.7 2.7 0 1 1-2.7-2.7A2.7 2.7 0 0 1 9 18ZM20 16a2.7 2.7 0 1 1-2.7-2.7A2.7 2.7 0 0 1 20 16Z"/><path d="M9 18V6l11-2.4V16"/></svg><span class="lb" aria-hidden="true">Music</span><span id="musicName" class="sr"></span></button><button id="clothesBtn" data-menu="clothes" aria-label="Clothes" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 3.5 12 6l3-2.5 1.5 5L15 12l4.5 8.5h-15L9 12 7.5 8.5Z"/><path d="M9 12h6"/></svg><span class="lb">Clothes</span><i class="dot" hidden></i></button><button data-menu="skills" aria-label="Skills" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8Z"/></svg><span class="lb">Skills</span><i class="dot" hidden></i></button><button data-menu="journal" aria-label="Journal" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M12 6.5C9.5 4.7 6.5 4.3 3 4.5v14c3.5-.2 6.5.2 9 2 2.5-1.8 5.5-2.2 9-2v-14c-3.5-.2-6.5.2-9 2Z"/><path d="M12 6.5v14"/></svg><span class="lb">Journal</span><i class="dot" hidden></i></button><button data-menu="settings" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle class="t" cx="14" cy="7" r="2.8"/><circle class="t" cx="10" cy="17" r="2.8"/></svg><span class="lb">Settings</span><i class="dot" hidden></i></button></div></div>
+<main id="stage"><canvas id="map" aria-hidden="true"></canvas><div id="nodes"></div><div id="maps"></div><div id="skills" aria-label="Skills"></div><div id="talk" class="panel"><p id="hint"></p><div id="tips"><button class="btn quiet" id="coachNext" hidden>Got it</button><button class="btn quiet" id="coachSkip" hidden>Skip the tutorial</button></div><div id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div></div><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="find" aria-label="Find Bunny">🐰</button></div><section id="card" class="panel" hidden></section><section id="planner" class="panel" aria-label="Plan a route" hidden></section><section id="side" class="menu" role="dialog" aria-labelledby="sideT" hidden><header><h2 id="sideT"></h2><button class="mx" id="sideX" aria-label="Close">✕</button></header><div id="mem"></div><div id="setBox" hidden><div class="pg"><h3>Sound</h3><div class="snd"><label><input type="checkbox" id="sndMusic"> 🎼 Music box</label><input type="range" id="sndMusicVol" min="0" max="100" aria-label="Music box volume"></div><div class="snd"><label><input type="checkbox" id="sndSfx"> 🔔 Sounds</label><input type="range" id="sndSfxVol" min="0" max="100" aria-label="Sounds volume"></div><div class="sec" id="codeBox"><h3>Save code</h3><small>Your whole game as text, to keep or to move to another computer.</small><textarea id="code" rows="2" spellcheck="false" aria-label="Save code" placeholder="Paste a save code here"></textarea><div class="codes"><button class="btn" id="codeCopy">Copy my code</button><button class="btn" id="codeLoad">Load this code</button></div></div></div><div class="again" id="againBox"><small>Begin again from the night before</small><button class="btn" id="reset">Start over…</button></div><div class="sure" id="sureBox" hidden><b>Start over from the night before?</b><br><small>Everything you've done on this computer will be gone.</small><div><button class="btn" id="keepOn">Keep playing</button><button class="btn warn" id="resetGo">Start over</button></div></div></div></section><section id="routes" class="panel" hidden></section><div id="dock"></div><div id="buffs" aria-hidden="true"></div><div id="heard" class="sr" role="status"></div><div id="toast" role="status" hidden></div><div id="flash"></div><div id="night">The Moon tries to rise.</div></main>
 <dialog id="beat" aria-labelledby="beatT"><h2 id="beatT"></h2><div id="beatB"></div><form method="dialog"><button class="btn pri" id="beatGo" autofocus></button></form></dialog>
 <div id="tip" popover="manual" role="tooltip"></div>
 <script>
@@ -10247,12 +10299,19 @@ const BACK = {
   'coax#0': 'You kneel by the ferns with empty paws, for old times\' sake. Nyla sits down beside you, sniffs them, and looks at the pupcake tin. Fair.',
 }, lateLine = k => !!(S && S.condLate && S.condLate[k]);
 for (const id in COND_LORE) COND_LORE[id].forEach((e, i) => { if (!e.if.fail) return; const text = e.text, k = condKey(id, i); Object.defineProperty(e, 'text', { get: () => (lateLine(k) ? BACK[k] || 'Looking back: ' + text : text) }); });
+A.brook.cost = () => (S.flags.footbridge ? 6 : 65); A.brook.mystery = [A.brook.mystery[0], .5, A.brook.mystery[2]];
+PROJECT_DONE_TEXT.footbridge = () => 'The footbridge is finished! You\'re across the brook before you\'ve noticed you\'re on it. Grandpa Tortoise says it\'s "a bit flashy."';
+{ const orig = keepsakes; keepsakes = function () { const K = orig(); for (const k of K) if (/^Crossing the brook takes/.test(k.effect || '')) k.effect = 'You cross the brook without slowing down.'; return K; }; }
+const joined = () => !!(S && S.bear && S.bear.unlocked), LATER = 'Later in the story';
 const BEFORE_BEAR = new Set(['coax']), isOver = id => !!(S && L) && !inPrologue() && !!placeFor(id) && did(id) > 0 && endedFor(A[id]);
 for (const id of ORDER) if (PLACE_OF[id]) { const a = A[id], all = ACTION_LORE[id], bears = ACTION_LORE_BEAR[id], m = a.mystery, find = (o, k, get) => Object.defineProperty(o, k, { get, configurable: true, enumerable: true });
   if (all && all.length) find(ACTION_LORE, id, () => (isOver(id) ? all.filter(([n]) => n <= did(id)) : all));
-  if (bears) find(ACTION_LORE_BEAR, id, () => (BEFORE_BEAR.has(id) || isOver(id) ? bears.filter(([n]) => S && n <= bearDid(id)) : bears));
+  if (bears) find(ACTION_LORE_BEAR, id, () => (!joined() || BEFORE_BEAR.has(id) || isOver(id) ? bears.filter(([n]) => S && n <= bearDid(id)) : bears));
   if (m) find(a, 'mystery', () => (isOver(id) && did(id) < m[0] ? undefined : m));
   if (all && all.length || m) { const orig = bwLoreRows; bwLoreRows = x => (x === id && isOver(id) ? (all || []).filter(([n]) => n > did(id)).map(([, t]) => ['📜', t, true]).concat(m && did(id) < m[0] ? [['🔎', m[2], true]] : []) : []).concat(orig(x)); } }
+const forLater = id => !joined() && !!PLACE_OF[id] && !!ACTION_LORE_BEAR[id] && !BEFORE_BEAR.has(id) && !isOver(id);
+{ const orig = bwLoreRows; bwLoreRows = id => { const r = orig(id); return joined() ? r : r.filter(x => x[2] || !/🐻|📷 memory/.test(x[0])).concat(forLater(id) ? [['???', LATER, false, null, LATER]] : []); }; }
+{ const orig = loreFor; loreFor = a => { const out = orig(a), i = out.findIndex(r => r.text === LATER); if (i >= 0) { const [r] = out.splice(i, 1); r.how = LATER; out.push(r); } return out; }; }
 function giveMissed(now) {
   if (PRED || inPrologue()) return;
   for (const id in COND_LORE) { const a = A[id]; if (!placeFor(id)) continue; COND_LORE[id].forEach((e, i) => {
@@ -10326,11 +10385,11 @@ const MW = {
   },
   step(id) {
     const a = A[id]; if (!visible(a)) return null;
-    const cross = inPrologue() || a.travel && a.zone === endZone() ? { ids: [] } : crossings(endZone(), a.zone), n = leftToday(a), mine = pending().filter(e => e.id === id), rows = loreFor(a);
+    const cross = inPrologue() || a.travel && a.zone === endZone() ? { ids: [] } : wayTo(a.zone), n = leftToday(a), mine = pending().filter(e => e.id === id), rows = loreFor(a);
     const goes = a.travel ? a.to : a.zone, from = endZone(), oneWay = !inPrologue() && !cross.why && goes !== from && !crossings(goes, from).ids;
     return { id, icon: a.icon, name: a.name, desc: descOf(a), time: atOnce(a) ? 'At once' : fmtDur(cost(a)), was: plainTime(a), notes: buffNotes(a), change: changeFor(a), traits: Object.entries(a.stats).sort((x, y) => y[1] - x[1]).map(([k]) => k), locked: lockedWhy(a) || cross.why || clothesWhy(a) || null, why: whyNot(a), extra: extraFor(a),
       repeats: barLeft(a) || loreLeft(a), free: n == null && !a.travel && !a.project && !a.uses && !NEEDS_MATERIAL.has(id), left: n, once: ONCE_A_DAY.has(a.id) || !!a.photo || !!a.once || !!a.wear || !!a.travel, times: did(id), tried: condAny(id), mastery: mLvl(id) ? '★ ' + mLvl(id) : '', masteryTip: mLvl(id) ? masteryTip(id) : '',
-      lore: rows.length ? loreHtml(a) : '', loreNext: rows.length ? nextLore(rows) : '', unread: loreUnread(a), loreMore: rows.some(r => !r.seen), skill: skillOf(a), finished: isFinished(a) && !loreLeft(a), done: doneForGood(a), asked: mine.length > 0, crosses: cross.ids ? cross.ids.map(t => A[t].name) : [], oneWay, dare: !!dareLine(a), find: finder(a),
+      lore: rows.length ? loreHtml(a) : '', loreNext: rows.length ? nextLore(rows) : '', unread: loreUnread(a), loreMore: rows.some(r => !r.seen && r.text !== LATER), skill: skillOf(a), finished: isFinished(a) && !loreLeft(a), done: doneForGood(a), asked: mine.length > 0, crosses: cross.ids ? cross.ids.filter(t => t !== 'lean').map(t => A[t].name) : [], stick: !!cross.stick, oneWay, dare: !!dareLine(a), find: finder(a),
       now: L.curUid != null && !L.waiting && (L.today.find(e => e.uid === L.curUid) || {}).id === id, prog: L.prog / cost(a), fresh: !!(L.fresh && L.fresh[id]), omen: MW.omen(a, mine, cross), wear: a.wear || null };
   },
   omen(a, mine, cross) {
@@ -10355,17 +10414,19 @@ const MW = {
   signs() { if (!U('signs')) return ''; renderSigns(); return $('signs').innerHTML; },
   corner(word) { burrowSig = ''; $('burrowPanel').hidden = false; renderBurrow(); return $('burrow').innerHTML.split(/(?=<div class="corner)/).find(h => h.slice(0, 160).toLowerCase().includes(word)) || ''; },
   openKeepsakes, openLoreBook, openStickerBook, stickers: () => Object.keys(S.stickers || {}).length,
+  openRoad: () => realView(() => showModal('The Road So Far', roadHtml(S.ui.roadCh), [['Close', null]])),
+  books: () => [['lore', 'openLoreBook', 'Lore', loreFound(), 'line'], ['stickers', 'openStickerBook', 'Stickers', MW.stickers(), 'sticker'], ['keeps', 'openKeepsakes', 'Keepsakes', keepsakes().filter(k => k.have).length, 'kept'], ['road', 'openRoad', 'The Road So Far', roadChapters().length, 'chapter']].filter(b => b[3]).map(([key, open, name, n, unit]) => ({ key, open, name, n, unit })),
   journal: () => S.journal,
   ask(id, n = 1, until = 0, route = false, wear = null, over = null) {
     const a = A[id]; MW.no = ''; if (until === true) until = 'find';
     if (!visible(a)) { MW.no = 'Not available today'; return false; }
     const lk = lockedWhy(a) || clothesWhy(a); if (lk && !route) { MW.no = lk; return false; }
-    const c = inPrologue() ? { ids: [] } : id === 'lean' ? { ids: [], why: L.leaned || asked('lean') ? 'Only once a day' : backOver(...ending()) ? null : 'You haven\'t crossed anything yet' } : crossings(endZone(), a.zone); if (c.why) { MW.no = c.why; return false; }
+    const c = inPrologue() ? { ids: [] } : id === 'lean' ? { ids: [], why: L.leaned || asked('lean') ? 'The Willow Stick only goes once a day' : backOver(...ending()) ? null : 'You haven\'t crossed anything yet' } : wayTo(a.zone); if (c.why) { MW.no = c.why; return false; }
     const waiting = pending().filter(e => e.id === id), most = leftToday(a);
     if (until === 'find' && !(barLeft(a) || loreLeft(a))) { if (!route) until = 0; else return false; }
     if (!until && most != null && !route) { n = Math.min(n, most - waiting.reduce((t, e) => t + leftOf(e), 0)); if (n <= 0) { MW.no = waiting.length ? 'Already asked' : a.wear || ONCE_A_DAY.has(id) ? 'Done for today' : 'None left today'; return false; } }
     if (!route && a.wearing) wear = wearFor(a);
-    for (const t of c.ids) push({ id: t, n: 1, auto: true, route, wear: over });
+    for (const t of c.ids) push({ id: t, n: 1, auto: true, route, wear: t === 'lean' ? Object.assign({}, over, wearFor(A.lean)) : over });
     const last = L.today && L.today[L.today.length - 1];
     if (!until && last && last.id === id && !last.until && leftOf(last) > 0 && !L.skipped[last.uid] && same(last.wear, wear)) last.n += n; else push({ id, n: until ? 999 : n, until, route, wear });
     L.begun = true; L.waiting = false; return true;
@@ -10393,8 +10454,9 @@ const MW = {
     const Q = spots()[r], all = Q.steps.map(id => A[id]).filter(visible);
     if (inPrologue()) { const v = Q.steps.map(MW.step), can = v.some(s => s && !s.locked), full = s => !barLeft(A[s.id]); if (v.every((s, i) => (!s && did(Q.steps[i])) || s && s.times && !s.repeats && full(s))) return { is: 'good', can }; return { is: v.some(s => s && !s.locked && (!s.times || !full(s))) ? 'now' : 'rest', can }; }
     const gone = Q.steps.map(id => A[id]).filter(a => endedFor(a)), later = Q.steps.some(id => !visible(A[id]) && !endedFor(A[id]) && lasts(A[id]));
+    if (!all.length && !gone.length && Q.steps.some(id => A[id].wear && L.got && L.got[A[id].wear])) return { is: 'rest', can: false, dawn: true };
     if (!all.length) return gone.length ? { is: later ? 'rest' : 'good', can: false } : { is: Q.card ? 'rest' : '', can: false, quiet: true };
-    const reach = !crossings(endZone(), Q.z).why, ready = all.filter(a => reach && !whyNot(a) && leftToday(a) !== 0), lasting = all.filter(a => a.track || a.project || a.once);
+    const reach = !wayTo(Q.z).why, ready = all.filter(a => reach && !whyNot(a) && leftToday(a) !== 0), lasting = all.filter(a => a.track || a.project || a.once);
     if (!later && (lasting.length ? lasting.every(doneForGood) : gone.length && all.every(a => a.wear || nothingLeft(a)))) return { is: 'good', can: ready.length > 0 };
     const calls = ready.some(a => !a.wear && (!did(a.id) || barLeft(a) || a.project || a.photo || a.once || a.travel || a.uses || leftToday(a) > 0));
     return { is: calls ? 'now' : 'rest', can: ready.length > 0, dawn: !calls && all.some(a => leftToday(a) === 0 && L.did && L.did[a.id]) };
@@ -10459,8 +10521,8 @@ const CLOTHES = {
   slippers: { slot: 'shoes', icon: '🥿', name: 'Bunny Slippers', kept: 'in your burrow', step: 'Put On Your Bunny Slippers', zone: 0, when: () => true, line: 'They have ears. You have ears. Nobody has ever mentioned it.', fx: 'Reading steps take a quarter less time. Balance steps are a little slower.', skills: { reading: FASTER, balance: -SLOWER } },
   carrot: { slot: 'paw', icon: '🥕', name: 'Nyla\'s Squeaky Carrot', step: 'Borrow Nyla\'s Squeaky Carrot', zone: 0, when: () => true, line: 'You squeak it at every bush, and then you listen.', fx: 'The first three times you search or explore each day count twice. The Meadow is quick to search, so there it\'s a dozen or so.' },
   overalls: { slot: 'outfit', icon: '👖', name: 'Patched Overalls', step: 'Put On the Patched Overalls', zone: 0, when: () => P('meadow') >= 12, line: 'Hazel has mended the knee. You don\'t remember tearing it. "You will," she says.', fx: 'Pockets: your basket holds four more things.' },
-  stick: { slot: 'paw', icon: '🦯', name: 'Willow Stick', step: 'Pick Up the Willow Stick', zone: 0, when: () => P('tortoise') >= 10, line: 'Lean on it, and it leans back the way you came. Nyla would carry it by the middle.', fx: 'Once a day, it takes you straight back over your last crossing, for no daylight.' },
-  mortarboard: { slot: 'hat', icon: '🎓', name: 'Owl\'s Old Mortarboard', kept: 'on the peg by his door', step: 'Put On Owl\'s Old Mortarboard', zone: 1, when: () => did('owl') >= 5, line: 'It has one ear hole. Owl says the other ear is for listening.', fx: 'Cards show how much more exploring until the next find.' },
+  stick: { slot: 'paw', icon: '🦯', name: 'Willow Stick', step: 'Pick Up the Willow Stick', zone: 0, when: () => P('tortoise') >= 10, line: 'Lean on it, and it leans back the way you came. Nyla would carry it by the middle.', fx: 'Once a day, it takes you back across the last brook, log or door you crossed, for no daylight. Then it\'s gone until dawn.' },
+  mortarboard: { slot: 'hat', icon: '🎓', name: 'Owl\'s Old Graduation Cap', kept: 'on the peg by his door', step: 'Put On Owl\'s Old Graduation Cap', zone: 1, when: () => did('owl') >= 5, line: 'It has one ear hole. Owl says the other ear is for listening.', fx: 'Cards show about how many more times until the next find.' },
   dress: { slot: 'outfit', icon: '👗', name: 'Pink-or-Blue Dress', kept: 'in the cottage', step: 'Put On the Pink-or-Blue Dress', zone: 2, when: () => P('briar') >= 10, line: 'One godmother said pink. One said blue. The sash is what happens when they both win.', fx: 'Visits with friends take a quarter less time. Foraging steps are a little slower.', visits: FASTER, skills: { foraging: -SLOWER } },
   puddle: { slot: 'shoes', icon: '👟', name: 'Puddle Shoes', step: 'Put On the Puddle Shoes', zone: 2, when: () => P('fairies') >= 60, line: 'Not a ripple. You check behind you, and there really isn\'t.', fx: 'The first thing you gather in each world each day comes as two.' },
   crown: { slot: 'hat', icon: '🌹', name: 'Rosebud Crown', step: 'Put On the Rosebud Crown', zone: 2, when: () => P('fairies') >= 85, line: 'It\'s shut tight all day. It opens at dusk, so it won\'t miss the Moon.', fx: 'The first moon water or spell jar each day uses no moonpetals.' },
@@ -10471,7 +10533,7 @@ const SETS = {
 const PLAIN = { outfit: 'cloak', paw: 'lantern', shoes: null, hat: null };
 const worn = slot => (L.worn && L.worn[slot]) || PLAIN[slot], wears = k => worn(CLOTHES[k].slot) === k;
 const putOn = k => { L.got = L.got || {}; L.got[k] = 1; L.worn = L.worn || {}; L.worn[CLOTHES[k].slot] = k; };
-for (const [k, c] of Object.entries(CLOTHES)) if (c.step) def({ id: 'get_' + k, wear: k, zone: c.zone, icon: c.icon, name: c.step, cost: FETCH, stats: { charm: 1 }, visible: c.when,
+for (const [k, c] of Object.entries(CLOTHES)) if (c.step) def({ id: 'get_' + k, wear: k, zone: c.zone, icon: c.icon, name: c.step, cost: FETCH, stats: { charm: 1 }, visible: () => c.when() && !(L && L.got && L.got[k]) && !(k === 'stick' && L && L.leaned),
   can: () => (L.got && L.got[k] ? 'You have it with you today' : null), effect: () => putOn(k), desc: c.line + ' ' + c.fx });
 let bare = false;
 const VISITS = a => !!a.track && !a.pro && /^Friends with/.test(TRACKS[a.track].name);
@@ -10487,7 +10549,13 @@ const plainTime = a => { bare = true; const c = cost(a); bare = false; return Ma
 { const orig = cost; cost = function (a, withBear) { if (!bare && atOnce(a)) return NOW; const c = orig(a, withBear); return a.pro || a.wear ? c : Math.max(MIN_COST, c * wornSpeed(a)); }; }
 BASKET_TIERS.slice().forEach((n, i) => Object.defineProperty(BASKET_TIERS, i, { get: () => n + (L && L.worn && wears('overalls') ? POCKETS : 0) }));
 const EXPLORES = a => !!a.track && !a.pro && /explored|searched/i.test(TRACKS[a.track].name);
-function finder(a) { if (!a.track || inPrologue() || !wears('mortarboard')) return ''; const p = pctRaw(a.track), m = (MILESTONES[a.track] || []).find(([at]) => at > p); return m ? `${Math.max(1, Math.ceil(m[0] - p))}% more until the next find` : 'Nothing left to find here.'; }
+const finds = {}, FAR_OFF = 400;
+function timesToFind(a, at) {
+  const key = [S.track[a.track], at, JSON.stringify(L.worn), L.squeaks, L.withBear, S.loop].join(), was = finds[a.id]; if (was && was[0] === key) return was[1];
+  let n = 0; onCopy(JSON.parse(JSON.stringify(S, (k, v) => (k === 'journal' || k === 'beats' || k === 'routes' ? [] : v))), JSON.parse(JSON.stringify(L)), () => { while (n < FAR_OFF && P(a.track) < at) { const t = S.track[a.track]; n++; complete(a, { uid: -1, id: a.id }); if (!(S.track[a.track] > t)) { n = FAR_OFF; break; } } });
+  finds[a.id] = [key, n]; return n;
+}
+function finder(a) { if (!a.track || inPrologue() || !wears('mortarboard')) return ''; const p = pctRaw(a.track), m = (MILESTONES[a.track] || []).find(([at]) => at > p); if (!m) return 'Nothing left to find here.'; const n = timesToFind(a, m[0]); return n === 1 ? 'One more time, and you\'ll find something.' : n >= FAR_OFF ? '' : `About ${n} more times until the next find.`; }
 const buffs = [];
 function acts(key, short, line) { if (PRED) return; if (short) buffs.push(short); L.said = L.said || {}; if (!L.said[key]) { L.said[key] = 1; story(line, 'loop'); } }
 const squeakUse = (a, w) => (a.id === 'wander' ? Math.min(1, w) : 1), squeaks = a => Math.max(0, Math.ceil((SQUEAKS - (L.squeaks || 0)) / squeakUse(a, searchWorth()) - 1e-6));
@@ -10540,9 +10608,15 @@ function backOver(zone, trail) {
   return one || (last && ok(last) ? last : null);
 }
 def({ id: 'lean', zone: 0, icon: '🦯', name: 'Lean on the Willow Stick', cost: 1, stats: { hop: 1 }, wearing: ['stick'], visible: () => fetching('stick'), desc: '',
-  can: () => (L.leaned ? 'Only once a day' : backOver(L.zone, L.crossed || []) ? null : 'You haven\'t crossed anything yet'),
-  effect: () => { const b = backOver(L.zone, L.crossed || []); L.leaned = 1; if (!b) return; L.zone = viewZone = A[b].zone; mapAt().at = PLACE_OF[b]; mapAt().walk = null; acts('stick', 'Back the way you came, willow stick', '🦯 The stick leans back the way you came, and you go with it.'); } });
+  can: () => (L.leaned ? 'The Willow Stick is back at the Old Willow at dawn' : backOver(L.zone, L.crossed || []) ? null : 'You haven\'t crossed anything yet'),
+  effect: () => { const b = backOver(L.zone, L.crossed || []); L.leaned = 1; if (L.got) delete L.got.stick; if (L.worn && L.worn.paw === 'stick') L.worn.paw = null; if (!b) return; L.zone = viewZone = A[b].zone; mapAt().at = PLACE_OF[b]; mapAt().walk = null; acts('stick', 'Back the way you came, willow stick', '🦯 The stick leans back the way you came, and you go with it. Then your paw is empty. It\'ll be at the Old Willow again in the morning.'); } });
 Object.defineProperty(A.lean, 'zone', { get: () => L.zone });
+function wayTo(to) {
+  const [z, trail] = ending(), r = crossings(z, to); if (r.ids || inPrologue() || L.leaned || asked('lean')) return r;
+  const b = backOver(z, trail), on = b && crossings(A[b].zone, to); if (!on || !on.ids) return r;
+  if (fetching('stick')) return { ids: ['lean'].concat(on.ids), stick: true };
+  return CLOTHES.stick.when() ? { why: 'No way back today. The Willow Stick could take you' } : r;
+}
 const REWARD = {
   cookie: ['Toad\'s cookie', `A cookie on your doorstep every morning. It adds ${fmtDur(COOKIE)} of daylight.`],
   exam: ['Owl\'s final exam', 'The first Reading step each day is done at once.'],
@@ -10580,12 +10654,15 @@ const MAP_END = '<p>Out past your door, where the Moon\'s light first found you,
   }; }
 Object.assign(MW, {
   worn: () => ({ outfit: worn('outfit'), paw: worn('paw'), shoes: worn('shoes'), hat: worn('hat') }),
-  clothes: () => Object.entries(SLOTS).map(([s, name]) => ({ slot: s, name, on: worn(s), have: Object.keys(CLOTHES).filter(k => CLOTHES[k].slot === s && (PLAIN[s] === k || L.got && L.got[k])).map(k => Object.assign({ id: k }, CLOTHES[k])) })),
+  clothes: () => Object.entries(SLOTS).map(([s, name]) => ({ slot: s, name, on: worn(s), have: Object.keys(CLOTHES).filter(k => CLOTHES[k].slot === s && (PLAIN[s] === k || L.got && L.got[k])).map(k => Object.assign({ id: k }, CLOTHES[k])),
+    away: Object.keys(CLOTHES).filter(k => CLOTHES[k].slot === s && CLOTHES[k].step && !(L.got && L.got[k]) && CLOTHES[k].when() && !(k === 'stick' && L.leaned)).map(k => Object.assign({ id: k, at: CLOTHES[k].kept ? `${whereKept(k)}, ${CLOTHES[k].kept}` : whereKept(k) }, CLOTHES[k])) })),
   wear(k) { const s = CLOTHES[k].slot; if (PLAIN[s] !== k && !(L.got && L.got[k])) return; L.worn = L.worn || {}; L.worn[s] = L.worn[s] === k ? null : k; for (const e of pending()) if (e.wear && !A[e.id].wearing) { e.wear = Object.assign({}, e.wear); delete e.wear[s]; } matched(); },
   buffs, SETS,
   sets: () => Object.keys(SETS).filter(k => SETS[k].pieces.every(p => CLOTHES[p].when())).map(k => ({ icon: SETS[k].icon, name: SETS[k].name, fx: SETS[k].fx, on: setOn(k), left: SETS[k].left(), pieces: SETS[k].pieces.map(p => ({ name: CLOTHES[p].name, icon: CLOTHES[p].icon, on: wears(p), have: inPaw(p) })) })),
+  stickTo: p => !inPrologue() && PLACES[p].z >= 0 && !!wayTo(PLACES[p].z).stick,
+  stick() { if (inPrologue() || !inPaw('stick') || L.leaned || asked('lean')) return null; const to = MW.lean(); return to ? { to } : wears('stick') ? { why: 'Cross something first' } : null; },
   lean() { if (inPrologue() || !inPaw('stick') || L.leaned || asked('lean')) return null; const b = backOver(...ending()); return b ? ZONES[A[b].zone].name : null; },
-  changes(steps) { const on = Object.assign({}, PLAIN); return steps.map(s => { const g = A[s.id] && A[s.id].wear, out = []; if (g) on[CLOTHES[g].slot] = g; for (const k in s.wear || {}) if ((s.wear[k] || null) !== on[k]) { on[k] = s.wear[k] || null; out.push(on[k] ? CLOTHES[on[k]].name : k === 'hat' ? 'your purple bow' : 'bare paws'); } return out.join(', '); }); },
+  changes(steps) { const on = Object.assign({}, PLAIN); let used = false; return steps.map(s => { const g = A[s.id] && A[s.id].wear, out = []; if (g) on[CLOTHES[g].slot] = g; for (const k in s.wear || {}) if ((s.wear[k] || null) !== on[k] && !(used && s.wear[k] === 'stick')) { on[k] = s.wear[k] || null; out.push(on[k] ? CLOTHES[on[k]].name : k === 'hat' ? 'your purple bow' : 'bare paws'); } if (s.id === 'lean') { used = true; on.paw = PLAIN.paw; } return out.join(', '); }); },
   bracelet: () => (charms().length ? Array.from({ length: 12 }, (_, i) => (CHARMS[i] && CHARMS[i][1]() ? CHARMS[i].slice(2) : null)) : null),
 });
 const copyOf = x => JSON.parse(JSON.stringify(x)), atDawn = () => !(L.today || []).length && !(L.time > 0);
@@ -10833,7 +10910,9 @@ function painter(id) {
   for (const k of ['gate', 'cgate']) if (PLACES[k].map === id) { const x = PLACES[k].x, y = PLACES[k].y - 30; things.push({ x, y, gate: k, f: () => {} }); }
   ground();
   const main = c, up = document.createElement('canvas'); up.width = cv.width; up.height = cv.height; c = up.getContext('2d'); c.scale(PX, PX); c.translate(-M.x0, 0); c.lineCap = c.lineJoin = 'round';
-  things.sort((a, b) => a.y - b.y).forEach(t => t.f());
+  const spots = typeof FAR === 'undefined' ? [] : FAR[id] || [], page = c, off = document.createElement('canvas').getContext('2d');
+  things.sort((a, b) => a.y - b.y).forEach(t => { c = spots.some(f => Math.hypot(f.x - t.x, f.y - t.y + 14) < f.r + 8) ? off : page; t.f(); }); c = page;
+  if (spots.length) paintFar(c, id, { tree, pine, shroom, shadow, flower, stone, line, soft: blob });
   brushwork(up, { x0: M.x0, gap: 4.5, len: 9, wide: 2.4, alpha: .42, vary: 15, turn: 1.1, seed: 53 });
   main.setTransform(1, 0, 0, 1, 0, 0); main.drawImage(up, 0, 0); paperGrain(cv);
   return cv;
@@ -10843,15 +10922,16 @@ function moonRing(c, x, y, t) {
   for (const [w, col] of [[11, 'rgba(122,138,196,.9)'], [6, '#eef2ff']]) { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); c.ellipse(x, y - 28, 27 + Math.sin(t) * .7, 37, 0, 0, 7); c.stroke(); } c.restore();
 }
 const MS = .5;
-function paintMist(cv, id, grow) {
+function paintMist(cv, id, grow, lift = 0) {
   const M = MAPS[id], c = cv.getContext('2d'), r = rng(4211); const cw = (M.w - M.x0) * MS; if (cv.width !== cw || cv.height !== M.h * MS) { cv.width = cw; cv.height = M.h * MS; }
   c.setTransform(MS, 0, 0, MS, -M.x0 * MS, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(M.x0, 0, M.w - M.x0, M.h);
   c.fillStyle = id === 'pixie' ? '#8aa7ad' : '#dfe3ea'; c.fillRect(M.x0, 0, M.w - M.x0, M.h);
   for (let i = 0; i < 150; i++) { const x = (M.x0 + r() * (M.w - M.x0)), y = r() * M.h, k = 40 + r() * 110, g = c.createRadialGradient(x, y - k * .2, 2, x, y, k); const col = i % 3 === 0 ? (id === 'pixie' ? '110,143,152' : '190,199,217') : (id === 'pixie' ? '167,193,193' : '249,249,248'); g.addColorStop(0, `rgba(${col},.75)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - k, y - k, k * 2, k * 2); }
   c.globalCompositeOperation = 'destination-out';
   const hole = (x, y, k) => { if (k < 2) return; const g = c.createRadialGradient(x, y, k * .35, x, y, k); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.6, 'rgba(0,0,0,.82)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - k, y - k, k * 2, k * 2); };
-  for (const p in PLACES) if (PLACES[p].map === id && S.seen[p]) hole(PLACES[p].x, PLACES[p].y - 28, 172 * grow(p));
+  for (const p in PLACES) if (PLACES[p].map === id && S.seen[p]) hole(PLACES[p].x, PLACES[p].y - 28, 172 * grow(p) * (1 + lift * 2.2));
   for (const l of LINKS) if (!l[3] && S.seen[l[0]] && S.seen[l[1]] && PLACES[l[0]].map === id) for (let t = .15; t < .9; t += .14) { const [x, y] = along(l, t); hole(x, y, 104 * Math.min(grow(l[0]), grow(l[1]))); }
+  if (lift) { c.globalAlpha = Math.max(0, lift * 1.6 - .6); c.fillStyle = '#000'; c.fillRect(M.x0, 0, M.w - M.x0, M.h); c.globalAlpha = 1; }
 }
 const INK = '#7d4a78';
 function drawBunny(c, x, y, face, hop, night, home, worn) {
@@ -11039,6 +11119,103 @@ function musicCover(key) {
 }
 const SONG_PIC = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#5b4a96"/><stop offset="1" stop-color="#b48ccc"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#s)"/><path d="M17 6.5A14 14 0 1 0 33.4 23.6 11.4 11.4 0 0 1 17 6.5Z" fill="#fff4d2"/><g fill="#fff" stroke="#fff" stroke-linejoin="round"><ellipse cx="22.6" cy="21.4" rx="3" ry="2.3" transform="rotate(-18 22.6 21.4)"/><path d="M25.1 20.6V10.4C26.2 13 29.4 13 28.8 16.6" fill="none" stroke-width="1.5" stroke-linecap="round"/></g></svg>');
 const songPic = () => `<img class="ms-pic" src="${SONG_PIC}" alt="">`;
+const pieceUrl = {}; function piecePic(slot, id) {
+  const k = slot + id; if (pieceUrl[k]) return pieceUrl[k]; const N = 300, Z = 5.4, cv = document.createElement('canvas'); cv.width = cv.height = N; const c = cv.getContext('2d', { willReadFrequently: true }); c.translate(150, 236); c.scale(Z, Z); c.lineCap = c.lineJoin = 'round';
+  const e = (a, b, w, h, r, col, edge) => { c.beginPath(); c.ellipse(a, b, w, h, r, 0, 7); if (edge) { c.strokeStyle = edge; c.lineWidth = 1.3; c.stroke(); } c.fillStyle = col; c.fill(); }, shape = (d, col, edge) => { const p = new Path2D(d); if (edge) { c.strokeStyle = edge; c.lineWidth = 1.4; c.stroke(p); } c.fillStyle = col; c.fill(p); };
+  const f = WEAR[slot][id]; if (!f) return null; if (slot === 'outfit') f(e, shape, 0, () => {}); else f({ c, e, shape, ear() {}, glow() {}, hop: 0, night: 0 });
+  const d = c.getImageData(0, 0, N, N).data; let a = N, b = N, x = 0, y = 0; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (d[(j * N + i) * 4 + 3] > 20) { a = Math.min(a, i); b = Math.min(b, j); x = Math.max(x, i); y = Math.max(y, j); }
+  const s = Math.max(x - a, y - b) + 4, o = document.createElement('canvas'); o.width = o.height = 96; o.getContext('2d').drawImage(cv, (a + x - s) / 2, (b + y - s) / 2, s, s, 0, 0, 96, 96); return pieceUrl[k] = o.toDataURL();
+}
+let glassBg = null; function paintGlass(cv) {
+  const w = 218, h = 258, q = 2; cv.width = w * q; cv.height = h * q; const c = cv.getContext('2d');
+  if (!glassBg) { glassBg = document.createElement('canvas'); glassBg.width = w * q; glassBg.height = h * q; const b = glassBg.getContext('2d'); b.scale(q, q); const g = b.createLinearGradient(0, 0, 0, 190); g.addColorStop(0, '#a9a4dc'); g.addColorStop(.55, '#ecc3da'); g.addColorStop(1, '#ffe6c9'); b.fillStyle = g; b.fillRect(0, 0, w, h);
+    const m = b.createRadialGradient(158, 62, 8, 158, 62, 60); m.addColorStop(0, 'rgba(255,250,225,.95)'); m.addColorStop(1, 'rgba(255,250,225,0)'); b.fillStyle = m; b.fillRect(0, 0, w, h); b.fillStyle = '#fffbe6'; b.beginPath(); b.arc(158, 62, 19, 0, 7); b.fill();
+    const hill = (y, k, col) => { b.fillStyle = col; b.beginPath(); b.moveTo(0, y); b.quadraticCurveTo(w * .3, y - k, w * .6, y); b.quadraticCurveTo(w * .85, y + k * .6, w, y - 6); b.lineTo(w, h); b.lineTo(0, h); b.fill(); }; hill(172, 22, '#a8bfa6'); hill(196, 16, '#8fbb7c'); hill(222, 10, '#7dae6c');
+    brushwork(glassBg, { gap: 8, len: 18, wide: 5, alpha: .4 }); const R = rng(8); b.setTransform(q, 0, 0, q, 0, 0); for (let i = 0; i < 26; i++) { const x = R() * w, y = 212 + R() * 44; b.fillStyle = ['#fff', '#f7b7d0', '#d9c2f5'][i % 3]; for (let k = 0; k < 5; k++) { b.beginPath(); b.arc(x + Math.cos(k * 1.257) * 1.9, y + Math.sin(k * 1.257) * 1.5, 1.4, 0, 7); b.fill(); } b.fillStyle = '#f4c542'; b.beginPath(); b.arc(x, y, 1, 0, 7); b.fill(); } paperGrain(glassBg); }
+  c.drawImage(glassBg, 0, 0); c.scale(q, q); const ny = !!MW.L.nyla; c.save(); c.translate(ny ? 78 : 106, ny ? 226 : 232); c.scale(ny ? 3.7 : 4, ny ? 3.7 : 4); drawBunny(c, 0, 0, 1, 0, 0, false, MW.worn()); c.restore();
+  if (ny) { c.save(); c.translate(180, 246); c.scale(2.05, 2.05); const was = Object.assign({}, nylaNow); nylaNow.v = null; drawNyla(c, 0, 0, -1, 0, 0, false); Object.assign(nylaNow, was); c.restore(); }
+}
+const CHARM_ART = {
+  'The Honey Pot': `<svg aria-hidden="true" viewBox="0 0 30 34"><defs><linearGradient id="chSilver" x1="0" x2="1"><stop offset="0" stop-color="#fbfcff"/><stop offset=".55" stop-color="#cfd5e8"/><stop offset="1" stop-color="#949dbd"/></linearGradient></defs><g stroke="#6a6f92" stroke-width="1.3" stroke-linejoin="round"><path d="M7 13C3 17 3 27 8 31h14c5-4 5-14 1-18Z" fill="url(#chSilver)"/><rect x="6" y="8" width="18" height="6" rx="3" fill="url(#chSilver)"/><path d="M15 8V3" fill="none"/></g><path d="M9 13c1 4 3 4 4 1 1 6 4 6 5 0 1 2 3 2 3-1Z" fill="#f0b43c" stroke="#a8730f" stroke-width=".9"/><path d="M9 18c-1 3-1 6 0 9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+};
+const BOOK_ART = {
+  lore: '<path d="M19 4C11 4 6 9 5 20M19 4c0 8-4 12-12 12M9 13l5-4"/>',
+  stickers: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8Z"/>',
+  keeps: '<path d="M12 20C5 15.5 3.5 12 3.5 9A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 20.5 9c0 3-1.5 6.5-8.5 11Z"/>',
+  road: '<path d="M8 21c8-4-3-7 4-10 4-1.7 1-4 1-4"/><path d="M14 3.5a3 3 0 1 0 3.5 4A3.4 3.4 0 0 1 14 3.5Z"/>',
+};
+const MENUS = {
+  clothes: { name: 'Clothes', shows: () => !isNight(), html: clothesPage },
+  skills: { name: 'Skills', shows: () => !isNight() || MW.traits().some(t => t[2] > 0 || t[3] > 0), html: skillsPage },
+  journal: { name: 'Journal', shows: () => MW.journal().length > 0, html: journalPage },
+  settings: { name: 'Settings', shows: () => true, html: () => '' },
+};
+let menu = null, charmOn = null, menuHtml = '';
+const BARE = { shoes: ['bare', 'Bare paws'], hat: ['bow', 'Your purple bow'] };
+const tipAttr = (...lines) => `data-tip="${esc(lines.filter(Boolean).join('\n'))}"`;
+function clothesPage() {
+  const cl = MW.clothes(), st = MW.sets(), br = MW.bracelet();
+  const tile = (s, p) => { const pic = piecePic(s.slot, p.id), on = p.plain ? !s.have.some(q => q.id === s.on) : s.on === p.id;
+    return `<button class="tile" ${p.at ? 'aria-disabled="true"' : `aria-pressed="${on}" data-wear="${p.id}"`} ${p.plain ? `data-bare="${s.slot}"` : ''} aria-label="${esc(p.name + (p.at ? ', not with you today' : ''))}" ${tipAttr(p.name, p.at ? `Not with you today. Look at: ${p.at}.` : p.line, p.fx)}>${pic ? `<img src="${pic}" alt="">` : `<span class="em">${p.icon}</span>`}</button>`; };
+  const row = s => { const b = BARE[s.slot], on = s.have.find(p => p.id === s.on);
+    return `<div class="slotrow"><div class="top"><small>${esc(s.name)}</small><b>${esc(on ? on.name : b ? b[1] : '')}</b></div>${on && on.fx ? `<small class="fx">${esc(on.fx)}</small>` : ''}<div class="tiles">${(b ? [{ id: b[0], name: b[1], plain: true }] : []).concat(s.have, s.away || []).map(p => tile(s, p)).join('')}</div></div>`; };
+  const n = s => s.pieces.filter(p => p.on).length, sets = !st.length ? '' : st.length < 3 ? st.map(s => `<div class="mset"><b>${s.icon} ${esc(s.name)}</b> · ${s.on ? 'all on' : `${n(s)} of ${s.pieces.length} on`}<small>${esc(s.fx)}${s.on ? ` ${esc(s.left)}.` : ' Wear every piece at once.'}</small></div>`).join('')
+    : `<h3 class="sets">Matching sets</h3><div class="msets">${st.map(s => `<span tabindex="0" class="${s.on ? 'on' : ''}" ${tipAttr(s.name, s.pieces.map(p => p.name).join(', '), s.fx)}>${s.icon} ${s.on ? '✓' : `${n(s)}/${s.pieces.length}`}</span>`).join('')}</div>`;
+  let b = ''; if (br) {
+    const has = br.filter(Boolean), cur = has.find(c => c[1] === charmOn) || has[has.length - 1];
+    const loop = c => (c ? `<button class="ch" aria-pressed="${c === cur && has.length > 1}" data-charm="${esc(c[1])}" aria-label="${esc(c[1])}" ${tipAttr(c[1], c[3])}>${CHARM_ART[c[1]] || `<i>${c[0]}</i>`}</button>` : `<span class="ch none" ${tipAttr('Not yet.')}><i></i></span>`);
+    b = `<div class="sec"><h3>Bear's bracelet</h3><div class="band">${br.slice(0, 12).map(loop).join('')}</div>${br.length > 12 ? `<div class="band side">${br.slice(12).map(loop).join('')}</div>` : ''}<p class="chsay"><b>${esc(cur[1])}.</b> ${esc(cur[2])}<small>${esc(cur[3])}</small></p></div>`; }
+  return `<div class="pg ${cl.some(s => s.have.length + (s.away || []).length > 7) ? 'many' : ''}"><div class="wear"><div><canvas class="glass" role="img" aria-label="You, in what you're wearing"></canvas>${sets}<small class="dawnnote">Clothes go back at dawn. Once you have a piece today, changing is free.</small></div><div>${cl.map(row).join('')}</div></div>${b}</div>`;
+}
+function skillsPage() {
+  const T = MW.traits(), sk = MW.skills(), tal = T.some(t => t[5] != null), w = f => (f * 100).toFixed(0) + '%';
+  return `<div class="pg"><div class="two"><div><h3>Traits</h3><div class="rows"><div class="rw t hd"><i></i><i></i><span>Today</span><span>${tal ? 'Talent' : ''}</span></div>${T.map(([k, n, v, f, tip, t]) => `<div class="rw t" tabindex="0" style="--c:${TRAITS[k]}" ${tipAttr(n, tip)}><b>${n}</b><span class="bar"><i style="width:${w(f)}"></i></span><span class="num">${v}</span><span class="tal">${t == null ? '' : '★ ' + t}</span></div>`).join('')}</div>${tal ? '<small class="under">Traits start fresh each dawn. Talent stays, and makes each trait grow faster.</small>' : ''}</div>`
+    + (sk.length ? `<div><h3>Skills, kept for good</h3><div class="rows">${sk.map(([n, v, f, k]) => `<div class="rw" tabindex="0" ${tipAttr(MW.skillTip(k))}><i aria-hidden="true">${SKILL_ICON[k]}</i><b>${esc(n)}</b><span class="bar"><i style="width:${w(f)}"></i></span><span class="num">${v}</span></div>`).join('')}</div></div>` : '') + '</div></div>';
+}
+function journalPage() {
+  const night = isNight(), B = night ? [] : MW.books(), box = document.createElement('div'); box.innerHTML = night ? '' : MW.signs();
+  const signs = [...box.children].map(e => `<span class="sg ${e.className}" tabindex="0" ${tipAttr(e.title || 'Not found yet.')}>${e.querySelector('b').textContent}\uFE0E</span>`).join('');
+  const shelf = B.map(b => { const nw = fresh(b.key, b.n); return `<button class="bk b-${b.key}" data-open="${b.open}"><b>${b.name}</b><small>${b.n.toLocaleString('en')} ${b.n === 1 ? b.unit : b.unit === 'kept' ? 'kept' : b.unit + 's'}</small><svg viewBox="0 0 24 24" aria-hidden="true">${BOOK_ART[b.key]}</svg>${nw ? `<span class="nw">${nw > 99 ? '99+' : nw} new</span>` : ''}</button>`; }).join('');
+  return (shelf ? `<div class="pg"><div class="shelf4">${shelf}</div>${signs ? `<div class="sky12">${signs}</div>` : ''}</div>` : '')
+    + `<div class="pg msgs" tabindex="0" aria-label="Messages"><ul id="keeps">${MW.journal().slice(0, 40).map(j => `<li class="${j.k === 'loop' ? 'dim' : ''}">${j.t}${songCards(MW.song(j.t))}</li>`).join('')}</ul></div>`;
+}
+const known = () => ({
+  clothes: isNight() ? [] : MW.clothes().flatMap(s => s.have.concat(s.away || []).map(p => p.id)).concat(MW.sets().map(s => s.name), (MW.bracelet() || []).filter(Boolean).map(c => c[1])),
+  skills: ['traits'].concat(MW.skills().map(s => s[3])),
+  journal: isNight() ? ['night'] : MW.books().filter(b => b.key !== 'lore').map(b => b.key + b.n).concat('signs' + (MW.signs().match(/class="found"/g) || []).length),
+});
+function seenSoFar() {
+  const S = MW.S; if (!S.menus) { S.menus = { books: {} }; if (!isNight()) { Object.assign(S.menus, known()); for (const b of MW.books()) S.menus.books[b.key] = b.n; } } return S.menus;
+}
+const isNew = k => { const was = seenSoFar()[k] || [], now = known()[k]; return !!now && now.some(x => !was.includes(x)); };
+const fresh = (key, n) => { const B = seenSoFar().books; if (B[key] == null) B[key] = 0; return Math.max(0, n - B[key]); };
+function drawNav() {
+  for (const k in MENUS) { const b = $('nav').querySelector(`[data-menu="${k}"]`), show = MENUS[k].shows(), nw = show && menu !== k && !MW.S.revisit && k !== 'settings' && isNew(k), say = MENUS[k].name + (nw ? ', something new' : '');
+    b.hidden = !show; b.querySelector('.dot').hidden = !nw; if (b.getAttribute('aria-label') !== say) b.setAttribute('aria-label', say); if (b.getAttribute('aria-expanded') !== String(menu === k)) b.setAttribute('aria-expanded', String(menu === k)); if ((b.getAttribute('aria-disabled') === 'true') !== !!planning) b.setAttribute('aria-disabled', String(!!planning)); b.dataset.tip = planning ? 'Close your plan first' : innerWidth <= 1100 ? MENUS[k].name : ''; }
+}
+function openMenu(k, back) {
+  if (k && planning) return toast('Close your plan first. The menus come back with the day.');
+  const was = menu, e = $('side'); menu = k; menuHtml = ''; e.hidden = !k; document.body.classList.toggle('menued', !!k); askAgain(false); if (k) { closeMusic(); $('routes').hidden = true; e.className = 'menu ' + k; $('sideT').textContent = MENUS[k].name; $('setBox').hidden = k !== 'settings'; $('mem').innerHTML = ''; if (k === 'settings') showSound(); drawDock(); }
+  drawMenu(); if (k) $('sideX').focus({ preventScroll: true }); else if (was && back) $('nav').querySelector(`[data-menu="${was}"]`).focus({ preventScroll: true });
+}
+function drawMenu() {
+  drawNav(); if (!menu) return; if (!MENUS[menu].shows()) return openMenu(null); if (!MW.S.revisit && menu !== 'settings') { const s = seenSoFar(), now = known()[menu]; s[menu] = menu === 'clothes' ? [...new Set((s[menu] || []).concat(now))] : now; }
+  const h = MENUS[menu].html(); if (h === menuHtml) return; menuHtml = h;
+  const m = $('mem'), all = () => [...m.querySelectorAll('button, [tabindex]')], at = all().indexOf(document.activeElement), pg = () => m.querySelector('.pg:last-child'), y = pg() ? pg().scrollTop : 0;
+  m.innerHTML = h; $('side').classList.toggle('few', menu === 'skills' ? !MW.skills().length : menu === 'journal' && isNight()); if (pg()) pg().scrollTop = y; if (at >= 0 && all()[at]) all()[at].focus({ preventScroll: true });
+  const g = m.querySelector('.glass'); if (g) paintGlass(g);
+}
+function askAgain(on) { $('againBox').hidden = on; $('sureBox').hidden = !on; }
+function setUpMenus() {
+  $('nav').addEventListener('click', e => { const b = e.target.closest('[data-menu]'); if (b) openMenu(menu === b.dataset.menu ? null : b.dataset.menu, true); }); $('sideX').onclick = () => openMenu(null, true);
+  $('mem').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.charm) charmOn = d.charm;
+    else if (d.bare) { const on = MW.worn()[d.bare]; if (on) MW.wear(on); redrawCard(); }
+    else if (d.wear) { if (!Object.values(MW.worn()).includes(d.wear)) MW.wear(d.wear); redrawCard(); }
+    else if (d.open) { const k = MW.books().find(x => x.open === d.open); seenSoFar().books[k.key] = k.n; MW[d.open](); showOriginal(); }
+    else return; drawMenu(); save(); });
+  $('reset').onclick = () => { askAgain(true); $('keepOn').focus(); }; $('keepOn').onclick = () => { askAgain(false); $('reset').focus(); }; $('resetGo').onclick = () => { openMenu(null); begin(true); };
+}
 function paintHome() {
   const cv = document.createElement('canvas'); cv.width = HOME.w * PX; cv.height = HOME.h * PX; const c = cv.getContext('2d'); c.scale(PX, PX); c.lineCap = c.lineJoin = 'round'; const r = rng(7717);
   const blob = (x, y, rx, ry, col, a = 1) => { c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); c.globalAlpha = 1; };
@@ -11169,7 +11346,7 @@ function drawMap(now, dt) {
   mx.restore(); const tip = wantPlace();
   for (const [id, b] of nodes) { const p = PLACES[id], [x, y] = toS(p.x, p.y + 12); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.classList.toggle('here', !w.walking && MW.L.map && MW.L.map.at === id); b.classList.toggle('sel', sel === id); b.classList.toggle('want', tip === id && sel !== id); b.style.opacity = growOf(id) < .5 ? 0 : 1; }
 }
-function frameRoom() { const wide = W > 1000, side = wide && !$('side').hidden ? 354 : 0, w = wide ? W - 356 - side : W, h = wide ? H : Math.min(H * .62, W * .64); cam.z = Math.min(w / 1090, h / 690); cam.x = 750 - (W - w - 2 * side) / 2 / cam.z; cam.y = 460 + (H - h) / 2 / cam.z; }
+function frameRoom() { const wide = W > 1000, w = wide ? W - 356 : W, h = wide ? H : Math.min(H * .62, W * .64); cam.z = Math.min(w / 1090, h / 690); cam.x = 750 - (W - w) / 2 / cam.z; cam.y = 460 + (H - h) / 2 / cam.z; }
 function drawHome(now, dt) {
   const night = isNight(), p = night ? MW.pos() : (({ x, y, map, walking, face }) => ({ x: walking ? x : x + 52, y: walking ? y : y - 16, to: walking, face, map }))(whereNow()), me = night || p.map === 'home', Q = spotsNow(); if (!cam.free) frameRoom();
   if (!painted.home) painted.home = paintHome(); const vw = W / cam.z, vh = H / cam.z, x0 = cam.x - vw / 2, y0 = cam.y - vh / 2; if (p.to) lastFace = p.face;
@@ -11205,7 +11382,7 @@ const planChanged = () => JSON.stringify(planning.steps) !== planning.was || pla
 function openPlan(steps = [], route = null) {
   if (!MW.canPlan()) return; const s = JSON.parse(JSON.stringify(steps)).map(x => Object.assign(x, { until: x.until || 0 }));
   planning = { id: route ? route.id : null, name: route ? route.name : '', steps: s, at: s.length, undo: [], leaving: false }; planning.was = route ? JSON.stringify(s) : '[]'; planning.name0 = planning.name;
-  $('routes').hidden = $('side').hidden = true; $('memBtn').setAttribute('aria-expanded', 'false'); document.body.classList.add('planning'); showTip(null); replan(); if (viewMap === 'home') look('hollow', 'burrow');
+  openMenu(null); $('routes').hidden = true; document.body.classList.add('planning'); showTip(null); replan(); if (viewMap === 'home') look('hollow', 'burrow');
 }
 function closePlan() { planning = null; planBox.hidden = true; document.body.classList.remove('planning'); for (const [, b] of nodes) delete b.dataset.plan; sel = null; redrawCard(); drawDock(); save(); }
 function replan() { const p = planning; p.at = Math.min(p.at, p.steps.length); p.f = MW.planAhead(p.steps); p.here = p.at === p.steps.length ? p.f : MW.planAhead(p.steps.slice(0, p.at)); drawPlan(); redrawCard(); numberPlaces(); save(); }
@@ -11299,7 +11476,7 @@ function dawnCheck() {
   setTimeout(() => { $('night').classList.remove('on'); hold = false; if (MW.modal()) showOriginal(); }, calm ? 500 : d.loop <= 2 ? 1900 : 1100); save();
 }
 function settle() {
-  const n = isNight(); if (n === nightWas) return; nightWas = n; sel = n ? null : 'burrow'; redrawCard(); document.body.classList.toggle('night', n); $('routes').hidden = $('side').hidden = true; $('memBtn').setAttribute('aria-expanded', 'false'); cam.free = false; mapWas = ''; lines = [];
+  const n = isNight(); if (n === nightWas) return; nightWas = n; sel = n ? null : 'burrow'; redrawCard(); document.body.classList.toggle('night', n); $('routes').hidden = true; openMenu(null); cam.free = false; mapWas = ''; lines = [];
   if (n) { nylaAt.x = ROOMS.window.x - 122; nylaAt.y = 462; viewMap = 'home'; } else { for (const p in PLACES) MW.known(p); viewMap = 'hollow'; cam.x = PLACES.burrow.x + 200; cam.y = PLACES.burrow.y; cam.z = 1.15; }
   dirtyMist = true; buildNodes(); drawDock(); drawSide(); drawLog.h = ''; drawLog(); save();
 }
@@ -11320,7 +11497,7 @@ function stepRow(s) {
   const open = night ? !shut.has(s.id) : openLore === s.id;
   if ((s.times || night || s.tried) && s.lore) more.push(`<button class="btn quiet ${s.unread ? 'new' : ''}" data-lore="${s.id}" aria-expanded="${open}">📜 Lore${s.unread ? ' · new' : s.loreMore ? ' · more to find' : ''}</button>`);
   const note = s.oneWay ? 'One way until dawn' : '', first = s.crosses.length ? 'First: ' + s.crosses.join(', then ') : '';
-  return `<div class="step"><button class="act" data-a="${s.id}" ${s.locked ? 'aria-disabled="true"' : ''}><i class="fill"></i><span class="m"><em>${s.traits.map(k => `<i style="color:${TRAITS[k]}">${MW.STATS[k].name}</i>`).join('')}</em><span>${s.skill ? `<i class="ski" role="img" aria-label="Trains ${esc(MW.SKILLS.find(k => k[0] === s.skill)[1])}" data-tip="${esc('Trains ' + MW.skillTip(s.skill))}">${SKILL_ICON[s.skill]}</i>` : ''} ${s.was ? `<s data-tip="Without what you're wearing">${s.was}</s> ` : ''}<b class="tm ${s.was ? 'dressed' : ''}">${s.time}</b></span>${s.mastery ? `<span class="mast" data-tip="${esc(s.masteryTip)}">${s.mastery}</span>` : ''}</span><span class="t"><b>${pic(s.icon)} ${esc(s.name)}${s.fresh ? ' <em class="newtag">new</em>' : ''}</b><small>${esc(s.desc)}</small></span><span class="extra">${s.extra}${s.locked && !s.extra.includes(esc(s.locked)) ? `<span class="why">🔒 ${esc(s.locked)}</span>` : ''}${s.change ? `<span class="cross">🧺 Change and go: ${esc(s.change)}</span>` : ''}${s.notes.map(n => `<span class="buff">${esc(n)}</span>`).join('')}${s.find ? `<span>🎓 ${esc(s.find)}</span>` : ''}${first && !s.locked ? `<span class="cross">🌊 ${esc(first)}</span>` : ''}${note && !s.locked ? `<span class="cross">↪ ${note}</span>` : ''}${s.omen ? `<span class="late">🌙 ${s.omen}</span>` : ''}</span></button>` +
+  return `<div class="step"><button class="act" data-a="${s.id}" ${s.locked ? 'aria-disabled="true"' : ''}><i class="fill"></i><span class="m"><em>${s.traits.map(k => `<i style="color:${TRAITS[k]}">${MW.STATS[k].name}</i>`).join('')}</em><span>${s.skill ? `<i class="ski" role="img" aria-label="Trains ${esc(MW.SKILLS.find(k => k[0] === s.skill)[1])}" data-tip="${esc('Trains ' + MW.skillTip(s.skill))}">${SKILL_ICON[s.skill]}</i>` : ''} ${s.was ? `<s data-tip="Without what you're wearing">${s.was}</s> ` : ''}<b class="tm ${s.was ? 'dressed' : ''}">${s.time}</b></span>${s.mastery ? `<span class="mast" data-tip="${esc(s.masteryTip)}">${s.mastery}</span>` : ''}</span><span class="t"><b>${pic(s.icon)} ${esc(s.name)}${s.fresh ? ' <em class="newtag">new</em>' : ''}</b><small>${esc(s.desc)}</small></span><span class="extra">${s.extra}${s.locked && !s.extra.includes(esc(s.locked)) ? `<span class="why">🔒 ${esc(s.locked)}</span>` : ''}${s.change ? `<span class="cross">🧺 Change and go: ${esc(s.change)}</span>` : ''}${s.notes.map(n => `<span class="buff">${esc(n)}</span>`).join('')}${s.find ? `<span>🎓 ${esc(s.find)}</span>` : ''}${s.stick && !s.locked ? '<span class="cross">🦯 The Willow Stick will take you back across. It takes no daylight, and then the stick is gone until dawn.</span>' : ''}${first && !s.locked ? `<span class="cross">🌊 ${esc(first)}</span>` : ''}${note && !s.locked ? `<span class="cross">↪ ${note}</span>` : ''}${s.omen ? `<span class="late">🌙 ${s.omen}</span>` : ''}</span></button>` +
     `<div class="more">${more.join('')}</div>${open ? (night ? s.loreNext : s.lore) : ''}</div>`;
 }
 const spentRow = s => `<div class="step spent"><p>✓ ${esc(s.name)}</p>${noteOf(s)}${s.lore ? `<div class="more"><button class="btn quiet" data-lore="${s.id}" aria-expanded="${!shut.has(s.id)}">📜 Lore</button></div>${shut.has(s.id) ? '' : s.lore}` : ''}</div>`;
@@ -11336,15 +11513,15 @@ function drawCard() {
   const c = $('card'), r = sel && spotsNow()[sel]; if (!r || r.map !== viewMap || (!isNight() && !S.seen[sel])) { c.hidden = true; cardSig = ''; return; }
   if (isNight()) for (const id of r.steps) if (!shut.has(id) && (MW.step(id) || MW.spent(id))) MW.readLore(id);
   const list = r.steps.map(id => (planning ? MW.planStep(id, planning.here) : MW.step(id))).filter(Boolean), night = isNight(), open = list.filter(s => night || !(s.done && s.finished)), spent = planning ? [] : r.steps.map(MW.spent).filter(Boolean), over = list.filter(s => !open.includes(s)).concat(night ? [] : spent), rows = night ? r.steps.map(id => list.find(s => s.id === id) || spent.find(s => s.id === id)).filter(Boolean) : open;
-  const kind = r.card ? (planning && r.card !== 'out' ? '' : cardExtra(r.card)) : sel === 'burrow' ? '<button class="walk" data-look="home">Look inside</button>' : '', sig = sel + cardMode + openLore + amt + kind + list.map(s => [s.id, s.time, s.was, s.change, s.notes.join(), s.locked, s.times, s.unread, s.extra, s.find, s.omen, s.crosses, s.oneWay, s.left, s.free, s.repeats, s.dare, s.tried, s.desc, s.fresh, shut.has(s.id)].join('~')).join() + spent.map(s => [s.id, s.unread, s.lore.length, shut.has(s.id)]).join();
+  const kind = r.card ? (planning && r.card !== 'out' ? '' : cardExtra(r.card)) : sel === 'burrow' ? '<button class="walk" data-look="home">Look inside</button>' : '', lean = !night && !planning && MW.stickTo(sel) ? `<button class="walk" data-lean>🦯 Go back to ${esc(MW.lean() || '')}</button>` : '', sig = lean + sel + cardMode + openLore + amt + kind + list.map(s => [s.id, s.time, s.was, s.change, s.notes.join(), s.locked, s.times, s.unread, s.extra, s.find, s.omen, s.crosses, s.stick, s.oneWay, s.left, s.free, s.repeats, s.dare, s.tried, s.desc, s.fresh, shut.has(s.id)].join('~')).join() + spent.map(s => [s.id, s.unread, s.lore.length, shut.has(s.id)]).join();
   if (sig !== cardSig) {
     cardSig = sig; const f = document.activeElement && c.contains(document.activeElement) ? document.activeElement.dataset : null, key = f && ['a', 'u', 'm', 'all', 'lore'].find(k => f[k]), keep = key ? `[data-${key}="${f[key]}"]` : null, top = c.scrollTop;
     const amounts = !night && MW.U('amounts') && open.some(s => !s.locked && !s.once) ? `<div class="amts" role="group" aria-label="How many times">${[1, 5, 10, 25].map(n => `<button data-n="${n}" aria-pressed="${n === amt}">×${n}</button>`).join('')}</div>` : '';
-    c.innerHTML = `${cardHead(r.name)}<p>${esc(typeof r.blurb === 'function' ? r.blurb(MW) : r.blurb)}</p>${kind}${amounts}${rows.map(s => (spent.includes(s) ? spentRow(s) : stepRow(s))).join('')}${overList(over)}`; c.scrollTop = top;
+    c.innerHTML = `${cardHead(r.name)}<p>${esc(typeof r.blurb === 'function' ? r.blurb(MW) : r.blurb)}</p>${kind}${lean}${amounts}${rows.map(s => (spent.includes(s) ? spentRow(s) : stepRow(s))).join('')}${overList(over)}`; c.scrollTop = top;
     c.querySelector('.x').onclick = () => { sel = null; drawCard(); }; c.querySelector('[data-dock]').onclick = () => { cardMode = cardMode === 'dock' ? 'float' : 'dock'; redrawCard(); save(); };
     const on = (q, fn) => c.querySelectorAll(q).forEach(b => { b.onclick = () => { fn(b.dataset); redrawCard(); drawDock(); }; }), ask = (id, n, u) => { if (planning) return planAsk(id, n, u); if (!MW.ask(id, n, u)) toast(MW.no); else { MW.readLoreSeen(id); } };
     on('[data-a]', d => ask(d.a, list.find(s => s.id === d.a).once ? 1 : night ? 1 : amt)); on('[data-u]', d => ask(d.u, 1, 'find')); on('[data-m]', d => ask(d.m, 1, 'moon')); on('[data-all]', d => ask(d.all, 1, 'all'));
-    on('[data-dare]', d => { MW.dare(d.dare); }); on('[data-lore]', d => { if (isNight()) { shut.delete(d.lore) || shut.add(d.lore); save(); } else openLore = openLore === d.lore ? null : d.lore; MW.readLore(d.lore); }); on('[data-n]', d => { amt = +d.n; }); on('[data-look]', d => { sel = null; if (!planning && MW.door(d.look)) cam.free = false; look(d.look, d.look === 'hollow' ? 'burrow' : null); }); on('[data-bed]', () => { MW.toBed(); });
+    on('[data-dare]', d => { MW.dare(d.dare); }); on('[data-lore]', d => { if (isNight()) { shut.delete(d.lore) || shut.add(d.lore); save(); } else openLore = openLore === d.lore ? null : d.lore; MW.readLore(d.lore); }); on('[data-n]', d => { amt = +d.n; }); on('[data-look]', d => { sel = null; if (!planning && MW.door(d.look)) cam.free = false; look(d.look, d.look === 'hollow' ? 'burrow' : null); }); on('[data-bed]', () => { MW.toBed(); }); on('[data-lean]', () => { MW.S.flags.stickTold = true; if (!MW.ask('lean')) toast(MW.no); });
     on('[data-book]', d => { MW[d.book](); showOriginal(); }); on('[data-night]', revisit); if (keep) { const b = c.querySelector(keep); if (b) b.focus({ preventScroll: true }); }
   }
   c.hidden = false; c.querySelectorAll('.act').forEach(b => { const s = list.find(x => x.id === b.dataset.a), go = s && s.now && MW.doing() === s.id; b.classList.toggle('on', !!go); b.firstChild.style.transform = `scaleX(${go ? Math.min(1, s.prog) : 0})`; });
@@ -11365,10 +11542,11 @@ function drawDock() {
   let h; if (q.length) h = nowBar(`data-x="${q[0].uid}"`) + q.slice(1, 5).map(e => `<span class="chip${late[e.uid] ? ' late' : ''}">${esc(chip(e))}${late[e.uid] ? ' · ' + late[e.uid] : ''}<button data-x="${e.uid}" aria-label="Remove ${esc(e.name)}">✕</button></span>`).join('') + (q.length > 5 ? `<span class="lead">+${q.length - 5} more</span>` : '') + '<button class="btn" data-k="stop">Stop</button>';
   else if (fresh) h = `<span class="lead">Dawn</span><button class="btn pri" data-k="yest">Follow yesterday's steps</button>${(MW.S.routes || []).slice(0, 3).map((r, i) => `<button class="btn" data-k="r${i}">${esc(r.name)}</button>`).join('')}`;
   else h = `<span class="lead">Time is waiting for you.</span>${!night && MW.U('restart') && (MW.L.today || []).length ? '<button class="btn" data-k="bed">Go to bed early</button>' : ''}`;
-  const back = night ? null : MW.lean(); if (back) h += `<button class="btn" data-k="lean" data-tip="Once a day, for no daylight">🦯 Lean on the Willow Stick: back to ${esc(back)}</button>`;
+  const back = night ? null : MW.stick(); if (back) h += back.to ? `<button class="btn lean ${MW.S.flags.stickTold ? '' : 'point'}" data-k="lean">🦯 Lean on the Willow Stick: back to ${esc(back.to)}<small>free, once a day</small></button>` : `<button class="btn lean" data-k="lean" aria-disabled="true">🦯 Lean on the Willow Stick<small>${back.why}</small></button>`;
+  if (MW.S.revisit) h += '<button class="btn" data-k="today">Back to today</button>';
   d.innerHTML = h + (night ? '' : `<button class="btn" data-k="routes" aria-expanded="${!$('routes').hidden}">Routes</button>`); drawNow();
   d.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => { MW.drop(+b.dataset.x); drawDock(); }; });
-  d.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const k = b.dataset.k; if (k === 'yest') MW.follow(MW.S.lastDay); else if (k === 'stop') MW.stop(); else if (k === 'bed') MW.toBed(); else if (k === 'lean') { if (!MW.ask('lean')) toast(MW.no); redrawCard(); } else if (k === 'routes') { $('routes').hidden = !$('routes').hidden; drawRoutes(); } else MW.follow(MW.S.routes[+k.slice(1)].steps); drawDock(); }; });
+  d.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const k = b.dataset.k; if (k === 'today') return revisit(); if (k === 'yest') MW.follow(MW.S.lastDay); else if (k === 'stop') MW.stop(); else if (k === 'bed') MW.toBed(); else if (k === 'lean') { MW.S.flags.stickTold = true; if (!MW.ask('lean')) toast(MW.no); redrawCard(); } else if (k === 'routes') { $('routes').hidden = !$('routes').hidden; if (!$('routes').hidden) openMenu(null); drawRoutes(); } else MW.follow(MW.S.routes[+k.slice(1)].steps); drawDock(); }; });
 }
 const stepText = s => esc(MW.name(s.id)) + (s.until ? ', ' + UNTIL[s.until] : s.n > 1 ? ' ×' + s.n : '');
 const stepsText = steps => { const c = MW.changes(steps); return steps.map((s, i) => stepText(s) + (c[i] ? ` <em>(changes into ${esc(c[i])})</em>` : '')); };
@@ -11386,21 +11564,7 @@ function drawBag() {
   const bag = MW.bag(), room = isNight() ? null : MW.room(), h = (bag.map(([ic, nm, n]) => `<span data-tip="${esc(nm)}" tabindex="0" role="img" aria-label="${n} ${esc(nm)}">${ic}${n > 1 ? `<b>${n}</b>` : ''}</span>`).join('') || '<small>Empty basket</small>') + (MW.L.nyla ? '<span data-tip="Nyla is with you" tabindex="0" role="img" aria-label="Nyla is with you">' + pic('🐶') + '</span>' : '') + (room ? `<small data-tip="Room in the basket: ${room[0]} of ${room[1]} used" tabindex="0">${room[0]}/${room[1]}</small>` : '');
   if (h !== drawBag.h) { drawBag.h = h; $('bag').innerHTML = h; }
 }
-function drawSide() {
-  drawBag(); drawSkills(); if ($('side').hidden) return; const night = isNight(), tal = MW.traits().some(t => t[5] != null), sig = [];
-  const bar = (n, v, f, c, tip, t) => `<div class="tr" style="--c:${c}" data-tip="${esc(tip)}"><b>${n}</b><span class="bar"><i style="width:${(f * 100).toFixed(0)}%"></i></span><span class="num">${v}</span><span class="num day">${t == null ? '' : '★' + t}</span></div>`;
-  let h = '';
-  const cl = night ? [] : MW.clothes(); if (cl.length) h += '<h3>What you\'re wearing</h3>' + cl.map(s => `<div class="slot"><small>${s.name}</small><span>${s.have.length ? s.have.map(p => `<button class="btn ${s.on === p.id ? 'on' : ''}" data-wear="${p.id}" aria-pressed="${s.on === p.id}" data-tip="${esc(p.line)}">${p.icon} ${esc(p.name)}</button>${s.on === p.id && p.fx ? `<small class="fx">${esc(p.fx)}</small>` : ''}`).join('') : `<small>${s.slot === 'hat' ? 'Your purple bow' : 'Bare paws'}</small>`}</span></div>`).join('') + '<small>Clothes go back where they came from at dawn. Once you have a piece today, changing is free.</small>';
-  const st = night ? [] : MW.sets(); if (st.length) h += '<h3>Matching sets</h3>' + st.map(s => `<p class="charm"><b>${s.icon} ${esc(s.name)}</b> ${s.pieces.map(p => `${p.on ? '✓' : p.have ? '🧺' : '○'} ${esc(p.name)}`).join(' · ')} <small>${esc(s.fx)}${s.on ? ' ' + esc(s.left) + '.' : ' Wear every piece at once.'}</small></p>`).join('');
-  const br = night ? null : MW.bracelet(); if (br) h += `<h3>Bear's bracelet</h3><div class="charms">${br.map(c => (c ? `<span data-tip="${esc(c[1])}" role="img" aria-label="${esc(c[1])}">${c[0]}</span>` : '<span class="none" data-tip="Not yet.">○</span>')).join('')}</div>${br.filter(Boolean).map(c => `<p class="charm"><b>${esc(c[1])}</b> ${esc(c[2])} <small>${esc(c[3])}</small></p>`).join('')}`;
-  h += `<h3>Traits${tal ? ' · today · ★ talent' : ' · today'}</h3>` + MW.traits().map(([k, n, v, f, tip, t]) => bar(n, v, f, TRAITS[k], tip, t)).join('') + (tal ? '<small>Traits start fresh each dawn. Talent stays, and makes each trait grow faster.</small>' : '');
-  const sg = night ? '' : MW.signs(); if (sg) h += '<h3>Constellations</h3><div class="signs">' + sg + '</div>';
-  const sk = MW.skills(); if (sk.length) h += '<h3>Skills · kept for good</h3>' + sk.map(([n, v, f, k]) => `<div class="sksec"><i aria-hidden="true">${SKILL_ICON[k]}</i><b>${esc(n)}</b><span class="bar"><i style="width:${(f * 100).toFixed(0)}%"></i></span><span class="num">${v}</span><small>Grows from ${esc(MW.grows(k))}.</small></div>`).join('');
-  const J = MW.journal().slice(0, 24).map(j => `<li class="${j.k === 'loop' ? 'dim' : ''}"><small>${j.t}</small>${songCards(MW.song(j.t))}</li>`).join('') || '<li><small>Nothing yet. Just a quiet night at home.</small></li>';
-  if (h + J === drawSide.h) return; drawSide.h = h + J;
-  $('sideT').textContent = 'Bunny'; $('sideS').textContent = ''; $('mem').innerHTML = h; $('keepsH').textContent = 'Journal'; $('keeps').innerHTML = J; $('nightBtn').hidden = !MW.S.revisit; $('nightBtn').textContent = 'Back to today';
-  $('mem').querySelectorAll('[data-wear]').forEach(b => { b.onclick = () => { MW.wear(b.dataset.wear); drawSide.h = ''; drawSide(); redrawCard(); }; });
-}
+function drawSide() { drawBag(); drawSkills(); drawMenu(); }
 function drawSkills() {
   const Q = spotsNow(), at = Q[sel] || (MW.L.map && Q[MW.L.map.at]), near = (at ? at.steps : []).map(MW.step).filter(Boolean).map(s => s.skill), id = MW.doing(), on = id && MW.step(id) && MW.step(id).skill;
   const box = $('skills'), has = MW.skills(); for (const e of [...box.children]) if (!has.some(x => x[3] === e.dataset.sk)) e.remove();
@@ -11439,7 +11603,7 @@ function musicInside(pl, where) {
   return `${musicCover(pl.key)}<div class="mc-body"><small class="mc-where">${esc(where)}</small><h2 class="mc-name" id="mcName">${esc(pl.name)}</h2><a class="mc-play" href="${esc(pl.url)}" target="_blank" rel="noopener">Play in Spotify</a><small class="mc-hint">Opens in a new tab</small></div><button class="mc-x" aria-label="Close">✕</button>`;
 }
 function openMusic() {
-  if (!MW.playlist()) return;
+  if (!MW.playlist()) return; openMenu(null);
   const c = document.createElement('div'); c.className = 'mcard'; c.id = 'musicCard'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-labelledby', 'mcName'); document.body.append(c);
   c.onclick = e => { if (e.target.closest('.mc-x')) closeMusic(true); }; drawMusic(); c.querySelector('.mc-play').focus({ preventScroll: true });
 }
@@ -11469,7 +11633,7 @@ function showGains() {
   for (const g of MW.gains.splice(0)) {
     if (g.full) { pop('full', { icon: '🧺', text: 'Your basket is full' }); bump('bag'); continue; }
     if (MW.L.nyla && NYLA_TREATS.has(g.k)) nylaFeels('begging', 3, 1 / 4);
-    if (g.gift) glint = performance.now(); pop('g' + g.k + g.gift, Object.assign({}, g, { n: g.spot ? 0 : g.n })); drawBag(); bump(g.kind === 2 ? 'memBtn' : 'bag');
+    if (g.gift) glint = performance.now(); pop('g' + g.k + g.gift, Object.assign({}, g, { n: g.spot ? 0 : g.n })); drawBag(); bump(g.kind === 2 ? 'clothesBtn' : 'bag');
   }
 }
 function placePops() {
@@ -11512,7 +11676,7 @@ function frame(ms) {
     acc = 0; if (!isNight()) for (const p in PLACES) if (!S.seen[p] && MW.known(p)) { grown[p] = calm ? 1 : 0; dirtyMist = true; if (PLACES[p].map !== 'home') tell('🗺️ ' + esc(PLACES[p].name), 'place'); buildNodes(); }
     for (const [id, b] of nodes) outline(b, spotsNow()[id].name, planning ? MW.planState(id, planning.here) : MW.placeState(id)); if (planning) numberPlaces();
     markTab(); drawCard(); drawSide(); drawLog(); drawTop(); fitNames(); const tt = MW.toast(); if (tt && tt !== frame.toast) toast(tt); frame.toast = tt; drawTip();
-    const sig = MW.asking().map(e => e.uid + '.' + e.left).join() + '|' + (MW.L.today || []).length + isNight() + JSON.stringify(late) + MW.U('restart') + (isNight() ? '' : MW.lean()); late = MW.asking().length ? lateOf() : {}; if (sig !== frame.sig) { frame.sig = sig; drawDock(); }
+    const sig = MW.asking().map(e => e.uid + '.' + e.left).join() + '|' + (MW.L.today || []).length + isNight() + JSON.stringify(late) + MW.U('restart') + (isNight() ? '' : JSON.stringify(MW.stick()) + !!MW.S.flags.stickTold); late = MW.asking().length ? lateOf() : {}; if (sig !== frame.sig) { frame.sig = sig; drawDock(); }
     if (Date.now() - saved > 4000) { saved = Date.now(); save(); }
   } else if (!$('card').hidden) moveCard();
   requestAnimationFrame(frame);
@@ -11552,21 +11716,20 @@ $('find').onclick = () => { if (!isNight()) look(whereNow().map, MW.L.map && MW.
 document.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { const v = +b.dataset.s; paused = v === 0; if (v) MW.setSpeed(v); drawTop(); }; });
 $('log').addEventListener('scroll', () => $('log').classList.toggle('back', $('log').scrollTop > 2));
 $('coachSkip').onclick = () => { MW.skipCoach(); drawLog(); }; $('coachNext').onclick = () => { MW.nextCoach(); drawLog(); };
-function revisit() { if (MW.S.revisit) MW.leaveRevisit(); else MW.startRevisit(); heard = null; settle(); showOriginal(); } $('nightBtn').onclick = revisit;
+function revisit() { if (MW.S.revisit) MW.leaveRevisit(); else MW.startRevisit(); heard = null; settle(); showOriginal(); }
 const SOUND = ['sndMusic', 'sndMusicVol', 'sndSfx', 'sndSfxVol'].map($);
 const showSound = () => { const s = MW.sound(); for (const e of SOUND) e[e.type === 'checkbox' ? 'checked' : 'value'] = s[e.id]; };
 for (const e of SOUND) e.addEventListener('input', () => { MW.setSound(Object.fromEntries(SOUND.map(x => [x.id, x.type === 'checkbox' ? x.checked : x.value]))); save(); });
 $('musicBtn').onclick = () => (musicOpen() ? closeMusic(true) : openMusic());
 addEventListener('pointerdown', e => { if (musicOpen() && !e.target.closest('#musicCard, #musicBtn')) closeMusic(); });
-$('memBtn').onclick = () => { showSound(); const o = $('side').hidden; $('side').hidden = !o; $('memBtn').setAttribute('aria-expanded', String(o)); drawSide.h = ''; drawSide(); };
+setUpMenus();
 $('codeCopy').onclick = () => { save(); const e = $('code'); e.value = btoa(unescape(encodeURIComponent(localStorage.getItem(KEY) || ''))); e.focus(); e.select(); Promise.resolve().then(() => navigator.clipboard.writeText(e.value)).then(() => toast('Save code copied.'), () => toast('Here\'s your save code. Copy it from the box.')); };
 let sure = 0; $('codeLoad').onclick = () => {
   const old = localStorage.getItem(KEY), no = () => toast('That isn\'t a save code from this page.'); let t; try { t = decodeURIComponent(escape(atob($('code').value.trim()))); const S = JSON.parse(t).mw.S; if (!S.stat && !S.talent) throw 0; } catch (e) { return no(); }
   if (Date.now() - sure > 4000) { sure = Date.now(); toast('This replaces the game on this page. Tap again to load it.'); return; } sure = 0;
   localStorage.setItem(KEY, t); if (!load()) { localStorage.setItem(KEY, old || ''); load(); return no(); } begin(); $('code').value = ''; toast('Welcome back. Your game is loaded.');
 };
-let armed = 0; $('reset').onclick = () => { if (Date.now() - armed > 4000) { armed = Date.now(); $('reset').textContent = 'Tap again to start over'; return; } begin(true); $('reset').textContent = 'Start over'; armed = 0; };
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('beat').open) { if (musicOpen()) return closeMusic(true); if (planning && sel === null) return planBox.querySelector('[data-k=leave]').click(); sel = null; $('routes').hidden = true; drawDock(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('beat').open) { if (musicOpen()) return closeMusic(true); if (menu) return openMenu(null, true); if (planning && sel === null) return planBox.querySelector('[data-k=leave]').click(); sel = null; $('routes').hidden = true; drawDock(); } });
 addEventListener('resize', size); addEventListener('pagehide', () => save()); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 function openAgain() {
   const p = reopen; reopen = undefined; if (p === undefined) return; if (p === null) { sel = null; redrawCard(); return; }
