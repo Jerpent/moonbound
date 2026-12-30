@@ -10081,7 +10081,7 @@ const spots = () => (inPrologue() ? ROOMS : PLACES);
 const mapAt = () => L.map || (L.map = { at: inPrologue() ? 'rug' : 'burrow', walk: null });
 const turnedUp = () => Object.keys(S.seen).length + '|' + ORDER.filter(id => visible(A[id]) && !lockedWhy(A[id])).length + '|' + SKILLS.map(([k]) => skillLvl(k)).join();
 const barLeft = a => !!a.track && pctRaw(a.track) < 100;
-const loreLeft = a => did(a.id) > 0 && !(a.limited && !a.track) && (ACTION_LORE[a.id] || []).some(([n]) => n > did(a.id));
+const loreLeft = a => did(a.id) > 0 && !(a.limited && !a.track) && ((ACTION_LORE[a.id] || []).some(([n]) => n > did(a.id)) || (a.project ? !S.flags[a.project] && (PROJECT_BEATS[a.project] || []).some(([n]) => n > (S.proj[a.project] || 0)) : a.id === 'weave' && WEAVE.some(([n]) => n > woven())));
 const listenFor = a => (barLeft(a) ? turnedUp() : 'lore ' + loreSeenN(a));
 function leftToday(a) {
   if (ONCE_A_DAY.has(a.id) || a.photo || a.once || a.wear) return L.did && L.did[a.id] ? 0 : 1;
@@ -10208,8 +10208,17 @@ const WEAVE = ACTION_LORE.weave, basketNeed = t => 16 * (t + 1), woven = () => {
 const wovenAt = n => { let t = 0; while (n > basketNeed(t)) n -= basketNeed(t++); return `Basket ${t + 1}, ${n}/${basketNeed(t)}`; }; ACTION_LORE.weave = [];
 { const orig = bwLoreRows; bwLoreRows = id => (id === 'weave' ? WEAVE.map(([n, t]) => [wovenAt(n), t, Math.max(did('weave'), woven()) >= n]) : []).concat(orig(id)); }
 const ENDS = { coax: () => !!S.flags.act1 }, endedFor = a => !visible(a) && (ENDS[a.id] ? ENDS[a.id]() : spentForGood(a));
-const BACK = {}, lateLine = k => !!(S && S.condLate && S.condLate[k]);
+const BACK = {
+  'footbridge#0': 'Some mornings you stand at the brook and measure the gap with your eyes. No gap. Very well built.',
+  'coax#0': 'You kneel by the ferns with empty paws, for old times\' sake. Nyla sits down beside you, sniffs them, and looks at the pupcake tin. Fair.',
+}, lateLine = k => !!(S && S.condLate && S.condLate[k]);
 for (const id in COND_LORE) COND_LORE[id].forEach((e, i) => { if (!e.if.fail) return; const text = e.text, k = condKey(id, i); Object.defineProperty(e, 'text', { get: () => (lateLine(k) ? BACK[k] || 'Looking back: ' + text : text) }); });
+const BEFORE_BEAR = new Set(['coax']), isOver = id => !!(S && L) && !inPrologue() && !!placeFor(id) && did(id) > 0 && endedFor(A[id]);
+for (const id of ORDER) if (PLACE_OF[id]) { const a = A[id], all = ACTION_LORE[id], bears = ACTION_LORE_BEAR[id], m = a.mystery, find = (o, k, get) => Object.defineProperty(o, k, { get, configurable: true, enumerable: true });
+  if (all && all.length) find(ACTION_LORE, id, () => (isOver(id) ? all.filter(([n]) => n <= did(id)) : all));
+  if (bears) find(ACTION_LORE_BEAR, id, () => (BEFORE_BEAR.has(id) || isOver(id) ? bears.filter(([n]) => S && n <= bearDid(id)) : bears));
+  if (m) find(a, 'mystery', () => (isOver(id) && did(id) < m[0] ? undefined : m));
+  if (all && all.length || m) { const orig = bwLoreRows; bwLoreRows = x => (x === id && isOver(id) ? (all || []).filter(([n]) => n > did(id)).map(([, t]) => ['📜', t, true]).concat(m && did(id) < m[0] ? [['🔎', m[2], true]] : []) : []).concat(orig(x)); } }
 function giveMissed(now) {
   if (PRED || inPrologue()) return;
   for (const id in COND_LORE) { const a = A[id]; if (!placeFor(id)) continue; COND_LORE[id].forEach((e, i) => {
