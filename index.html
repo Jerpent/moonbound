@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Moonward</title>
+<title>Moonbound</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22%234a4585%22%2F%3E%3Cpath%20d%3D%22M14%205a11.5%2011.5%200%201%200%2013%2014A9.5%209.5%200%200%201%2014%205Z%22%20fill%3D%22%23fff4d2%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +49,7 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 @media (max-width: 1000px) { .docked #card, .night.docked #card { top: auto; bottom: 74px; max-height: 37%; width: calc(50% - 20px); } #talk { left: auto; right: 14px; width: calc(50% - 20px); bottom: 74px; } #zoom { bottom: auto; top: 12px; } #dock { left: 14px; right: 14px; } #skills { right: auto; left: 14px; top: 54px; } }
 #light { font-size: 26px; white-space: nowrap; padding-top: 5px; } #hint { font-weight: 600; color: var(--ink); } #hint b { color: #4a4d8c; }
 .step .act em { display: flex; gap: 6px; justify-content: flex-end; } .ski { font-style: normal; } .step .act em i { font-style: normal; } .step .f .bar { flex: 1; margin: 0 9px; --c: var(--moss); } .step .bar i { background: var(--moss); } .step .why { color: #6b4a1a; justify-content: flex-start; } .more { display: flex; gap: 4px; flex-wrap: wrap; } .more .btn { margin-top: 5px; padding: 5px 10px; font-size: 13px; }
+.foundlore { margin: 16px 0 4px; padding: 11px 15px; border-radius: 12px; border: 1px solid #ead9b4; border-left: 4px solid #d9a441; background: #fff8e6; font-size: 15px; } .foundlore b { color: #85560e; font-size: 13.5px; } #beatB .foundlore p { margin: 4px 0 0; }
 .lore { display: block; margin-top: 4px; font-size: 13px; } .lore > span { display: block; padding: 5px 0; border-top: 1px solid var(--line); } .lore b { display: inline-block; margin-right: 7px; color: #85560e; } .lore .locked { color: var(--soft); }
 .node.want .pin { animation: want 1.5s ease-in-out infinite; box-shadow: 0 0 0 4px #f0b43c, 0 3px 9px rgba(24, 40, 32, .35); } @keyframes want { 50% { box-shadow: 0 0 0 10px rgba(240, 180, 60, .35), 0 3px 9px rgba(24, 40, 32, .35); } }
 @media (max-width: 720px) { #top { gap: 8px; padding: 0 10px; } #top h1 { display: none; } .lightbox { margin-left: 0; } #talk { bottom: 70px; } #log p:not(:last-child) { display: none; } #card { left: 8px; right: 8px; width: auto; bottom: 66px; max-height: 58%; } #memBtn { padding: 7px 9px; } .seg button { padding: 7px 8px; } .chip:not(.now) { display: none; } }
@@ -208,7 +209,7 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 .mc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 2px 0; }
 .songlink .player { margin: 0 0 10px; } .msong:not(.open) .ms-play::after { content: none; }
 </style></head><body>
-<div id="top"><canvas id="sky" aria-hidden="true"></canvas><div><h1>Moonward</h1><span id="morn">Morning 1</span></div><div class="lightbox"><span id="light">60</span><span id="drain">daylight</span></div><div id="pills" hidden></div><div id="bag" class="push" aria-label="Basket"></div><div class="seg" role="group" aria-label="Speed"><button data-s="0" aria-pressed="false" aria-label="Pause">❚❚</button><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false" hidden>2×</button><button data-s="4" aria-pressed="false" hidden>4×</button><button data-s="8" aria-pressed="false" hidden>8×</button></div><button class="btn" id="musicBtn" hidden aria-haspopup="dialog" aria-expanded="false">🎵 <span id="musicName"></span></button><button class="btn" id="memBtn" aria-expanded="false">Bunny</button></div>
+<div id="top"><canvas id="sky" aria-hidden="true"></canvas><div><h1>Moonbound</h1><span id="morn">Morning 1</span></div><div class="lightbox"><span id="light">60</span><span id="drain">daylight</span></div><div id="pills" hidden></div><div id="bag" class="push" aria-label="Basket"></div><div class="seg" role="group" aria-label="Speed"><button data-s="0" aria-pressed="false" aria-label="Pause">❚❚</button><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false" hidden>2×</button><button data-s="4" aria-pressed="false" hidden>4×</button><button data-s="8" aria-pressed="false" hidden>8×</button></div><button class="btn" id="musicBtn" hidden aria-haspopup="dialog" aria-expanded="false">🎵 <span id="musicName"></span></button><button class="btn" id="memBtn" aria-expanded="false">Bunny</button></div>
 <main id="stage"><canvas id="map" aria-hidden="true"></canvas><div id="nodes"></div><div id="maps"></div><div id="skills" aria-label="Skills"></div><div id="talk" class="panel"><p id="hint"></p><div id="tips"><button class="btn quiet" id="coachNext" hidden>Got it</button><button class="btn quiet" id="coachSkip" hidden>Skip the tutorial</button></div><div id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div></div><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="find" aria-label="Find Bunny">🐰</button></div><section id="card" class="panel" hidden></section><section id="side" class="panel" hidden><h2 id="sideT"></h2><small id="sideS"></small><div id="mem"></div><h3>Sound</h3><div class="snd"><label><input type="checkbox" id="sndMusic"> 🎼 Music box</label><input type="range" id="sndMusicVol" min="0" max="100" aria-label="Music box volume"></div><div class="snd"><label><input type="checkbox" id="sndSfx"> 🔔 Sounds</label><input type="range" id="sndSfxVol" min="0" max="100" aria-label="Sounds volume"></div><h3 id="keepsH"></h3><ul id="keeps"></ul><div id="codeBox"><h3>Save code</h3><textarea id="code" rows="2" spellcheck="false" aria-label="Save code" placeholder="Paste a save code here"></textarea><div class="codes"><button class="btn" id="codeCopy">Copy my code</button><button class="btn" id="codeLoad">Load this code</button></div></div><button class="btn" id="nightBtn"></button><button class="btn" id="reset">Start over</button></section><section id="routes" class="panel" hidden></section><div id="dock"></div><div id="buffs" aria-hidden="true"></div><div id="heard" class="sr" role="status"></div><div id="toast" role="status" hidden></div><div id="flash"></div><div id="night">The Moon tries to rise.</div></main>
 <dialog id="beat" aria-labelledby="beatT"><h2 id="beatT"></h2><div id="beatB"></div><form method="dialog"><button class="btn pri" id="beatGo" autofocus></button></form></dialog>
 <div id="tip" popover="manual" role="tooltip"></div>
@@ -228,12 +229,12 @@ const SKILL_ICON = { balance: '⚖️', foraging: '🧺', reading: '📖', story
 const HOME = { name: 'The Burrow', x0: 0, w: 1500, h: 900 };
 const ROOM_OF = {}; for (const r in ROOMS) for (const s of ROOMS[r].steps) ROOM_OF[s] = r;
 const NIGHT_TIPS = [
-  { at: 'rug', text: "Bunny's burrow is a mess, and she can't find a thing. Everything she wants to do before bed is around the room, but greyed out until she finds what it needs. Tap <b>The Rug</b>, then <b>Tidy Up the Burrow</b>." },
-  { at: 'rug', text: "Watch <b>Burrow tidied</b> go up. The more of a place Bunny explores, the more she finds there, and new things to do turn up as she goes." },
-  { at: 'nylabed', text: "Tidying turned up Nyla's squeaky carrot. It's in your basket, up top, so <b>Nyla's Bed</b> is ready. Tap it, and Bunny walks over. Time only passes while she's doing something, so look around as long as you like." },
-  { at: 'rug', text: "One tidy won't do it, because something is still hiding. Tap the step again for each time you'd like, or tap <b>Keep at it</b> and she'll tidy until something turns up. Tap a few things and she does them in order, along the bottom. Get <b>Burrow tidied</b> to 100%." },
+  { at: 'rug', text: "Your burrow is a mess, and you can't find a thing. Everything you want to do before bed is around the room, but greyed out until you find what it needs. Tap <b>The Rug</b>, then <b>Tidy Up the Burrow</b>." },
+  { at: 'rug', text: "Watch <b>Burrow tidied</b> go up. The more of a place you explore, the more you find there, and new things to do turn up as you go." },
+  { at: 'nylabed', text: "Tidying turned up Nyla's squeaky carrot. It's in your basket, up top, so <b>Nyla's Bed</b> is ready. Tap it, and you'll walk over. Time only passes while you're doing something, so look around as long as you like." },
+  { at: 'rug', text: "One tidy won't do it, because something is still hiding. Tap the step again for each time you'd like, or tap <b>Keep at it</b> and you'll tidy until something turns up. Tap a few things and you'll do them in order, along the bottom. Get <b>Burrow tidied</b> to 100%." },
   { at: 'shelf', text: "The burrow is spotless, and there's your storybook, on the top shelf. Tap <b>The Bookshelf</b> and reach for it." },
-  { at: 'tub', text: "Bunny couldn't reach it. That step needs <b>Balance 1</b>, and she hasn't learned any yet. Every step trains the <b>traits</b> on its colored tags; some also teach a <b>skill</b>, and skills stay. Climbing carefully out of the bubble bath teaches Balance. Try the bath, then the shelf again." },
+  { at: 'tub', text: "You couldn't reach it. That step needs <b>Balance 1</b>, and you haven't learned any yet. Every step trains the <b>traits</b> on its colored tags; some also teach a <b>skill</b>, and skills stay. Climbing carefully out of the bubble bath teaches Balance. Try the bath, then the shelf again." },
   { at: 'window', text: 'Book in paw. Go and <b>Read by the Window</b>.' },
   { at: 'door', text: 'Something outside is glowing. When you\'re ready, <b>Investigate the Strange Light</b> at the burrow door.' },
 ];
@@ -292,9 +293,9 @@ const PLACE_OF = {}; for (const p in PLACES) for (const s of PLACES[p].steps) PL
 const HELD_BACK = ['wakebear', 'gate1', 'picnicAgain'];
 const TRAITS = { hop: '#3b7ea6', sniff: '#9a6230', charm: '#b84a7f', smarts: '#6259b3', grit: '#5f7430' };
 const DAY_TIPS = [
-  'Morning. Nyla\'s pawprints lead out through the clover. Tap <b>The Clover Patch</b> and <b>Search the Meadow for Nyla</b>. Bunny walks over by herself. Ask for a few things and she does them in order, along the bottom.',
+  'Morning. Nyla\'s pawprints lead out through the clover. Tap <b>The Clover Patch</b> and <b>Search the Meadow for Nyla</b>. You\'ll walk over on your own. Ask for a few things and you\'ll do them in order, along the bottom.',
   'Searching works the same out here as tidying did: Meadow searched goes up, and new places turn up as it does. The day ends when time runs out at moonrise. Keep an eye on the sky.',
-  'The same morning, again, but Bunny remembers what she explored. <b>Follow yesterday\'s steps</b> does it all over, and <b>Routes</b> keeps a morning you like. Traits start over each dawn. Skills stay. When there\'s something new to know, the Moon will whisper it.',
+  'The same morning, again, but you remember what you explored. <b>Follow yesterday\'s steps</b> does it all over, and <b>Routes</b> keeps a morning you like. Traits start over each dawn. Skills stay. When there\'s something new to know, the Moon will whisper it.',
 ];
 const FakePage = (hiddenIds, real) => {
   const nothing = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : nothing()), set: () => true, apply: () => nothing() });
@@ -357,10 +358,10 @@ const MOON_PHASES = [
   ['🌕', 'Full moon'], ['🌖', 'Waning gibbous'], ['🌗', 'Last quarter'], ['🌘', 'Waning crescent'],
 ];
 const SIGNS = {
-  aries:       { glyph: '♈', name: 'Aries', stat: 'grit', hers: 'sun', bonus: 'Bunny\'s sun: every trait grows 10% faster' },
+  aries:       { glyph: '♈', name: 'Aries', stat: 'grit', hers: 'sun', bonus: 'Your sun: every trait grows 10% faster' },
   taurus:      { glyph: '♉', name: 'Taurus', stat: 'charm', bonus: 'The bull: your basket holds 4 more, and Charm grows 15% faster' },
   gemini:      { glyph: '♊', name: 'Gemini', stat: 'hop', bonus: 'The twins: drift runs score 10% more, Bear works his own job 25% faster, and Hop grows 15% faster' },
-  cancer:      { glyph: '♋', name: 'Cancer', stat: 'sniff', hers: 'rising', bonus: 'Bunny\'s rising sign, ruled by the Moon: moon bonuses are doubled' },
+  cancer:      { glyph: '♋', name: 'Cancer', stat: 'sniff', hers: 'rising', bonus: 'Your rising sign, ruled by the Moon: moon bonuses are doubled' },
   leo:         { glyph: '♌', name: 'Leo', stat: 'grit', bonus: 'Courage: outfits count for 25% more, and Grit grows 15% faster' },
   virgo:       { glyph: '♍', name: 'Virgo', stat: 'smarts', bonus: 'Candles are 25% stronger, and Smarts grows 15% faster' },
   libra:       { glyph: '♎', name: 'Libra', stat: 'charm' },
@@ -5522,7 +5523,7 @@ function goodState(a) {
   return { total, checked, known, usedGood, unchecked: total - checked };
 }
 function canStart(a, withBear) {
-  if (!a.anyZone && L.zone !== a.zone) return "Bunny isn't in " + ZONES[a.zone].name;
+  if (!a.anyZone && L.zone !== a.zone) return "You aren\'t in " + ZONES[a.zone].name;
   if (L.bwBlock && L.bwBlock[a.id]) return L.bwBlock[a.id];
   if (a.bearOnly && !withBear) return !L.bear ? 'Bear required. Wake him up first' : L.bearAsleep ? 'Bear required, and Bear is asleep' : 'Bear required, and Bear is worn out';
   if (a.needs) { const n = a.needs(); if (n) return n; }
@@ -5803,7 +5804,7 @@ const SIGN_STARS = {
   aries: { rise: "Over the Plains, the ram you've been finding lights up, head down, charging first into everything: Aries, your sun. Every trait grows faster.", stars: [
     ["warcamp", 50, "Rock keeps one in his stew pot \"for luck.\""],
     ["chasms", 70, "The chasmfiend has been guarding one all along. Her rising sign, keeping her sun safe."],
-    ["finale", null, "The last star of Aries is missing until the finale, when Bunny's glow fades and she's herself again. It was her."],
+    ["finale", null, "The last star of Aries is missing until the finale, when your glow fades and you're yourself again. It was you."],
   ] },
   pisces: { rise: "Over the desert, the two fish you found swim close on their silver cord: Pisces. Moon water is stronger from now on.", stars: [
     ["swamp30", 30, "At the swamp crossing, a big fish swallows a star; a bigger fish swallows that fish, and spits the star out at your feet.", "swamp"],
@@ -6276,7 +6277,7 @@ function endDay(reason) {
   saveLocal();
   if (firstNight) showModal('The first moonrise', beatHtml('The first moonrise', typeof first === 'undefined' ? false : first),
     [['Follow the pawprints', null]]);
-  if (nothing) { setSpeed(0); toast(S.queue.length ? "Nothing in today's plan can start. Add something Bunny can do." : 'Add something to the plan to start the day.'); }
+  if (nothing) { setSpeed(0); toast(S.queue.length ? "Nothing in today\'s plan can start. Add something you can do." : 'Add something to the plan to start the day.'); }
 }
 function startAct(n) {
   S.act = n;
@@ -6398,8 +6399,8 @@ function endPrologue() {
 function planDone() {
   dirty.plan = true;
   const left = fmtDur(dayLen() - L.time);
-  if (S.queue.length && inPrologue()) notice('Bunny finished the plan. Time is paused until you add more and press Continue the evening.', 'plan', 'plandone');
-  else if (S.queue.length) notice(`Bunny finished today's plan with ${left} of daylight to spare. Time is paused and stored moonlight is building. Add more steps and press Continue the day, or go to bed early.`, 'plan', 'plandone');
+  if (S.queue.length && inPrologue()) notice('You finished the plan. Time is paused until you add more and press Continue the evening.', 'plan', 'plandone');
+  else if (S.queue.length) notice(`You finished today\'s plan with ${left} of daylight to spare. Time is paused and stored moonlight is building. Add more steps and press Continue the day, or go to bed early.`, 'plan', 'plandone');
   else toast('Add something to the plan, then press Begin the day.');
 }
 function notice(text, kind = 'new', key = null) {
@@ -6468,24 +6469,24 @@ function predSummary(p) {
   const start = dayStart();
   const Q = S.queue;
   const idx = uid => Q.findIndex(e => e.uid === uid) + 1;
-  if (p.unknown) return `🔮 From dawn, the plan runs until step ${idx(p.unknownUid) || '?'}. After that it depends on something Bunny doesn't know yet.`;
+  if (p.unknown) return `🔮 From dawn, the plan runs until step ${idx(p.unknownUid) || '?'}. After that it depends on something you don\'t know yet.`;
   if (p.end === 'moonrise') {
     const e = Q.find(x => x.uid === p.cut);
     return e ? `🔮 From dawn, moonrise comes during step ${idx(p.cut)}, ${A[e.id].name} (${p.done[p.cut] || 0} of ${e.n} done). Steps after it won't happen.`
              : '🔮 From dawn, the plan fills the whole day.';
   }
-  if (p.end === 'asleep') return '🔮 From dawn, Bunny falls asleep partway through the plan.';
-  if (p.end === 'rule') return '🔮 From dawn, Bunny breaks a treaty rule partway through the plan and goes straight to bed.';
+  if (p.end === 'asleep') return '🔮 From dawn, you fall asleep partway through the plan.';
+  if (p.end === 'rule') return '🔮 From dawn, you break a treaty rule partway through the plan and go straight to bed.';
   if (p.end === 'act') return '🔮 From dawn, this plan finishes the act!';
   const spare = p.len - p.time;
-  return `🔮 From dawn, the plan takes ${fmtDur(p.time)}, with ${fmtDur(spare)} of daylight to spare. Then Bunny waits for more.`;
+  return `🔮 From dawn, the plan takes ${fmtDur(p.time)}, with ${fmtDur(spare)} of daylight to spare. Then you wait for more.`;
 }
 function predLine(p, e, i) {
   if (!p || p.error) return ['', ''];
   const start = dayStart();
   const Q = S.queue;
   const ui = Q.findIndex(x => x.uid === p.unknownUid);
-  if (p.unknown && ui >= 0 && i >= ui) return [i === ui ? 'Depends on something Bunny doesn\'t know yet' : 'Uncertain', 'pred-unk'];
+  if (p.unknown && ui >= 0 && i >= ui) return [i === ui ? 'Depends on something you don\'t know yet' : 'Uncertain', 'pred-unk'];
   const d = p.done[e.uid] || 0;
   if (e.n === 0) return ['Off (×0)', ''];
   if (p.skipped[e.uid]) return d ? [`${d} of ${e.n}, then stops: ${p.skipped[e.uid]}`, 'pred-warn'] : ['Will be skipped: ' + p.skipped[e.uid], 'pred-bad'];
@@ -6611,7 +6612,7 @@ const UNLOCKS = [
   ['gregFrog', () => !!S.flags.lanternOut, 'Greg\'s frog: once a day, one timed step (one that only works at dusk, at noon, at low tide and the like) can be done at any time of day. He croaks when he does it. Never photo spots, finales or the steps that open a book. He has a new name every morning.'],
   ['wildfireBox', () => !!S.flags.crystalSettled, 'The Wildfire box: Hammond\'s amber (once a day, one step that would use up a good or coins doesn\'t; never finales, far-offs, photo spots or book openings), a pinch of the Swarm (the first training step of each day counts twice) and a sliver of the crystal (moon water is 10% stronger).'],
   ['driftKeep', () => !!S.flags.apocalypseCanceled, 'The Drift: once a day, the first step you do without Bear that has a Bear\'s way (one you\'ve found together) gets his version too, without his costs. The Moonlit Drift has a sync meter now.'],
-  ['librarycard', () => !!S.flags.libraryCard, 'A glacier library card: the seers read you a line of your future. Where the seeing stone would say a step depends on something Bunny doesn\'t know yet, it now sees past the first one.'],
+  ['librarycard', () => !!S.flags.libraryCard, 'A glacier library card: the seers read you a line of your future. Where the seeing stone would say a step depends on something you don\'t know yet, it now sees past the first one.'],
   ['safari', () => !!S.flags.oakLetter && P('beach') >= 20 && P('oak') >= 10, 'Safari photos: on the Pocket Isles, each creature has its moment (a time of day, the moon, a friend nearby). Take a Safari Photo catches whoever\'s moment is right here, right now, for Professor Oak\'s book. The step lists every creature and its moment.'],
   ['partner', () => !!S.flags.pikachuHome, 'A partner: Pikachu rides on Nyla\'s back in every world. Every day, it sniffs out one extra find: the first "N a day" gather you use up gets one more.'],
   ['painteddoors', () => !!S.flags.paintedDoors, 'Painted doors: each of your paintings has a tiny door in its corner now. In the morning, step through one (one a day), and you\'re standing in the world it shows, without the walk.'],
@@ -6665,8 +6666,8 @@ function applyUnlocks() {
   $('planLabel').textContent = pro ? 'Before bed' : (planLive() ? 'Applies today' : 'Starts at dawn');
   $('mid').classList.toggle('single', pro);
   $('todayLabel').textContent = dayLabel();
-  $('planHint').textContent = pro ? 'Press Begin the evening to start. Bunny works down this list from top to bottom. When she finishes, time waits until you add more and press Continue.'
-    : "Your plan repeats every day. Changes start at the next dawn; press Use the plan now to switch today too. Anything Bunny can't do yet gets skipped. If she finishes early, time pauses until you add more and press Continue.";
+  $('planHint').textContent = pro ? 'Press Begin the evening to start. You work down this list from top to bottom. When you finish, time waits until you add more and press Continue.'
+    : "Your plan repeats every day. Changes start at the next dawn; press Use the plan now to switch today too. Anything you can\'t do yet gets skipped. If you finish early, time pauses until you add more and press Continue.";
   for (const b of $('planOpts').querySelectorAll('[data-opt]')) if (b.checked !== !!S.opts[b.dataset.opt]) b.checked = !!S.opts[b.dataset.opt];
   for (const b of $('amt').children) if (b.dataset.amt !== '1') b.hidden = !U('amounts');
   for (const b of $('speed').children) if (+b.dataset.speed > 1) b.hidden = !U('bank');
@@ -6702,8 +6703,8 @@ function renderTabs() {
   if (sig === tabsSig) return;
   tabsSig = sig;
   const g = groupOfZone(viewZone), zs = zonesOfGroup(g), idx = zs.indexOf(viewZone), groups = navGroups();
-  const here = viewZone === L.zone ? '<span class="here-mark">● Bunny is here</span>'
-    : `<button class="here-mark jump" data-zone="${L.zone}" title="Show where Bunny is">● Bunny is in ${esc(ZONES[L.zone].name)}</button>`;
+  const here = viewZone === L.zone ? '<span class="here-mark">● You are here</span>'
+    : `<button class="here-mark jump" data-zone="${L.zone}" title="Show where you are">● You\'re in ${esc(ZONES[L.zone].name)}</button>`;
   $('tabs').innerHTML = `<div class="placenav">
     <div class="pn-top">${groups.length > 1 ? `<select class="act-pick" data-act-pick aria-label="Act or side story">${groups.map(([k, nm]) => `<option value="${k}"${k === g ? ' selected' : ''}>${esc(nm)}</option>`).join('')}</select>` : `<span class="label">${esc(groups.length ? groups[0][1] : '')}</span>`}${here}</div>
     <div class="pn-row"><button class="btn nav-arrow" data-nav="-1" aria-label="Previous place"${zs.length < 2 ? ' disabled' : ''}>◀</button>
@@ -6711,7 +6712,7 @@ function renderTabs() {
     <button class="btn nav-arrow" data-nav="1" aria-label="Next place"${zs.length < 2 ? ' disabled' : ''}>▶</button></div></div>`;
   $('tabs').hidden = inPrologue() || (groups.length < 2 && zs.length < 2);
   $('zoneBlurb').textContent = inPrologue() ? 'Your burrow at the edge of Clover Meadow. It\'s late, and the Moon is pale and thin tonight.' : ZONES[viewZone].blurb + heavyFlavor(viewZone) + (isForks(viewZone) && isForks(L.zone) && P('forks') >= 15 ? ` Today: ${WEATHER_ICON[weather()]} ${weather()}.` : '');
-  $('here').textContent = 'Bunny is in ' + ZONES[L.zone].name;
+  $('here').textContent = "You're in " + ZONES[L.zone].name;
   $('actName').textContent = ACTS[S.act].name;
 }
 function chips(a) {
@@ -8149,7 +8150,7 @@ function renderPlan() {
       <span class="ico" aria-hidden="true">${a.icon}</span>
       <span class="nm"><span class="nmt">${esc(stepName(e, a))}</span> <span class="cnt" data-f="cnt"></span></span>
       <span class="step-btns">${bwIc}${bearBtn}
-        <button data-op="dec" aria-label="One fewer">−</button><button data-op="inc" aria-label="One more">+</button>${dayMax(a) != null ? '<button data-op="max" aria-label="Set to the most Bunny can do in a day" title="Set to the most Bunny can do in a day">max</button>' : ''}
+        <button data-op="dec" aria-label="One fewer">−</button><button data-op="inc" aria-label="One more">+</button>${dayMax(a) != null ? '<button data-op="max" aria-label="Set to the most you can do in a day" title="Set to the most you can do in a day">max</button>' : ''}
         <button data-op="up" aria-label="Move up">↑</button><button data-op="down" aria-label="Move down">↓</button>
         <button data-op="del" aria-label="Remove">✕</button>
       </span>
@@ -8254,7 +8255,7 @@ function liveList(el, Q) {
     const w = isCur ? Math.min(100, (L.prog / cost(A[e.id], L.withBear)) * 100) : e.n === 0 ? 0 : done >= e.n ? 100 : part ? Math.min(100, part / cost(A[e.id], false) * 100) : 0;
     li.querySelector('[data-f="bar"]').style.width = w + '%';
     const note = li.querySelector('[data-f="note"]');
-    const ns = skip ? 'Skipped: ' + skip : isCur && L.idleUntil ? `Waiting ${fmtDur(L.idleUntil - L.time)} for the right moment` : (isCur && e.bear && !L.withBear && !A[e.id].bearOnly && S.bear.unlocked ? 'Bear isn\'t available, so Bunny is doing this alone' : '');
+    const ns = skip ? 'Skipped: ' + skip : isCur && L.idleUntil ? `Waiting ${fmtDur(L.idleUntil - L.time)} for the right moment` : (isCur && e.bear && !L.withBear && !A[e.id].bearOnly && S.bear.unlocked ? 'Bear isn\'t available, so you\'re doing this alone' : '');
     if (note.textContent !== ns) { note.textContent = ns; note.className = 'note ' + (skip ? 'why' : 'c-bear'); note.hidden = !ns; }
   }
 }
@@ -8332,7 +8333,7 @@ function renderBurrow() {
     const sel = (name, opts) => `<select data-cpart="${name}">${opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`;
     const book = Object.keys(S.spellbook || {});
     h += `<div class="corner candles"><h3>🕯️ The candle shelf</h3>
-      <p>Pick a color, an herb and a layout, then add the candle to your plan. It burns for about ${fmtDur(180)} from when Bunny lights it, so put it just before you need it. Each needs a candle stub from Grandma's attic.</p>
+      <p>Pick a color, an herb and a layout, then add the candle to your plan. It burns for about ${fmtDur(180)} from when you light it, so put it just before you need it. Each needs a candle stub from Grandma's attic.</p>
       <div class="row">${sel('c', colors)}${sel('h', Object.keys(CANDLE_HERBS))}${sel('l', layoutsOpen())}<button class="btn" data-candle-add>Add to plan</button></div>
       <p class="hint">Colors: ${Object.entries(CANDLE_COLORS).filter(([c]) => colors.includes(c)).map(([c, [, w]]) => c + ' for ' + w).join(', ')}. Herbs: ${Object.entries(CANDLE_HERBS).map(([h2, w]) => h2 + ' for ' + w).join(', ')}. Layouts: ${layoutsOpen().map(l2 => l2 + ' to ' + CANDLE_LAYOUTS[l2]).join(', ')}${P('motel') >= 30 ? ' (salt uses a salt from your basket)' : ''}.</p>
       ${book.length ? `<h3>📖 Your spellbook · ${book.length}</h3><ul class="spellbook">${book.map(k => { const [c, hh, l2] = k.split('|'); return `<li><button class="btn" data-candle-key="${k}">+ Plan</button> ${esc(candleText({ c, h: hh, l: l2 }))}</li>`; }).join('')}</ul>` : '<p class="hint">Your spellbook is empty. Light a candle to learn what it does.</p>'}
@@ -8695,7 +8696,7 @@ function openKeepsakesNow() {
     const got = items.filter(k => k.have).length;
     h += fold('k:' + g, g === 'moon' || g === S.act, 'day', `${doneMark(got, items.length)}${esc(head)} ${foundTag(got, items.length, 'kept')}`, `<ul>${items.map(k => k.have ? `<li><b>${esc(k.name)}</b> ${esc(k.effect)}</li>` : '<li class="locked"><b>???</b></li>').join('')}</ul>`);
   }
-  showModal('Keepsakes', `<div class="lorebook"><p class="hint">Everything Bunny keeps for good, and what it does. ??? is still ahead.</p><p><b>Traits grow faster:</b> ${esc(totals)}.<br><b>Talent grows</b> ${Math.round((talent - 1) * 100)}% faster. <b>${esc(day)}.</b></p>${h}</div>`, [['Close', null]]);
+  showModal('Keepsakes', `<div class="lorebook"><p class="hint">Everything you keep for good, and what it does. ??? is still ahead.</p><p><b>Traits grow faster:</b> ${esc(totals)}.<br><b>Talent grows</b> ${Math.round((talent - 1) * 100)}% faster. <b>${esc(day)}.</b></p>${h}</div>`, [['Close', null]]);
 }
 function openLoreBook() { return realView(openLoreBookNow); }
 function openLoreBookNow() { showModal('Lore book', loreBookHtml(), [['Close', null]]); }
@@ -8704,7 +8705,7 @@ function loreBookHtml() {
   if (!inPrologue()) for (let n = S.act; n >= 0; n--) h += loreSection(n, `Day ${n + 1} · ${worldName(n)}`, n === S.act);
   if (!inPrologue()) for (const [k, side] of Object.entries(SIDES)) if (side.open()) h += loreSection(k, side.name + ' (side story)', false);
   h += loreSection(-1, 'The night before', inPrologue());
-  return `<div class="lorebook"><p class="hint">Every moment and every line Bunny has found, newest day first. Tap a moment to read it again. ??? is still ahead.${S.bear.unlocked ? ` 🐻 Bear's ways found: ${bwFound()} of ${Object.keys(BEAR_WAYS).length}.` : ''}</p>${roadButton()}${h}</div>`;
+  return `<div class="lorebook"><p class="hint">Every moment and every line you\'ve found, newest day first. Tap a moment to read it again. ??? is still ahead.${S.bear.unlocked ? ` 🐻 Bear's ways found: ${bwFound()} of ${Object.keys(BEAR_WAYS).length}.` : ''}</p>${roadButton()}${h}</div>`;
 }
 function updateHeader() {
   audioWatch();
@@ -9415,34 +9416,34 @@ function roadProblems() {
 const planned = id => S.queue.filter(e => e.id === id).reduce((t, e) => t + e.n, 0);
 const did = id => S.mastery[id] || 0;
 const TUTORIAL = [
-  { text: 'Bunny\'s burrow is a mess, and she can\'t find a thing. Everything she wants to do before bed is listed, but greyed out until she finds what it needs. Tap <b>+1</b> on <b>Tidy Up the Burrow</b> to add it to tonight\'s plan.',
+  { text: 'Your burrow is a mess, and you can\'t find a thing. Everything you want to do before bed is listed, but greyed out until you find what it needs. Tap <b>+1</b> on <b>Tidy Up the Burrow</b> to add it to tonight\'s plan.',
     done: () => planned('tidy') > 0 || did('tidy') > 0 },
   { text: 'One tidy won\'t do it. Press <b>+</b> on the step until it says ×4, then press <b>Begin the evening</b>.',
     done: () => L.begun || did('tidy') > 0 },
-  { text: 'Watch <b>Burrow tidied</b> go up. The more of a place Bunny explores, the more she finds there, and new things to do turn up as she goes.',
+  { text: 'Watch <b>Burrow tidied</b> go up. The more of a place you explore, the more you find there, and new things to do turn up as you go.',
     done: () => L.waiting || did('nylabed') > 0 || did('cocoa') > 0 },
-  { text: 'Bunny finished the plan, so time has stopped to wait for you. Tidying turned up Nyla\'s squeaky carrot and the hot chocolate tin. They\'re in your <b>Basket</b>, so those steps are ready now: add <b>Tuck Nyla Into Her Bed</b> and <b>Make a Mug of Hot Chocolate</b>. Then add more <b>Tidy Up the Burrow</b> until the bar can reach 100%, because something is still hiding. Bunny works from the top down, and the arrows on a step move it. Press <b>Continue the evening</b> when the plan looks right.',
+  { text: 'You finished the plan, so time has stopped to wait for you. Tidying turned up Nyla\'s squeaky carrot and the hot chocolate tin. They\'re in your <b>Basket</b>, so those steps are ready now: add <b>Tuck Nyla Into Her Bed</b> and <b>Make a Mug of Hot Chocolate</b>. Then add more <b>Tidy Up the Burrow</b> until the bar can reach 100%, because something is still hiding. You work from the top down, and the arrows on a step move it. Press <b>Continue the evening</b> when the plan looks right.',
     done: () => P('burrow') >= 100 },
   { text: 'The burrow is spotless, and there\'s your storybook on the top shelf. Add <b>Reach the Storybook on the Top Shelf</b> and press <b>Continue the evening</b>.',
     done: () => did('reachbook') > 0 || S.queue.some(e => e.id === 'reachbook' && L.skipped[e.uid]) },
-  { text: 'Bunny couldn\'t reach it. That step needs <b>Balance 1</b>, and Bunny hasn\'t learned any yet. Every step trains the <b>traits</b> on its colored tags; some also teach a <b>skill</b>, and skills stay. Climbing carefully out of the bubble bath teaches Balance, so add <b>Run a Bubble Bath</b>, then the storybook again below it, and press <b>Continue the evening</b>.',
+  { text: 'You couldn\'t reach it. That step needs <b>Balance 1</b>, and you haven\'t learned any yet. Every step trains the <b>traits</b> on its colored tags; some also teach a <b>skill</b>, and skills stay. Climbing carefully out of the bubble bath teaches Balance, so add <b>Run a Bubble Bath</b>, then the storybook again below it, and press <b>Continue the evening</b>.',
     done: () => did('reachbook') > 0 },
   { text: 'Book in paw. Add <b>Read by the Window</b> and press <b>Continue the evening</b>.',
     done: () => did('readwin') > 0 },
   { text: 'Something outside is glowing. When it shows up, add <b>Investigate the Strange Light</b> to the plan.',
     done: () => !inPrologue() },
-  { text: 'Morning. Nyla\'s pawprints lead out through the clover. Add a few <b>Search the Meadow for Nyla</b> steps and press <b>Begin the day</b>. <b>Today</b> shows how the day is going; the <b>Plan</b> is what Bunny will do, top to bottom. The ⚙ on the Plan has switches to repeat the last step until moonrise, or paws the game when something reaches 100%.',
+  { text: 'Morning. Nyla\'s pawprints lead out through the clover. Add a few <b>Search the Meadow for Nyla</b> steps and press <b>Begin the day</b>. <b>Today</b> shows how the day is going; the <b>Plan</b> is what you\'ll do, top to bottom. The ⚙ on the Plan has switches to repeat the last step until moonrise, or paws the game when something reaches 100%.',
     done: () => did('wander') > 0 },
   { text: 'Searching works the same out here as tidying did: Meadow searched goes up, and new things turn up as it does. The day ends when time runs out at moonrise. Keep an eye on the sky.',
     done: () => S.loop >= 2 },
-  { text: 'The same morning, again. But Bunny remembers what she explored, and the <b>Plan</b> runs again by itself each dawn. Changes to it start at the next dawn (or now, while the day is paused). Traits start over each dawn. Skills, like Balance, stay, so practice on any morning counts. When there is something new to know, the Moon will whisper it in the <b>Journal</b>.',
+  { text: 'The same morning, again. But you remember what you explored, and the <b>Plan</b> runs again by itself each dawn. Changes to it start at the next dawn (or now, while the day is paused). Traits start over each dawn. Skills, like Balance, stay, so practice on any morning counts. When there is something new to know, the Moon will whisper it in the <b>Journal</b>.',
     manual: true },
 ];
 const TUT_MORNING = 8;
 const COACH_TIPS = [
   { id: 'film', when: () => visible(A.film), text: FILM_TEXT.coach },
   { id: 'projects', when: () => visible(A.footbridge),
-    text: '🔨 <b>Build a Footbridge</b> is a long-term project. It\'s too big for one day: each time Bunny does it, a few more planks go down, and <b>they stay down when the day starts over</b>. Moonlight only remembers what it\'s part of: loose in your basket it fades by dawn, but built into a plank, it stays. The bar on its card shows how far along it is. Add a little of it to your plan every day, and one morning the brook will take a moment to cross instead of ages.' },
+    text: '🔨 <b>Build a Footbridge</b> is a long-term project. It\'s too big for one day: each time you do it, a few more planks go down, and <b>they stay down when the day starts over</b>. Moonlight only remembers what it\'s part of: loose in your basket it fades by dawn, but built into a plank, it stays. The bar on its card shows how far along it is. Add a little of it to your plan every day, and one morning the brook will take a moment to cross instead of ages.' },
 ];
 let coachTip = null;
 function updateCoach() {
@@ -9473,12 +9474,12 @@ const PROLOGUE_INTRO = '<p>It\'s a quiet night at the edge of Clover Meadow. Tom
   '<p>Nyla is restless. You are not. It\'s time to get ready for bed.</p>';
 function intro() {
   if (inPrologue()) recordBeat('A quiet night', PROLOGUE_INTRO);
-  showModal('Moonward', (inPrologue() ? PROLOGUE_INTRO : ACTS[S.act].intro) +
+  showModal('Moonbound', (inPrologue() ? PROLOGUE_INTRO : ACTS[S.act].intro) +
     (inPrologue()
       ? '<ul><li>Tap <b>+1</b> on a step under <b>Things to do</b> to add it to the plan.</li>' +
-        '<li>Bunny does the plan from top to bottom once you press <b>Begin the evening</b>.</li></ul>'
+        '<li>You do the plan from top to bottom once you press <b>Begin the evening</b>.</li></ul>'
       : '<ul><li>Tap <b>+1</b> on a step under <b>Things to do</b> to add it to your <b>Plan</b>.</li>' +
-        '<li>Bunny works through the plan until moonrise, then wakes at dawn and runs it again.</li>' +
+        '<li>You work through the plan until moonrise, then wake at dawn and run it again.</li>' +
         '<li>What you explore and learn stays with you. Everything else starts over.</li>' +
         '<li>The Moon will whisper in the Journal when there is something new to know.</li></ul>'),
     [['Start', () => { S.introSeen = true; setSpeed(S.speed || 1); saveLocal(); }]]);
@@ -9998,7 +9999,7 @@ function planDone() { dirty.plan = true; }
 function bearNote() { return ''; }
 function intro() {
   if (inPrologue()) recordBeat('A quiet night', PROLOGUE_INTRO);
-  showModal('Moonward', inPrologue() ? PROLOGUE_INTRO : ACTS[S.act].intro, [['Start', () => { S.introSeen = true; setSpeed(1); saveLocal(); }]]);
+  showModal('Moonbound', inPrologue() ? PROLOGUE_INTRO : ACTS[S.act].intro, [['Start', () => { S.introSeen = true; setSpeed(1); saveLocal(); }]]);
 }
 function checkNewActions() {
   const vis = ORDER.filter(id => id !== 'lean' && placeFor(id) && visible(A[id]) && S.reached[A[id].zone]);
@@ -10021,7 +10022,10 @@ function checkNewActions() {
   const ready = ['restart', 'talent', 'amounts', 'basket', 'bank', 'moonphase', 'signs', 'windowsill', 'photowall', 'training', 'mastery'];
   for (const u of UNLOCKS) if (!ready.includes(u[0])) u[1] = () => false;
   for (const id of HELD_BACK) A[id].visible = () => false;
-  SKILL_FROM.storytelling.unshift(['talks with Grandpa Tortoise', 0]); SKILL_FROM.crafting.unshift(['baking', 0], ['weaving', 0], ['building', 0]);
+  const GROWS = { balance: 'climbing, crossing, leaping and quick feet', foraging: 'gathering, picking and sniffing things out', reading: 'books, maps, lessons and old writing', storytelling: 'stories, long talks and keeping people company',
+    crafting: 'baking, building, mending and hard work', riddles: 'puzzles, riddles and clever questions', swordplay: 'footwork, sparring and duels', creatures: 'time with animals and stranger creatures', moonmagic: 'moon water, spells, candles and meditation',
+    aim: 'throwing, shooting and target practice', painting: 'painting, and working with color', photography: 'taking photos, and getting film ready', science: 'experiments, lab work and hard sums', music: 'dancing, singing, and playing or hearing music', drifting: 'driving, racing and drifting' };
+  for (const [k] of SKILLS) { if (!GROWS[k]) throw new Error('no line for what grows ' + k); SKILL_FROM[k] = [[GROWS[k], null]]; }
   MOON_HINTS.unshift([() => S.act === 1, 'I\'m a little brighter now. Can you feel it?']);
   ACTS[0].intro = ACTS[0].intro.replace('a dry coat', 'a dry cloak').replace('You button your coat', 'You fasten your cloak');
   const moonrise = BEAT_HTML['The first moonrise']; BEAT_HTML['The first moonrise'] = f => moonrise(f).replace('dry coat', 'dry cloak'); }
@@ -10077,11 +10081,11 @@ const leftOf = e => Math.max(0, e.n - (L.done[e.uid] || 0));
 const pending = () => (L.today || []).filter(e => leftOf(e) > 0 && !L.skipped[e.uid]);
 const asked = id => pending().some(e => e.id === id);
 const placeFor = id => (id === 'lean' ? mapAt().at : inPrologue() ? ROOM_OF[id] : PLACE_OF[id]);
-const spots = () => (inPrologue() ? ROOMS : PLACES);
+const spots = () => (inPrologue() || MW.lastLight() ? ROOMS : PLACES);
 const mapAt = () => L.map || (L.map = { at: inPrologue() ? 'rug' : 'burrow', walk: null });
 const turnedUp = () => Object.keys(S.seen).length + '|' + ORDER.filter(id => visible(A[id]) && !lockedWhy(A[id])).length + '|' + SKILLS.map(([k]) => skillLvl(k)).join();
 const barLeft = a => !!a.track && pctRaw(a.track) < 100;
-const loreLeft = a => did(a.id) > 0 && !(a.limited && !a.track) && ((ACTION_LORE[a.id] || []).some(([n]) => n > did(a.id)) || (a.project ? !S.flags[a.project] && (PROJECT_BEATS[a.project] || []).some(([n]) => n > (S.proj[a.project] || 0)) : a.id === 'weave' && WEAVE.some(([n]) => n > woven())));
+const loreLeft = a => did(a.id) > 0 && !(a.limited && !a.track) && ((ACTION_LORE[a.id] || []).some(([n]) => n > did(a.id)) || (a.project ? !S.flags[a.project] && (PROJECT_BEATS[a.project] || []).some(([n]) => n > (S.proj[a.project] || 0)) : a.id === 'weave' ? !WEAVE.every(wove) : a.id === 'tidy' && TIDY.some(([n]) => n > did(a.id))));
 const listenFor = a => (barLeft(a) ? turnedUp() : 'lore ' + loreSeenN(a));
 function leftToday(a) {
   if (ONCE_A_DAY.has(a.id) || a.photo || a.once || a.wear) return L.did && L.did[a.id] ? 0 : 1;
@@ -10201,12 +10205,32 @@ function todaySteps() {
   }; }
 { const orig = complete;
   complete = function (a, e) { orig(a, e); if (!PRED) MW.stepped = true; L.did = L.did || {}; L.did[a.id] = (L.did[a.id] || 0) + 1; if (a.travel && TRAVEL_TO[a.id]) { mapAt().at = TRAVEL_TO[a.id]; mapAt().walk = null; } }; }
+const HALF = n => Math.max(1, Math.floor(n / 2)), basketNeed = t => 8 * (t + 1), WEAVE = ACTION_LORE.weave.map(([n, t]) => [HALF(n), t, n]);
+PROJECTS.footbridge.need = HALF(PROJECTS.footbridge.need);
+for (const [o, k] of [[PROJECT_BEATS, 'footbridge'], [ACTION_LORE, 'footbridge'], [ACTION_LORE, 'driftwood'], [ACTION_LORE, 'reeds']]) o[k] = o[k].map(([n, t]) => [HALF(n), t]);
+{ const w = A.weave, eff = w.effect, extra = w.extra;
+  w.effect = () => { if ((S.proj.weave || 0) + 1 >= basketNeed(S.basketTier || 0)) S.proj.weave = weaveNeed() - 1; eff(); };
+  w.extra = () => { const n = S.proj.weave || 0, m = basketNeed(S.basketTier || 0); return extra().replace(/(Bigger basket<\/span><span class="bar"><i style="width:)[^%]*/, (_, a) => a + Math.min(100, n / m * 100).toFixed(1)).replace(/(<span class="num">)\d+\/\d+(<\/span><\/span>)$/, (_, a, b) => `${a}${n}/${m}${b}`); }; }
+function halveProjects() {
+  if (PRED || S.flags.halved || S.revisit) return; S.flags.halved = true; const now = Object.assign({}, L.mat);
+  for (const o of [S.seen, S.seenAt]) for (const n of [12, 20, 30, 45]) { const k = 'p:footbridge' + n; if (o && k in o) { o['p:footbridge' + HALF(n)] = o[k]; delete o[k]; } }
+  if (did('weave')) S.wovenBefore = did('weave');
+  if (!S.flags.footbridge && (S.proj.footbridge || 0) >= PROJECTS.footbridge.need) { S.flags.footbridge = true; markSeen('p:footbridgedone'); PROJECT_DONE.footbridge(); }
+  const t = S.basketTier || 0, n = S.proj.weave || 0; if (t < BASKET_TIERS.length - 1 && n >= basketNeed(t)) { A.weave.effect(); S.proj.weave = S.basketTier < BASKET_TIERS.length - 1 ? n - basketNeed(t) : 0; L.mat = now; }
+}
+{ const orig = leaveRevisit; leaveRevisit = () => { orig(); halveProjects(); giveMissed(); }; }
+const MOVED = [];
 for (const id of ORDER) { const a = A[id], p = a.project && PROJECTS[a.project], L0 = ACTION_LORE[id]; if (!p || !L0) continue;
-  const mine = L0.filter(([, t]) => typeof t === 'string' && !GLOW_RE.test(t)); ACTION_LORE[id] = L0.filter(x => !mine.includes(x));
+  const mine = L0.filter(([, t]) => typeof t === 'string' && !GLOW_RE.test(t)); ACTION_LORE[id] = L0.filter(x => !mine.includes(x)); for (const [n] of mine) MOVED.push([a.project, Math.min(n, p.need)]);
   PROJECT_BEATS[a.project] = (PROJECT_BEATS[a.project] || []).concat(mine.map(([n, t]) => [Math.min(n, p.need), t])).sort((x, y) => x[0] - y[0]); }
-const WEAVE = ACTION_LORE.weave, basketNeed = t => 16 * (t + 1), woven = () => { let n = S.proj.weave || 0; for (let t = 0; t < (S.basketTier || 0); t++) n += basketNeed(t); return n; };
+const woven = () => { let n = S.proj.weave || 0; for (let t = 0; t < (S.basketTier || 0); t++) n += basketNeed(t); return n; };
 const wovenAt = n => { let t = 0; while (n > basketNeed(t)) n -= basketNeed(t++); return `Basket ${t + 1}, ${n}/${basketNeed(t)}`; }; ACTION_LORE.weave = [];
-{ const orig = bwLoreRows; bwLoreRows = id => (id === 'weave' ? WEAVE.map(([n, t]) => [wovenAt(n), t, Math.max(did('weave'), woven()) >= n]) : []).concat(orig(id)); }
+const wove = ([n, , was]) => woven() >= n || (S.wovenBefore || 0) >= was;
+{ const orig = bwLoreRows; bwLoreRows = id => (id === 'weave' ? WEAVE.map(r => [wovenAt(r[0]), r[1], wove(r)]) : []).concat(orig(id)); }
+const FULL_TIDY = 8, TIDY = ACTION_LORE.tidy, tidyAt = n => (n === 1 ? 'First tidy' : n < FULL_TIDY ? '65%' : n === FULL_TIDY ? '100%' : `Spotless: ${n - FULL_TIDY} more tidies`); ACTION_LORE.tidy = [];
+{ const orig = bwLoreRows; bwLoreRows = id => (id === 'tidy' ? TIDY.filter(([n]) => n <= FULL_TIDY || did(id) >= n || P('burrow') >= 100).map(([n, t]) => [tidyAt(n), t, did(id) >= n]) : []).concat(orig(id)); }
+{ const orig = loreFor, at = r => (r.at === 'First tidy' ? 0 : parseInt(r.at) || 100 + parseInt(r.at.slice(10))); loreFor = a => { const out = orig(a); if (a.id !== 'tidy') return out; out.sort((x, y) => at(x) - at(y)); out.one = true; return out; }; }
+{ const orig = loreFound; loreFound = () => orig() + MOVED.filter(([p, n]) => (S.proj[p] || 0) >= n || S.flags[p]).length + WEAVE.filter(wove).length + TIDY.filter(([n]) => did('tidy') >= n).length; }
 const ENDS = { coax: () => !!S.flags.act1 }, endedFor = a => !visible(a) && (ENDS[a.id] ? ENDS[a.id]() : spentForGood(a));
 const BACK = {
   'footbridge#0': 'Some mornings you stand at the brook and measure the gap with your eyes. No gap. Very well built.',
@@ -10226,6 +10250,21 @@ function giveMissed(now) {
     if (over || now !== id) (S.condLate = S.condLate || {})[condKey(id, i)] = 1; condFind(a, i, e); }); }
 }
 { const orig = complete; complete = function (a, e) { orig(a, e); giveMissed(a.id); }; }
+const FULL_DAY = {
+  dew: [25, '25 in one day', 'Twenty-five drops of dew. You slosh a little when you hop. You have never been this awake.'],
+  bushes: [10, 'All 10 sweet bushes in one day', 'You\'ve been to every sweet bush today. Your paws are purple, your whiskers are purple, and the robin who follows you around has gone a bit purple too.'],
+  reeds: [4, '4 in one day', 'Four silver reeds in one day. You take a small bow. The kingfisher looks the other way, so you can have your moment.'],
+  driftwood: [4, '4 in one day', 'You carry all four pieces home at once, to save a trip. You make two more trips, for the ones you dropped.'],
+  glowcaps: [25, '25 in one day', 'Twenty-five glowcaps. Your basket is so bright that a moth asks if you\'re the Moon. You say no, but you stand up a bit straighter.'],
+  logs: [12, 'All 12 acorn logs in one day', 'You\'ve been to every acorn log today. One acorn is wearing a tiny leaf hat. The Junimos are watching from behind a fern to see if you laugh. You do.'],
+  dust: [16, '16 in one day', 'Sixteen pinches is a lot of fairy dust. You haven\'t touched the ground for ages. You move your feet anyway, to be polite.'],
+  petals: [20, '20 in one day', 'Twenty moonpetals. The fairies have started carrying them for you, two to a petal, and they\'ve made up a song about it. You\'re in the second verse.'],
+  honey: [20, '20 in one day', 'Twenty honeycombs. The bees hold a short meeting about you. You\'re invited, mostly because you\'re stuck to the hive.'],
+};
+const fullDay = id => !!(S.fullDay && S.fullDay[id]) || isOver(id), dayDone = a => (a.good ? L.good : L.used)[a.id] || 0;
+{ const orig = complete; complete = function (a, e) { orig(a, e); const f = FULL_DAY[a.id]; if (f && !PRED && dayDone(a) >= f[0]) (S.fullDay = S.fullDay || {})[a.id] = true; }; }
+{ const orig = bwLoreRows; bwLoreRows = id => (FULL_DAY[id] ? [[FULL_DAY[id][1], FULL_DAY[id][2], fullDay(id)]] : []).concat(orig(id)); }
+{ const orig = loreFound; loreFound = () => orig() + Object.keys(FULL_DAY).filter(fullDay).length; }
 { const orig = condHow; condHow = (a, c) => (c.if.fail === 'skill' && placeFor(a.id) && a.can && !a.can() ? a.name + ', once' : orig(a, c)); }
 function extraFor(a) {
   let h = actExtra(a); const why = (L.zone === a.zone && canStart(a, false)) || '', u = (a.uses && a.uses()) || {}, need = Object.entries(u), short = need.some(([k, n]) => (L.inv[k] || 0) < n), full = why === 'Your basket is full';
@@ -10235,7 +10274,7 @@ function extraFor(a) {
   if (clothesWhy(a) || changeFor(a)) swap(`<span class="why">${esc(why)}</span>`);
   return h;
 }
-function nextLore(rows) { let bar = 0, n = 0; return '<span class="lore">' + rows.filter(r => r.seen || (/%$/.test(r.at) ? !bar++ : !n++)).map(r => (r.seen ? `<span><b>${esc(r.at)}</b>${esc(r.text)}</span>` : `<span class="locked"><b>${esc(r.at)}</b>${esc(r.how || '???')}</span>`)).join('') + '</span>'; }
+function nextLore(rows) { let bar = 0, n = 0; return '<span class="lore">' + rows.filter(r => r.seen || /in one day$/.test(r.at) || (rows.one || /%$/.test(r.at) ? !bar++ : !n++)).map(r => (r.seen ? `<span><b>${esc(r.at)}</b>${esc(r.text)}</span>` : `<span class="locked"><b>${esc(r.at)}</b>${esc(r.how || '???')}</span>`)).join('') + '</span>'; }
 function dareLine(a) {
   if (a.pro || a.zone !== endZone() || clothesWhy(a) || changeFor(a) || pending().some(e => e.id === a.id)) return null;
   const why = lockedWhy(a) || (leftToday(a) === 0 ? 'None left today' : a.can ? a.can() : null), fr = why && failClass(a, why);
@@ -10243,7 +10282,12 @@ function dareLine(a) {
 }
 let hushed = false; const levels = audioLevels; audioLevels = () => { levels(); if (hushed && AC) musicBus.gain.setTargetAtTime(0, AC.currentTime, 0.2); };
 let scene = null; { const orig = showModal; showModal = function (title, html, btns) { if (!PRED && $('modal').hidden) scene = [title, html, btns]; orig(title, html, btns); }; }
-const openScenes = () => ($('modal').hidden || !scene ? [] : [scene, ...modalQ].filter(([t, , b]) => t !== 'Moonward' && b.map(x => x[0]).join() !== 'Close').map(([t, h, b]) => [t, h, b.map(x => x[0])]));
+const openScenes = () => ($('modal').hidden || !scene ? [] : [scene, ...modalQ].filter(([t, , b]) => t !== 'Moonbound' && b.map(x => x[0]).join() !== 'Close').map(([t, h, b]) => [t, h, b.map(x => x[0])]));
+{ const orig = complete; complete = function (a, e) {
+  if (PRED) return orig(a, e); const had = new Set(loreFor(a).filter(r => r.seen).map(r => r.text)), quiet = $('modal').hidden; orig(a, e);
+  if (!quiet || $('modal').hidden || !scene || !L.endNow && visible(A[a.id])) return;
+  const got = loreFor(a).filter(r => r.seen && (S.revisit || !had.has(r.text))); if (!got.length) return;
+  const song = $('mBody').innerHTML.slice(scene[1].length); scene[1] += `<div class="foundlore"><b>📜 Lore found: ${esc(a.name)}</b>${got.map(r => `<p>${esc(r.text)}</p>`).join('')}</div>`; $('mBody').innerHTML = scene[1] + song; MW.readLore(a.id); }; }
 function showAgain(list) {
   const act = l => { const n = l === 'Keep looking' ? 0 : ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'].indexOf((l.match(/^Act ([IVX]+):/) || [])[1]); return n < 0 || !ACTS[n] ? null : () => showModal(ACTS[n].name, ACTS[n].intro, [[n ? 'Set out' : 'Start the day', null]]); };
   for (const [t, h, b] of list || []) showModal(t, h, b.map(l => [l, act(l)]));
@@ -10251,8 +10295,8 @@ function showAgain(list) {
 const FOUND = { korok: '"Yahaha! You found me!" A tiny leafy Korok pops out and gives you a Korok seed.', film: FILM_TEXT.done };
 const MW = {
   get S() { return S; }, get L() { return L; }, A, P, STATS, ITEMS, SKILLS, ORDER, ZONES, inPrologue, U, said: [], gains, dawn: null,
-  start(data) { modalQ.length = 0; $('modal').hidden = true; MW.dawn = null; MW.said.length = 0; ahead = null; start(data && data.S ? { save: data.S, loop: data.L } : { save: freshSave() }); mendWalk(); shortSearches(); giveMissed(); setSpeed(1); showAgain(data && data.scenes); render(); },
-  pastTheNight() { const s = freshSave(); s.flags.held = true; s.introSeen = true; s.tut = TUT_MORNING; return { S: s }; },
+  start(data) { modalQ.length = 0; $('modal').hidden = true; MW.dawn = null; MW.said.length = 0; ahead = null; start(data && data.S ? { save: data.S, loop: data.L } : { save: freshSave() }); mendWalk(); shortSearches(); if (!data || !data.S || inPrologue() && !S.revisit) S.flags.halved = true; halveProjects(); giveMissed(); setSpeed(1); showAgain(data && data.scenes); render(); },
+  pastTheNight() { const s = freshSave(); s.flags.held = s.flags.halved = true; s.introSeen = true; s.tut = TUT_MORNING; return { S: s }; },
   save() { S.lastSeen = Date.now(); const scenes = openScenes(); return scenes.length ? { S, L, scenes } : { S, L }; },
   startRevisit, leaveRevisit,
   modal() { if ($('modal').hidden) return null; return { title: $('mTitle').textContent, html: $('mBody').innerHTML, buttons: $('mBtns').children.map(b => b.textContent) }; },
@@ -10263,7 +10307,7 @@ const MW = {
   setSound(o) { for (const k in o) $(k)[typeof o[k] === 'boolean' ? 'checked' : 'value'] = o[k]; for (const f of $('sndMusic')._on.input) f({}); if (S.revisit) Object.assign(S.revisit.opts = S.revisit.opts || {}, S.opts); },
   song(t) { const k = journalSongKey(t); return k ? songIfHeard(k) : ''; },
   press(i) { const b = $('mBtns').children[i]; if (b) b.click(); render(); },
-  coach() { return $('coach').hidden ? null : { i: S.tut, text: $('coachText').innerHTML, next: !$('coachNext').hidden, skip: $('coachSkip').textContent }; },
+  coach() { return $('coach').hidden || MW.lastLight() ? null : { i: S.tut, text: $('coachText').innerHTML, next: !$('coachNext').hidden, skip: $('coachSkip').textContent }; },
   skipCoach() { $('coachSkip').click(); }, nextCoach() { $('coachNext').click(); },
   toast() { return $('toast').hidden ? '' : $('toast').textContent; },
   spent(id) {
@@ -10306,7 +10350,7 @@ const MW = {
     const a = A[id]; MW.no = ''; if (until === true) until = 'find';
     if (!visible(a)) { MW.no = 'Not available today'; return false; }
     const lk = lockedWhy(a) || clothesWhy(a); if (lk && !route) { MW.no = lk; return false; }
-    const c = inPrologue() ? { ids: [] } : id === 'lean' ? { ids: [], why: L.leaned || asked('lean') ? 'Only once a day' : backOver(...ending()) ? null : 'She hasn\'t crossed anything yet' } : crossings(endZone(), a.zone); if (c.why) { MW.no = c.why; return false; }
+    const c = inPrologue() ? { ids: [] } : id === 'lean' ? { ids: [], why: L.leaned || asked('lean') ? 'Only once a day' : backOver(...ending()) ? null : 'You haven\'t crossed anything yet' } : crossings(endZone(), a.zone); if (c.why) { MW.no = c.why; return false; }
     const waiting = pending().filter(e => e.id === id), most = leftToday(a);
     if (until === 'find' && !(barLeft(a) || loreLeft(a))) { if (!route) until = 0; else return false; }
     if (!until && most != null && !route) { n = Math.min(n, most - waiting.reduce((t, e) => t + leftOf(e), 0)); if (n <= 0) { MW.no = waiting.length ? 'Already asked' : a.wear || ONCE_A_DAY.has(id) ? 'Done for today' : 'None left today'; return false; } }
@@ -10318,8 +10362,9 @@ const MW = {
   },
   follow(steps) { let k = 0; for (const s of steps) if (A[s.id] && !spentForGood(A[s.id])) k += MW.ask(s.id, s.n, s.until, true, s.wear, s.over) ? 1 : 0; return k; },
   dare(id) { const e = visible(A[id]) && dareLine(A[id]); if (!e) return false; push({ id, n: 1, until: 0, route: false, dare: e.text }); L.begun = true; L.waiting = false; return true; },
+  lastLight: () => !inPrologue() && !S.revisit && !$('modal').hidden && $('mTitle').textContent === 'The strange light' && $('mBtns').children.some(b => b.textContent === 'Keep looking'),
   door(map) { const m = mapAt(); if (inPrologue() || MW.busy() || L.zone !== 0 || !byDoor(PLACES[m.at].map, map)) return false; m.at = doorSide(map); m.walk = null; return true; },
-  pct: id => pctRaw(id), RATE, steps: todaySteps, name: id => A[id].name,
+  planks: PROJECTS.footbridge.need, pct: id => pctRaw(id), RATE, steps: todaySteps, name: id => A[id].name,
   asking: () => pending().map(e => ({ uid: e.uid, id: e.id, name: A[e.id].name, left: e.until ? 0 : leftOf(e), until: e.until || 0 })),
   now() {
     const m = mapAt(), e = pending()[0], to = m.goal || (e && L.zone === (A[e.id].pro ? L.zone : A[e.id].zone) ? placeFor(e.id) : m.at); if (!m.goal && !e) return null; const Q = spots(), pace = inPrologue() ? NIGHT_STRIDE : STRIDE;
@@ -10376,6 +10421,7 @@ const MW = {
     render();
   },
   pos() {
+    if (MW.lastLight()) return { x: ROOMS.door.x, y: ROOMS.door.y, to: null };
     const m = mapAt(), Q = spots(), r = Q[m.at], w = m.walk;
     if (inPrologue()) { if (!w) return { x: r.x, y: r.y, to: null }; const t = ROOMS[w.to], p = w.gone / w.total; return { x: w.x + (t.x - w.x) * p, y: w.y + (t.y - w.y) * p, to: w.to, face: t.x < w.x ? -1 : 1 }; }
     if (w) return PLACES[w.a].map === PLACES[w.b].map ? { a: w.a, b: w.b, t: w.p, to: w.to, map: PLACES[w.a].map } : { x: PLACES[w.p < .5 ? w.a : w.b].x, y: PLACES[w.p < .5 ? w.a : w.b].y, to: w.to, map: PLACES[w.p < .5 ? w.a : w.b].map };
@@ -10396,21 +10442,21 @@ const COOKIE = 20;
 const BIRDS = 5, BIRD_GAP = 30;
 const DRESS_UP = { cookie: 30, exam: 40, waltz: 40 };
 const NOW = 1e-6;
-const SLOTS = { outfit: 'Outfit', paw: 'In her paw', shoes: 'Shoes', hat: 'Hat' };
+const SLOTS = { outfit: 'Outfit', paw: 'In your paw', shoes: 'Shoes', hat: 'Hat' };
 const CLOTHES = {
   cloak: { slot: 'outfit', icon: '🧥', name: 'Moon-Clasp Cloak', line: 'It hangs by the burrow door. It has never once been hung up properly.', fx: '' },
   lantern: { slot: 'paw', icon: '🏮', name: 'Your Lantern', line: 'You\'ve both been up all night. One of you is still glowing.', fx: '' },
   slippers: { slot: 'shoes', icon: '🥿', name: 'Bunny Slippers', kept: 'in your burrow', step: 'Put On Your Bunny Slippers', zone: 0, when: () => true, line: 'They have ears. You have ears. Nobody has ever mentioned it.', fx: 'Reading steps take a quarter less time. Balance steps are a little slower.', skills: { reading: FASTER, balance: -SLOWER } },
-  carrot: { slot: 'paw', icon: '🥕', name: 'Nyla\'s Squeaky Carrot', step: 'Borrow Nyla\'s Squeaky Carrot', zone: 0, when: () => true, line: 'You squeak it at every bush, and then you listen.', fx: 'The first three times she searches or explores each day count twice. The Meadow is quick to search, so there it\'s a dozen or so.' },
-  overalls: { slot: 'outfit', icon: '👖', name: 'Patched Overalls', step: 'Put On the Patched Overalls', zone: 0, when: () => P('meadow') >= 12, line: 'Hazel has mended the knee. You don\'t remember tearing it. "You will," she says.', fx: 'Pockets: her basket holds four more things.' },
-  stick: { slot: 'paw', icon: '🦯', name: 'Willow Stick', step: 'Pick Up the Willow Stick', zone: 0, when: () => P('tortoise') >= 10, line: 'Lean on it, and it leans back the way you came. Nyla would carry it by the middle.', fx: 'Once a day, it takes her straight back over her last crossing, for no daylight.' },
+  carrot: { slot: 'paw', icon: '🥕', name: 'Nyla\'s Squeaky Carrot', step: 'Borrow Nyla\'s Squeaky Carrot', zone: 0, when: () => true, line: 'You squeak it at every bush, and then you listen.', fx: 'The first three times you search or explore each day count twice. The Meadow is quick to search, so there it\'s a dozen or so.' },
+  overalls: { slot: 'outfit', icon: '👖', name: 'Patched Overalls', step: 'Put On the Patched Overalls', zone: 0, when: () => P('meadow') >= 12, line: 'Hazel has mended the knee. You don\'t remember tearing it. "You will," she says.', fx: 'Pockets: your basket holds four more things.' },
+  stick: { slot: 'paw', icon: '🦯', name: 'Willow Stick', step: 'Pick Up the Willow Stick', zone: 0, when: () => P('tortoise') >= 10, line: 'Lean on it, and it leans back the way you came. Nyla would carry it by the middle.', fx: 'Once a day, it takes you straight back over your last crossing, for no daylight.' },
   mortarboard: { slot: 'hat', icon: '🎓', name: 'Owl\'s Old Mortarboard', kept: 'on the peg by his door', step: 'Put On Owl\'s Old Mortarboard', zone: 1, when: () => did('owl') >= 5, line: 'It has one ear hole. Owl says the other ear is for listening.', fx: 'Cards show how much more exploring until the next find.' },
   dress: { slot: 'outfit', icon: '👗', name: 'Pink-or-Blue Dress', kept: 'in the cottage', step: 'Put On the Pink-or-Blue Dress', zone: 2, when: () => P('briar') >= 10, line: 'One godmother said pink. One said blue. The sash is what happens when they both win.', fx: 'Visits with friends take a quarter less time. Foraging steps are a little slower.', visits: FASTER, skills: { foraging: -SLOWER } },
-  puddle: { slot: 'shoes', icon: '👟', name: 'Puddle Shoes', step: 'Put On the Puddle Shoes', zone: 2, when: () => P('fairies') >= 60, line: 'Not a ripple. You check behind you, and there really isn\'t.', fx: 'The first thing she gathers in each world each day comes as two.' },
-  crown: { slot: 'hat', icon: '🌹', name: 'Rosebud Crown', step: 'Put On the Rosebud Crown', zone: 2, when: () => P('fairies') >= 85, line: 'It\'s shut tight all day. It opens at dusk, so it won\'t miss her.', fx: 'The first moon water or spell jar each day uses no moonpetals.' },
+  puddle: { slot: 'shoes', icon: '👟', name: 'Puddle Shoes', step: 'Put On the Puddle Shoes', zone: 2, when: () => P('fairies') >= 60, line: 'Not a ripple. You check behind you, and there really isn\'t.', fx: 'The first thing you gather in each world each day comes as two.' },
+  crown: { slot: 'hat', icon: '🌹', name: 'Rosebud Crown', step: 'Put On the Rosebud Crown', zone: 2, when: () => P('fairies') >= 85, line: 'It\'s shut tight all day. It opens at dusk, so it won\'t miss the Moon.', fx: 'The first moon water or spell jar each day uses no moonpetals.' },
 };
 const SETS = {
-  briar: { icon: '🐦', get name() { return briarName() + '\'s set'; }, pieces: ['dress', 'crown'], fx: 'Five times a day, a bird brings her something she\'s gathered in that world before.', get line() { return `${briarName()} looks you up and down and claps. Every bird in the glade comes to see.`; }, left: () => `${birds()} birds left today` },
+  briar: { icon: '🐦', get name() { return briarName() + '\'s set'; }, pieces: ['dress', 'crown'], fx: 'Five times a day, a bird brings you something you\'ve gathered in that world before.', get line() { return `${briarName()} looks you up and down and claps. Every bird in the glade comes to see.`; }, left: () => `${birds()} birds left today` },
 };
 const PLAIN = { outfit: 'cloak', paw: 'lantern', shoes: null, hat: null };
 const worn = slot => (L.worn && L.worn[slot]) || PLAIN[slot], wears = k => worn(CLOTHES[k].slot) === k;
@@ -10484,7 +10530,7 @@ function backOver(zone, trail) {
   return one || (last && ok(last) ? last : null);
 }
 def({ id: 'lean', zone: 0, icon: '🦯', name: 'Lean on the Willow Stick', cost: 1, stats: { hop: 1 }, wearing: ['stick'], visible: () => fetching('stick'), desc: '',
-  can: () => (L.leaned ? 'Only once a day' : backOver(L.zone, L.crossed || []) ? null : 'She hasn\'t crossed anything yet'),
+  can: () => (L.leaned ? 'Only once a day' : backOver(L.zone, L.crossed || []) ? null : 'You haven\'t crossed anything yet'),
   effect: () => { const b = backOver(L.zone, L.crossed || []); L.leaned = 1; if (!b) return; L.zone = viewZone = A[b].zone; mapAt().at = PLACE_OF[b]; mapAt().walk = null; acts('stick', 'Back the way you came, willow stick', '🦯 The stick leans back the way you came, and you go with it.'); } });
 Object.defineProperty(A.lean, 'zone', { get: () => L.zone });
 const REWARD = {
@@ -10512,7 +10558,7 @@ const changeFor = a => { const l = lacks(a); return l.length && !clothesWhy(a) ?
 const wearFor = a => Object.fromEntries(a.wearing.map(k => [CLOTHES[k].slot, k]));
 { const orig = canStart; canStart = function (a, withBear) { const l = lacks(a); return l.length ? 'Needs ' + listJoin(l.map(k => CLOTHES[k].name)) : orig(a, withBear); }; }
 function dressFor(e) { if (!e.wear || e.dressed || L.started) return; e.dressed = true; L.worn = L.worn || {}; for (const s in e.wear) { const k = e.wear[s]; if (!k || PLAIN[s] === k) L.worn[s] = null; else if (inPaw(k)) L.worn[s] = k; } matched(); }
-const CHARMS = [['honeypot', () => !!S.flags.act1, '🍯', 'The Honey Pot', 'Bear saved you the last bit. You gave it to Nyla.', `The first eight things she eats or drinks each day add ${fmtDur(HONEY_POT)} more daylight each.`]];
+const CHARMS = [['honeypot', () => !!S.flags.act1, '🍯', 'The Honey Pot', 'Bear saved you the last bit. You gave it to Nyla.', `The first eight things you eat or drink each day add ${fmtDur(HONEY_POT)} more daylight each.`]];
 const charms = () => CHARMS.filter(c => c[1]()).map(c => c[0]);
 const GIFT = '<p>Bear gets three steps down the path, stops, and comes back.</p><p>"I had something for you," he says, and opens one paw. It\'s a bracelet: a thin braid of reed with a row of tiny empty loops. From the first one hangs a wooden honey pot, no bigger than a ladybug. "Hazel did the braid. I did the pot."</p><p>"How long have you been carrying this?"</p><p>"Since this morning." Then he thinks about all the mornings you just told him about. "A while, I suppose."</p><p>He ties it on. His paws are much too big for the knot, and it takes him three tries. The shimmer the shard left on them runs down into the braid, and into the little pot, and turns them both silver.</p><p>At dawn you look at your wrist before you open the curtains. It\'s still there.</p>';
 BEAT_TITLES.add('One more thing');
@@ -10529,7 +10575,7 @@ Object.assign(MW, {
   buffs, SETS,
   sets: () => Object.keys(SETS).filter(k => SETS[k].pieces.every(p => CLOTHES[p].when())).map(k => ({ icon: SETS[k].icon, name: SETS[k].name, fx: SETS[k].fx, on: setOn(k), left: SETS[k].left(), pieces: SETS[k].pieces.map(p => ({ name: CLOTHES[p].name, icon: CLOTHES[p].icon, on: wears(p), have: inPaw(p) })) })),
   lean() { if (inPrologue() || !inPaw('stick') || L.leaned || asked('lean')) return null; const b = backOver(...ending()); return b ? ZONES[A[b].zone].name : null; },
-  changes(steps) { const on = Object.assign({}, PLAIN); return steps.map(s => { const g = A[s.id] && A[s.id].wear, out = []; if (g) on[CLOTHES[g].slot] = g; for (const k in s.wear || {}) if ((s.wear[k] || null) !== on[k]) { on[k] = s.wear[k] || null; out.push(on[k] ? CLOTHES[on[k]].name : k === 'hat' ? 'her purple bow' : 'bare paws'); } return out.join(', '); }); },
+  changes(steps) { const on = Object.assign({}, PLAIN); return steps.map(s => { const g = A[s.id] && A[s.id].wear, out = []; if (g) on[CLOTHES[g].slot] = g; for (const k in s.wear || {}) if ((s.wear[k] || null) !== on[k]) { on[k] = s.wear[k] || null; out.push(on[k] ? CLOTHES[on[k]].name : k === 'hat' ? 'your purple bow' : 'bare paws'); } return out.join(', '); }); },
   bracelet: () => (charms().length ? Array.from({ length: 12 }, (_, i) => (CHARMS[i] && CHARMS[i][1]() ? CHARMS[i].slice(2) : null)) : null),
 });
 let lastT = 0, sinceSave = 0;
@@ -10964,7 +11010,7 @@ function homeLive(c, now, dt) {
 const $ = id => document.getElementById(id), KEY = 'moonward-map-proto-1';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isNight = () => MW.inPrologue(), S = { get seen() { return MW.S.found || {}; } };
+const isNight = () => MW.inPrologue() || MW.lastLight(), S = { get seen() { return MW.S.found || {}; } };
 let paused = false, hold = false, sel = null, viewMap = 'hollow', cardMode = 'dock', dirtyMist = true, lastFace = 1, lastAt = '';
 const grown = {}, growOf = p => (grown[p] == null ? 1 : grown[p]);
 const mc = $('map'), mx = mc.getContext('2d', { alpha: false }), sc = $('sky'), sx = sc.getContext('2d', { alpha: false }), painted = {}, scenes = {}, mist = document.createElement('canvas');
@@ -10984,7 +11030,7 @@ function buildNodes() {
   $('maps').innerHTML = maps.map(([m, n]) => `<button data-m="${m}" aria-pressed="${m === viewMap}">${n}<i hidden aria-hidden="true">🐰</i></button>`).join(''); markTab();
   $('maps').querySelectorAll('button').forEach(b => { b.onclick = () => { sel = null; const at = MW.pos().map === b.dataset.m; look(b.dataset.m, at ? MW.L.map && MW.L.map.at : null); cam.free = !at && b.dataset.m !== 'home'; }; });
 }
-function markTab() { if (isNight()) return; const m = whereNow().map; for (const b of $('maps').children) { const on = b.dataset.m === m; if (b.lastChild.hidden !== on) continue; b.lastChild.hidden = !on; b.dataset.tip = on ? 'Bunny is here' : ''; b.setAttribute('aria-label', b.firstChild.textContent + (on ? ', Bunny is here' : '')); } }
+function markTab() { if (isNight()) return; const m = whereNow().map; for (const b of $('maps').children) { const on = b.dataset.m === m; if (b.lastChild.hidden !== on) continue; b.lastChild.hidden = !on; b.dataset.tip = on ? 'You are here' : ''; b.setAttribute('aria-label', b.firstChild.textContent + (on ? ', you are here' : '')); } }
 function whereNow() {
   const p = MW.pos(); if (p.a) { const l = LINKS.find(q => q.includes(p.a) && q.includes(p.b)), fwd = l[0] === p.a, at = t => along(l, fwd ? t : 1 - t), [x, y] = at(p.t), [nx] = at(Math.min(1, p.t + .02)), [ox] = at(Math.max(0, p.t - .02)); return { x, y: y + 4, face: nx < ox ? -1 : 1, walking: true, map: p.map }; }
   return { x: p.x - 52, y: p.y + 16, face: 1, map: p.map };
@@ -11003,7 +11049,7 @@ function scene(id) {
   paintMist(mist, id, p => { const g = growOf(p); return 1 - Math.pow(1 - g, 3); }); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(art, 0, 0); c.setTransform(PX, 0, 0, PX, -M.x0 * PX, 0); c.lineCap = 'round';
   for (const l of LINKS) { if (l[3] || !S.seen[l[0]] || !S.seen[l[1]] || PLACES[l[0]].map !== id) continue; const g = Math.min(growOf(l[0]), growOf(l[1]));
     c.strokeStyle = id === 'pixie' ? 'rgba(255,240,190,.75)' : 'rgba(255,250,230,.88)'; c.lineWidth = 4; c.setLineDash([.1, 11]); c.beginPath(); for (let t = .2; t <= .84 * g + .001; t += .04) { const [x, y] = along(l, t); t < .21 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); c.setLineDash([]);
-    if (l[0] === 'willow' && l[1] === 'edge') { const n = Math.floor((MW.S.flags.footbridge ? 60 : MW.S.proj.footbridge || 0) / 5); for (let i = 0; i < n; i++) { const [x, y] = along(l, .32 + i * .026); c.save(); c.translate(x, y); c.rotate(-.2); c.fillStyle = i % 2 ? '#b88a5b' : '#a5784c'; c.fillRect(-3.2, -13, 6.4, 26); c.restore(); } } }
+    if (l[0] === 'willow' && l[1] === 'edge') { const n = MW.S.flags.footbridge ? 12 : Math.min(12, Math.floor((MW.S.proj.footbridge || 0) * 12 / MW.planks)); for (let i = 0; i < n; i++) { const [x, y] = along(l, .32 + i * .026); c.save(); c.translate(x, y); c.rotate(-.2); c.fillStyle = i % 2 ? '#b88a5b' : '#a5784c'; c.fillRect(-3.2, -13, 6.4, 26); c.restore(); } } }
   c.globalAlpha = .98; c.drawImage(mist, M.x0, 0, M.w - M.x0, M.h); c.globalAlpha = 1; return cv;
 }
 const dayFrac = () => Math.min(1, Math.max(0, MW.L.time / MW.dayLen()));
@@ -11112,7 +11158,7 @@ function stepRow(s) {
   const open = night ? !shut.has(s.id) : openLore === s.id;
   if ((s.times || night || s.tried) && s.lore) more.push(`<button class="btn quiet ${s.unread ? 'new' : ''}" data-lore="${s.id}" aria-expanded="${open}">📜 Lore${s.unread ? ' · new' : s.loreMore ? ' · more to find' : ''}</button>`);
   const note = s.oneWay ? 'One way until dawn' : '', first = s.crosses.length ? 'First: ' + s.crosses.join(', then ') : '';
-  return `<div class="step"><button class="act" data-a="${s.id}" ${s.locked ? 'aria-disabled="true"' : ''}><i class="fill"></i><span class="m"><em>${s.traits.map(k => `<i style="color:${TRAITS[k]}">${MW.STATS[k].name}</i>`).join('')}</em><span>${s.skill ? `<i class="ski" role="img" aria-label="Trains ${esc(MW.SKILLS.find(k => k[0] === s.skill)[1])}" data-tip="${esc('Trains ' + MW.skillTip(s.skill))}">${SKILL_ICON[s.skill]}</i>` : ''} ${s.was ? `<s data-tip="Without what she's wearing">${s.was}</s> ` : ''}<b class="tm ${s.was ? 'dressed' : ''}">${s.time}</b></span>${s.mastery ? `<span class="mast" data-tip="${esc(s.masteryTip)}">${s.mastery}</span>` : ''}</span><span class="t"><b>${pic(s.icon)} ${esc(s.name)}${s.fresh ? ' <em class="newtag">new</em>' : ''}</b><small>${esc(s.desc)}</small></span><span class="extra">${s.extra}${s.locked && !s.extra.includes(esc(s.locked)) ? `<span class="why">🔒 ${esc(s.locked)}</span>` : ''}${s.change ? `<span class="cross">🧺 Change and go: ${esc(s.change)}</span>` : ''}${s.notes.map(n => `<span class="buff">${esc(n)}</span>`).join('')}${s.find ? `<span>🎓 ${esc(s.find)}</span>` : ''}${first && !s.locked ? `<span class="cross">🌊 ${esc(first)}</span>` : ''}${note && !s.locked ? `<span class="cross">↪ ${note}</span>` : ''}${s.omen ? `<span class="late">🌙 ${s.omen}</span>` : ''}</span></button>` +
+  return `<div class="step"><button class="act" data-a="${s.id}" ${s.locked ? 'aria-disabled="true"' : ''}><i class="fill"></i><span class="m"><em>${s.traits.map(k => `<i style="color:${TRAITS[k]}">${MW.STATS[k].name}</i>`).join('')}</em><span>${s.skill ? `<i class="ski" role="img" aria-label="Trains ${esc(MW.SKILLS.find(k => k[0] === s.skill)[1])}" data-tip="${esc('Trains ' + MW.skillTip(s.skill))}">${SKILL_ICON[s.skill]}</i>` : ''} ${s.was ? `<s data-tip="Without what you're wearing">${s.was}</s> ` : ''}<b class="tm ${s.was ? 'dressed' : ''}">${s.time}</b></span>${s.mastery ? `<span class="mast" data-tip="${esc(s.masteryTip)}">${s.mastery}</span>` : ''}</span><span class="t"><b>${pic(s.icon)} ${esc(s.name)}${s.fresh ? ' <em class="newtag">new</em>' : ''}</b><small>${esc(s.desc)}</small></span><span class="extra">${s.extra}${s.locked && !s.extra.includes(esc(s.locked)) ? `<span class="why">🔒 ${esc(s.locked)}</span>` : ''}${s.change ? `<span class="cross">🧺 Change and go: ${esc(s.change)}</span>` : ''}${s.notes.map(n => `<span class="buff">${esc(n)}</span>`).join('')}${s.find ? `<span>🎓 ${esc(s.find)}</span>` : ''}${first && !s.locked ? `<span class="cross">🌊 ${esc(first)}</span>` : ''}${note && !s.locked ? `<span class="cross">↪ ${note}</span>` : ''}${s.omen ? `<span class="late">🌙 ${s.omen}</span>` : ''}</span></button>` +
     `<div class="more">${more.join('')}</div>${open ? (night ? s.loreNext : s.lore) : ''}</div>`;
 }
 const spentRow = s => `<div class="step spent"><p>✓ ${esc(s.name)}</p>${noteOf(s)}${s.lore ? `<div class="more"><button class="btn quiet" data-lore="${s.id}" aria-expanded="${!shut.has(s.id)}">📜 Lore</button></div>${shut.has(s.id) ? '' : s.lore}` : ''}</div>`;
@@ -11166,7 +11212,7 @@ let openR = null; const stepText = s => esc(MW.name(s.id)) + (s.until ? ', ' + U
 const stepsText = steps => { const c = MW.changes(steps); return steps.map((s, i) => stepText(s) + (c[i] ? ` <em>(changes into ${esc(c[i])})</em>` : '')); };
 function drawRoutes() {
   const b = $('routes'), O = MW.S, R = O.routes = O.routes || []; if (b.hidden) return; const now = MW.steps(), t = now.length ? now : O.lastDay || [], which = now.length ? 'today' : 'yesterday';
-  b.innerHTML = `<header><h2>Routes</h2><button class="x" aria-label="Close">✕</button></header><p>A route is a morning you already know by heart. Bunny does the walking.</p>` +
+  b.innerHTML = `<header><h2>Routes</h2><button class="x" aria-label="Close">✕</button></header><p>A route is a morning you already know by heart. Your paws do the walking.</p>` +
     (t.length ? `<div class="r"><b>What you asked for ${which}</b><small>${stepsText(t).join(' · ')}</small><button class="btn pri" data-keep>Keep as a route</button></div><label class="r"><span><input type="checkbox" data-ev="yesterday" ${O.every === 'yesterday' ? 'checked' : ''}> Do the same as the day before, every dawn</span></label>` : '<div class="r"><small>Do a few things first, then come back to keep them.</small></div>') +
     R.map((r, i) => `<div class="r"><input value="${esc(r.name)}" data-n="${i}" aria-label="Route name" maxlength="28"><div class="row"><button class="btn pri" data-go="${i}">Follow</button><button class="btn" data-ed="${i}" aria-expanded="${openR === r.id}">Edit</button><button class="btn" data-del="${i}">Forget</button></div><label><input type="checkbox" data-ev="${r.id}" ${O.every === r.id ? 'checked' : ''}> Follow it every dawn</label>${openR === r.id ? `<ol>${r.steps.map((s, j) => `<li><span>${stepsText(r.steps)[j]}</span>${s.until ? '' : `<button data-ct="${i},${j},-1" aria-label="Fewer">−</button><button data-ct="${i},${j},1" aria-label="More">+</button>`}<button data-up="${i},${j}" aria-label="Move up" ${j ? '' : 'disabled'}>↑</button><button data-rm="${i},${j}" aria-label="Remove">✕</button></li>`).join('')}</ol>` : ''}</div>`).join('');
   const on = (s, f) => b.querySelectorAll(s).forEach(e => { e.onclick = () => { f(e); drawRoutes(); drawDock(); save(); }; }), at = v => v.split(',').map(Number);
@@ -11183,7 +11229,7 @@ function drawSide() {
   drawBag(); drawSkills(); if ($('side').hidden) return; const night = isNight(), tal = MW.traits().some(t => t[5] != null), sig = [];
   const bar = (n, v, f, c, tip, t) => `<div class="tr" style="--c:${c}" data-tip="${esc(tip)}"><b>${n}</b><span class="bar"><i style="width:${(f * 100).toFixed(0)}%"></i></span><span class="num">${v}</span><span class="num day">${t == null ? '' : '★' + t}</span></div>`;
   let h = '';
-  const cl = night ? [] : MW.clothes(); if (cl.length) h += '<h3>What she\'s wearing</h3>' + cl.map(s => `<div class="slot"><small>${s.name}</small><span>${s.have.length ? s.have.map(p => `<button class="btn ${s.on === p.id ? 'on' : ''}" data-wear="${p.id}" aria-pressed="${s.on === p.id}" data-tip="${esc(p.line)}">${p.icon} ${esc(p.name)}</button>${s.on === p.id && p.fx ? `<small class="fx">${esc(p.fx)}</small>` : ''}`).join('') : `<small>${s.slot === 'hat' ? 'Her purple bow' : 'Bare paws'}</small>`}</span></div>`).join('') + '<small>Clothes go back where they came from at dawn. Once you have a piece today, changing is free.</small>';
+  const cl = night ? [] : MW.clothes(); if (cl.length) h += '<h3>What you\'re wearing</h3>' + cl.map(s => `<div class="slot"><small>${s.name}</small><span>${s.have.length ? s.have.map(p => `<button class="btn ${s.on === p.id ? 'on' : ''}" data-wear="${p.id}" aria-pressed="${s.on === p.id}" data-tip="${esc(p.line)}">${p.icon} ${esc(p.name)}</button>${s.on === p.id && p.fx ? `<small class="fx">${esc(p.fx)}</small>` : ''}`).join('') : `<small>${s.slot === 'hat' ? 'Your purple bow' : 'Bare paws'}</small>`}</span></div>`).join('') + '<small>Clothes go back where they came from at dawn. Once you have a piece today, changing is free.</small>';
   const st = night ? [] : MW.sets(); if (st.length) h += '<h3>Matching sets</h3>' + st.map(s => `<p class="charm"><b>${s.icon} ${esc(s.name)}</b> ${s.pieces.map(p => `${p.on ? '✓' : p.have ? '🧺' : '○'} ${esc(p.name)}`).join(' · ')} <small>${esc(s.fx)}${s.on ? ' ' + esc(s.left) + '.' : ' Wear every piece at once.'}</small></p>`).join('');
   const br = night ? null : MW.bracelet(); if (br) h += `<h3>Bear's bracelet</h3><div class="charms">${br.map(c => (c ? `<span data-tip="${esc(c[1])}" role="img" aria-label="${esc(c[1])}">${c[0]}</span>` : '<span class="none" data-tip="Not yet.">○</span>')).join('')}</div>${br.filter(Boolean).map(c => `<p class="charm"><b>${esc(c[1])}</b> ${esc(c[2])} <small>${esc(c[3])}</small></p>`).join('')}`;
   h += `<h3>Traits${tal ? ' · today · ★ talent' : ' · today'}</h3>` + MW.traits().map(([k, n, v, f, tip, t]) => bar(n, v, f, TRAITS[k], tip, t)).join('') + (tal ? '<small>Traits start fresh each dawn. Talent stays, and makes each trait grow faster.</small>' : '');
@@ -11218,7 +11264,7 @@ function drawLog() {
   } else if (end && b.scrollTop + b.clientHeight < b.scrollHeight - 1) b.scrollTop = b.scrollHeight;
 }
 function drawTop() {
-  const night = isNight(); $('morn').textContent = night ? 'The night before' : MW.label(); $('light').textContent = night ? MW.clock() : MW.fmt(MW.left()); $('drain').textContent = night ? 'before bed' : 'of daylight left';
+  const night = isNight(); $('morn').textContent = night ? 'The night before' : MW.label(); $('light').textContent = MW.lastLight() ? 'Late' : night ? MW.clock() : MW.fmt(MW.left()); $('drain').textContent = night ? 'before bed' : 'of daylight left';
   const ph = night ? null : MW.phase(), bk = night ? null : MW.bank(), h = (ph ? `<span data-tip="${esc(ph[1] + '\n' + ph[2])}" tabindex="0" role="img" aria-label="${esc(ph[1] + '. ' + ph[2])}">${ph[0]}</span>` : '') + (bk ? `<span data-tip="Stored moonlight
 Faster speeds spend it, and it fills while you wait." tabindex="0" aria-label="Stored moonlight, ${bk.text}" role="img">🫙 ${bk.text}</span>` : ''); if ($('pills')._h !== h) { $('pills')._h = h; $('pills').innerHTML = h; $('pills').hidden = !h; }
   drawMusic();
