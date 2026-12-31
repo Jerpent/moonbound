@@ -83,7 +83,7 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 .sksec { display: grid; grid-template-columns: 22px auto 1fr 22px; gap: 1px 8px; align-items: center; margin-top: 8px; } .sksec > i { font-style: normal; } .sksec > b { color: #2f6b4a; } .sksec > .bar { --c: var(--moss); } .sksec > small { grid-column: 2/-1; } .sksec .num { text-align: right; } .over p small, .spent > small { display: block; color: var(--soft); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: min(520px, 80%); background: var(--night); color: #fff; font-weight: 700; border-radius: 12px; padding: 9px 16px; z-index: 9; pointer-events: none; }
-.walk + .walk { margin-top: -2px; } .photos { display: grid; gap: 6px; } .photo { border: 1px dashed #93a08f; border-radius: 9px; padding: 6px 9px; font-size: 13px; } .photo b { display: block; } .photo.taken { border: 1px solid var(--gold); background: #fff6dc; }
+.walk + .walk { margin-top: -2px; } #beatAlt { margin-left: 8px; } .walk.book { background: #4a4585; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; text-align: left; } .walk.book span { font-size: 12.5px; font-weight: 600; opacity: .8; } [data-s]:disabled { opacity: .38; cursor: default; } #maps [data-shut] { margin-left: 10px; background: var(--gold); } .photos { display: grid; gap: 6px; } .photo { border: 1px dashed #93a08f; border-radius: 9px; padding: 6px 9px; font-size: 13px; } .photo b { display: block; } .photo.taken { border: 1px solid var(--gold); background: #fff6dc; }
 #beatB details { border-top: 1px solid var(--line); padding: 7px 0; } #beatB summary { cursor: pointer; font-weight: 700; } #beatB ul { padding-left: 20px; margin: 6px 0; } #beatB .when { font-size: 13px; font-weight: 400; color: var(--soft); margin-left: 6px; } #beatB .locked { color: var(--soft); } #beat { overflow-y: auto; }
 .snd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 7px; font-weight: 700; } .snd input[type=range] { width: 130px; accent-color: var(--moss); } .snd input[type=checkbox] { accent-color: var(--moss); width: 16px; height: 16px; vertical-align: -3px; }
 .songlink a, .roadbook a { color: #4a4d8c; font-weight: 700; } #beatB .songlink { font-size: 15px; margin-top: 4px; } #side .songlink, #log .songlink { font-size: 13px; margin: 2px 0 0; padding: 0; border: 0; }
@@ -383,7 +383,7 @@ h1, h2 { font-family: var(--disp); font-weight: 400; margin: 0; line-height: 1.1
 </style></head><body>
 <div id="top"><canvas id="sky" aria-hidden="true"></canvas><div><h1>Moonbound</h1><span id="morn">Morning 1</span></div><div class="lightbox"><span id="light">60</span><span id="drain">daylight</span></div><div id="pills" hidden></div><div id="with" class="push" aria-label="With you today" hidden></div><div id="bag" class="push" aria-label="Basket"></div><div class="seg" role="group" aria-label="Speed"><button data-s="0" aria-pressed="false" aria-label="Pause">❚❚</button><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false" hidden>2×</button><button data-s="4" aria-pressed="false" hidden>4×</button><button data-s="8" aria-pressed="false" hidden>8×</button></div><div id="nav" role="group" aria-label="Menus"><button id="musicBtn" hidden aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 18a2.7 2.7 0 1 1-2.7-2.7A2.7 2.7 0 0 1 9 18ZM20 16a2.7 2.7 0 1 1-2.7-2.7A2.7 2.7 0 0 1 20 16Z"/><path d="M9 18V6l11-2.4V16"/></svg><span class="lb" aria-hidden="true">Music</span><span id="musicName" class="sr"></span></button><button id="clothesBtn" data-menu="clothes" aria-label="Clothes" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 3.5 12 6l3-2.5 1.5 5L15 12l4.5 8.5h-15L9 12 7.5 8.5Z"/><path d="M9 12h6"/></svg><span class="lb">Clothes</span><i class="dot" hidden></i></button><button data-menu="skills" aria-label="Skills" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8Z"/></svg><span class="lb">Skills</span><i class="dot" hidden></i></button><button data-menu="journal" aria-label="Journal" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M12 6.5C9.5 4.7 6.5 4.3 3 4.5v14c3.5-.2 6.5.2 9 2 2.5-1.8 5.5-2.2 9-2v-14c-3.5-.2-6.5.2-9 2Z"/><path d="M12 6.5v14"/></svg><span class="lb">Journal</span><i class="dot" hidden></i></button><button data-menu="settings" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle class="t" cx="14" cy="7" r="2.8"/><circle class="t" cx="10" cy="17" r="2.8"/></svg><span class="lb">Settings</span><i class="dot" hidden></i></button></div></div>
 <main id="stage"><canvas id="map" aria-hidden="true"></canvas><div id="nodes"></div><div id="maps"></div><div id="hops" role="group" aria-label="Districts" hidden></div><div id="skills" aria-label="Skills"></div><div id="talk" class="panel"><p id="hint"></p><div id="tips"><button class="btn quiet" id="coachNext" hidden>Got it</button><button class="btn quiet" id="coachSkip" hidden>Skip the tutorial</button></div><div id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div></div><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="find" aria-label="Find Bunny">🐰</button></div><section id="card" class="panel" hidden></section><section id="planner" class="panel" aria-label="Plan a route" hidden></section><section id="side" class="menu" role="dialog" aria-labelledby="sideT" hidden><header><h2 id="sideT"></h2><button class="mx" id="sideX" aria-label="Close">✕</button></header><div id="mem"></div><div id="setBox" hidden><div class="pg"><h3>Sound</h3><div class="snd"><label><input type="checkbox" id="sndMusic"> 🎼 Music box</label><input type="range" id="sndMusicVol" min="0" max="100" aria-label="Music box volume"></div><div class="snd"><label><input type="checkbox" id="sndSfx"> 🔔 Sounds</label><input type="range" id="sndSfxVol" min="0" max="100" aria-label="Sounds volume"></div><div class="sec" id="codeBox"><h3>Save code</h3><small>Your whole game as text, to keep or to move to another computer.</small><textarea id="code" rows="2" spellcheck="false" aria-label="Save code" placeholder="Paste a save code here"></textarea><div class="codes"><button class="btn" id="codeCopy">Copy my code</button><button class="btn" id="codeLoad">Load this code</button></div></div></div><div class="again" id="againBox"><small>Begin again from the night before</small><button class="btn" id="reset">Start over…</button></div><div class="sure" id="sureBox" hidden><b>Start over from the night before?</b><br><small>Everything you've done on this computer will be gone.</small><div><button class="btn" id="keepOn">Keep playing</button><button class="btn warn" id="resetGo">Start over</button></div></div></div></section><section id="routes" class="panel" hidden></section><div id="dock"></div><div id="buffs" aria-hidden="true"></div><div id="heard" class="sr" role="status"></div><div id="toast" role="status" hidden></div><div id="flash"></div><div id="night">The Moon tries to rise.</div></main>
-<dialog id="beat" aria-labelledby="beatT"><h2 id="beatT"></h2><div id="beatB"></div><form method="dialog"><button class="btn pri" id="beatGo" autofocus></button></form></dialog>
+<dialog id="beat" aria-labelledby="beatT"><h2 id="beatT"></h2><div id="beatB"></div><form method="dialog"><button class="btn pri" id="beatGo" autofocus></button><button class="btn" id="beatAlt" hidden></button></form></dialog>
 <div id="tip" popover="manual" role="tooltip"></div>
 <script>
 
@@ -5715,7 +5715,7 @@ function canStart(a, withBear) {
   if (a.limited && limLeft(a) <= 0) return 'None left today';
   if (a.good) { const g = goodState(a); if (g.usedGood >= g.known && g.unchecked <= 0) return 'No ' + a.good.noun + ' left today'; }
   if (a.project && S.flags[a.project]) return 'Already finished';
-  if ((a.gives || FILLS_BASKET.has(a.id)) && !a.pro && carried() >= capacity()) return 'Your basket is full';
+  if ((a.gives || FILLS_BASKET.has(a.id)) && !a.pro && noRoomFor(a, withBear)) return 'Your basket is full';
   if (a.food && !L.fed && inv().lembread < 1 && inv().seedcake < a.food) return `Needs ${a.food} seedcake${a.food > 1 ? 's' : ''} or lembread for the road`;
   if (a.far) { const miss = a.far.find(([, ok]) => !ok()); if (miss) return 'For later: needs ' + miss[0]; }
   const can = withBear && a.bear && a.bear.can ? a.bear.can : a.can;
@@ -8132,7 +8132,7 @@ function bwLoreRows(id) {
 }
 const bwFound = () => Object.keys(BEAR_WAYS).filter(id => knack(id) >= 1).length;
 const loreSeenN = a => loreFor(a).filter(r => r.seen).length;
-const loreUnread = a => loreSeenN(a) > ((S.loreRead || {})[a.id] || 0);
+const loreUnread = a => newLines(a).length > 0;
 function loreFor(a) {
   const out = [];
   for (const [n, text] of ACTION_LORE[a.id] || []) if (!glowGone(text, endDid(a.id) >= n) && !loreSkip(a.id, n, false, text)) out.push({ at: timesLabel(n), text: auroraText(loreText(a.id, n, text), S.flags.auroraAt != null && n > S.flags.auroraAt), seen: did(a.id) >= n && !heldBear(text) });
@@ -10267,7 +10267,7 @@ const pending = () => (L.today || []).filter(e => leftOf(e) > 0 && !L.skipped[e.
 const asked = id => pending().some(e => e.id === id);
 const placeFor = id => (id === 'lean' ? mapAt().at : inPrologue() ? ROOM_OF[id] : PLACE_OF[id]);
 const spots = () => (inPrologue() || MW.lastLight() ? ROOMS : PLACES);
-const mapAt = () => L.map || (L.map = { at: inPrologue() ? 'rug' : 'burrow', walk: null });
+const mapAt = () => L.map || (L.map = { at: inPrologue() ? 'rug' : homeSpot(), walk: null });
 const turnedUp = () => Object.keys(S.seen).length + '|' + ORDER.filter(id => visible(A[id]) && !lockedWhy(A[id])).length + '|' + SKILLS.map(([k]) => skillLvl(k)).join();
 const barLeft = a => !!a.track && pctRaw(a.track) < 100;
 const loreLeft = a => did(a.id) > 0 && !(a.limited && !a.track) && ((ACTION_LORE[a.id] || []).some(([n]) => n > did(a.id)) || (a.project ? !S.flags[a.project] && (PROJECT_BEATS[a.project] || []).some(([n]) => n > (S.proj[a.project] || 0)) : a.id === 'weave' ? !WEAVE.every(wove) : a.id === 'tidy' && TIDY.some(([n]) => n > did(a.id))));
@@ -10372,7 +10372,7 @@ function lookAhead() {
 }
 let ahead = null, aheadSig = '', aheadAt = 0;
 function foretell() {
-  const sig = S.loop + '|' + L.zone + pending().map(e => e.uid + '.' + leftOf(e)).join() + JSON.stringify([L.worn, L.got]), now = Date.now();
+  const sig = dayNo() + '|' + L.zone + pending().map(e => e.uid + '.' + leftOf(e)).join() + JSON.stringify([L.worn, L.got]), now = Date.now();
   if (!ahead || sig !== aheadSig || now - aheadAt > 1500) { ahead = lookAhead(); aheadSig = sig; aheadAt = now; }
   return ahead;
 }
@@ -10407,7 +10407,7 @@ function halveProjects() {
   if (!S.flags.footbridge && (S.proj.footbridge || 0) >= PROJECTS.footbridge.need) { S.flags.footbridge = true; markSeen('p:footbridgedone'); PROJECT_DONE.footbridge(); }
   const t = S.basketTier || 0, n = S.proj.weave || 0; if (t < BASKET_TIERS.length - 1 && n >= basketNeed(t)) { A.weave.effect(); S.proj.weave = S.basketTier < BASKET_TIERS.length - 1 ? n - basketNeed(t) : 0; L.mat = now; }
 }
-{ const orig = leaveRevisit; leaveRevisit = () => { orig(); halveProjects(); giveMissed(); }; }
+{ const orig = leaveRevisit; leaveRevisit = () => { orig(); halveProjects(); mendLore(); giveMissed(); }; }
 const MOVED = [];
 for (const id of ORDER) { const a = A[id], p = a.project && PROJECTS[a.project], L0 = ACTION_LORE[id]; if (!p || !L0) continue;
   const mine = L0.filter(([, t]) => typeof t === 'string' && !GLOW_RE.test(t)); ACTION_LORE[id] = L0.filter(x => !mine.includes(x)); for (const [n] of mine) MOVED.push([a.project, Math.min(n, p.need)]);
@@ -10538,9 +10538,22 @@ function extraFor(a) {
 }
 const upNext = rows => { let bar = 0, n = 0; return rows.filter(r => r.seen || /in one day$/.test(r.at) || (rows.one || /%$/.test(r.at) ? !bar++ : !n++)); };
 function nextLore(rows) { return '<span class="lore">' + upNext(rows).map(r => (r.seen ? `<span><b>${esc(r.at)}</b>${esc(r.text)}</span>` : `<span class="locked"><b>${esc(r.at)}</b>${esc(r.how || '???')}</span>`)).join('') + '</span>'; }
-const lineKey = r => r.text.slice(0, 28);
+function keyed(a, rows = loreFor(a)) {
+  const conds = (COND_LORE[a.id] || []).map((e, i) => i).filter(i => condFound(a.id, i) || !(COND_LORE[a.id][i].if.moon && !U('moonphase'))), n = {};
+  for (const r of rows) { if ('how' in r) { r.key = 'c' + conds.shift(); continue; } const k = r.at === '📜' ? r.at + r.text.slice(0, 28) : r.at; n[k] = (n[k] || 0) + 1; r.key = k + (n[k] > 1 ? '#' + n[k] : ''); }
+  return rows;
+}
+function newLines(a, rows) { const had = (S.loreKeys || {})[a.id] || []; return keyed(a, rows).filter(r => r.seen && !had.includes(r.key)); }
+function sawLines(id, rows) { const o = S.loreKeys = S.loreKeys || {}; o[id] = [...new Set((o[id] || []).concat(rows.map(r => r.key)))]; (S.loreRead = S.loreRead || {})[id] = loreSeenN(A[id]); }
+function mendLore() {
+  if (S.loreKeys) return; S.loreKeys = {}; const read = S.loreRead || {}, saw = S.loreSaw || {};
+  for (const id of new Set(ORDER.concat(Object.keys(PLACE_OF)))) { const got = keyed(A[id]).filter(r => r.seen), n = got.length - (read[id] || 0); if (!got.length || !read[id]) continue;
+    const isNew = n <= 0 ? () => false : saw[id] ? r => !saw[id].includes(r.text.slice(0, 28)) : got.filter(r => /^🐻/.test(r.at)).length === n ? r => /^🐻/.test(r.at) : () => false;
+    sawLines(id, got.filter(r => !isNew(r))); }
+  delete S.loreSaw;
+}
 function pageOf(a, rows) {
-  const next = new Set(upNext(rows)), got = rows.filter(r => r.seen), n = Math.max(0, got.length - ((S.loreRead || {})[a.id] || 0)), saw = (S.loreSaw || {})[a.id], fresh = new Set(n ? (saw ? got.filter(r => !saw.includes(lineKey(r))) : got).slice(-n) : []);
+  const next = new Set(upNext(rows)), got = rows.filter(r => r.seen), fresh = new Set(newLines(a, rows));
   return { got: got.length, all: rows.length, lines: rows.filter(r => r.seen || r.how || next.has(r)).map(r => ({ at: r.at, text: r.seen ? r.text : r.how || '', seen: !!r.seen, nw: fresh.has(r) })) };
 }
 const TRAINS = / Training: builds only .*$/, ownDesc = a => (a.train ? descOf(a).replace(TRAINS, '') : descOf(a)), trainTip = a => (a.train ? `Training: builds your ${STATS[a.train].name}, its talent, and ${(k => (k ? 'your ' + k[1] : 'one skill'))(SKILLS.find(k => k[0] === skillOf(a)))}. You can do it all day.` : '');
@@ -10556,15 +10569,15 @@ const openScenes = () => ($('modal').hidden || !scene ? [] : [scene, ...modalQ].
   if (PRED) return orig(a, e); const had = new Set(loreFor(a).filter(r => r.seen).map(r => r.text)), quiet = $('modal').hidden; orig(a, e);
   if (!quiet || $('modal').hidden || !scene || !L.endNow && visible(A[a.id])) return;
   const got = loreFor(a).filter(r => r.seen && (S.revisit || !had.has(r.text))); if (!got.length) return;
-  const song = $('mBody').innerHTML.slice(scene[1].length); scene[1] += `<div class="foundlore"><b>📜 Lore found: ${esc(a.name)}</b>${got.map(r => `<p>${esc(r.text)}</p>`).join('')}</div>`; $('mBody').innerHTML = scene[1] + song; MW.readLore(a.id); }; }
+  const song = $('mBody').innerHTML.slice(scene[1].length); scene[1] += `<div class="foundlore"><b>📜 Lore found: ${esc(a.name)}</b>${got.map(r => `<p>${esc(r.text)}</p>`).join('')}</div>`; $('mBody').innerHTML = scene[1] + song; sawLines(a.id, keyed(a).filter(r => got.some(g => g.text === r.text))); }; }
 function showAgain(list) {
-  const act = l => { const n = l === 'Keep looking' ? 0 : ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'].indexOf((l.match(/^Act ([IVX]+):/) || [])[1]); return n < 0 || !ACTS[n] ? null : () => showModal(ACTS[n].name, ACTS[n].intro, [[n ? 'Set out' : 'Start the day', null]]); };
+  const act = l => { if (l === 'Follow the music') return followMusic; const n = l === 'Keep looking' ? 0 : ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'].indexOf((l.match(/^Act ([IVX]+):/) || [])[1]); return n < 0 || !ACTS[n] ? null : () => showModal(ACTS[n].name, ACTS[n].intro, [[n ? 'Set out' : 'Start the day', null]]); };
   for (const [t, h, b] of list || []) showModal(t, h, b.map(l => [l, act(l)]));
 }
 const FOUND = { korok: '"Yahaha! You found me!" A tiny leafy Korok pops out and gives you a Korok seed.', film: FILM_TEXT.done };
 const MW = {
   get S() { return S; }, get L() { return L; }, A, P, STATS, ITEMS, SKILLS, ORDER, ZONES, inPrologue, U, said: [], gains, dawn: null,
-  start(data) { modalQ.length = 0; $('modal').hidden = true; MW.dawn = null; MW.said.length = 0; ahead = null; start(data && data.S ? { save: data.S, loop: data.L } : { save: freshSave() }); mendWalk(); shortSearches(); if (!data || !data.S || inPrologue() && !S.revisit) S.flags.halved = true; halveProjects(); giveMissed(); setSpeed(1); showAgain(data && data.scenes); render(); },
+  start(data) { modalQ.length = 0; $('modal').hidden = true; MW.dawn = null; MW.said.length = 0; ahead = null; start(data && data.S ? { save: data.S, loop: data.L } : { save: freshSave() }); mendWalk(); shortSearches(); if (!data || !data.S || inPrologue() && !S.revisit) S.flags.halved = true; halveProjects(); mendLore(); giveMissed(); setSpeed(1); showAgain(data && data.scenes); render(); },
   pastTheNight() { const s = freshSave(); s.flags.held = s.flags.halved = true; s.introSeen = true; s.tut = TUT_MORNING; return { S: s }; },
   save() { S.lastSeen = Date.now(); const scenes = openScenes(); return scenes.length ? { S, L, scenes } : { S, L }; },
   startRevisit, leaveRevisit,
@@ -10599,7 +10612,7 @@ const MW = {
     return cross.ids.reduce((t, id) => t + cost(A[id]), 0) + cost(a, bearGoes(a)) > (f.end === 'moonrise' ? 0 : f.spare) ? 'Not before moonrise' : '';
   },
   foretell,
-  readLore(id) { S.loreRead = S.loreRead || {}; S.loreRead[id] = loreSeenN(A[id]); (S.loreSaw = S.loreSaw || {})[id] = loreFor(A[id]).filter(r => r.seen).map(lineKey); if (L.fresh) delete L.fresh[id]; },
+  readLore(id) { sawLines(id, keyed(A[id]).filter(r => r.seen)); if (L.fresh) delete L.fresh[id]; },
   readLoreSeen(id) { if (L.fresh) delete L.fresh[id]; },
   away(secs) { if (secs <= 60) return; S.bank = Math.min(maxBank(), S.bank + secs); if (inPrologue()) return; if (!S.unlocked.bank) { S.unlocked.bank = true; story('The Moon whispers: while you were away, I kept your moonlight for you. Spend it to make the day run faster. Stored moonlight and faster speeds are now available.', 'moon'); } toast(`Welcome back. ${fmtSecs(secs)} of moonlight stored while you were away.`); },
   rest(dt) { S.bank = Math.min(maxBank(), S.bank + dt); },
@@ -10663,8 +10676,8 @@ const MW = {
     const gone = Q.steps.map(id => A[id]).filter(a => endedFor(a)), later = Q.steps.some(id => !visible(A[id]) && !endedFor(A[id]) && lasts(A[id]));
     if (!all.length && !gone.length && Q.steps.some(id => A[id].wear && L.got && L.got[A[id].wear] && !(L.hung && L.hung[A[id].wear]))) return { is: 'rest', can: false, dawn: true };
     if (!all.length) return gone.length ? { is: later ? 'rest' : 'good', can: false } : { is: Q.card ? 'rest' : '', can: false, quiet: true };
-    const reach = !wayTo(Q.z).why, ready = all.filter(a => reach && !whyNot(a) && leftToday(a) !== 0), lasting = all.filter(a => a.track || a.project || a.once);
-    if (!later && (lasting.length ? lasting.every(doneForGood) : gone.length && all.every(a => a.wear || nothingLeft(a)))) return { is: 'good', can: ready.length > 0 };
+    const reach = !wayTo(Q.z).why, ready = all.filter(a => reach && !whyNot(a) && leftToday(a) !== 0), lasting = a => !!(a.track || a.project || a.once);
+    if (!later && (gone.length || all.some(lasting)) && all.every(a => a.wear || (lasting(a) ? doneForGood(a) : nothingLeft(a)))) return { is: 'good', can: ready.length > 0 };
     return { is: ready.length ? 'now' : 'rest', can: ready.length > 0, dawn: !ready.length && all.some(a => leftToday(a) === 0 && L.did && L.did[a.id]) };
   },
   drop(uid) { const e = (L.today || []).find(x => x.uid === uid); if (e) { finish(e); if (L.curUid === uid) { L.curUid = null; L.prog = 0; L.started = false; } } },
@@ -10684,7 +10697,7 @@ const MW = {
       const m = mapAt(), e = m.goal ? null : currentEntry(), a = e && A[e.id], to = m.goal || (e && e.at ? PLACES[e.at].z === L.zone && e.at : e && (a.pro || a.zone === L.zone) && placeFor(e.id)) || (e && m.at);
       if (!to) { L.waiting = true; break; }
       if (!m.walk && m.at !== to && L.zone === 0 && !inPrologue() && MW.eye === PLACES[to].map && byDoor(PLACES[m.at].map, MW.eye)) m.at = doorSide(MW.eye);
-      if (m.at !== to || m.walk) { const pace = inPrologue() ? NIGHT_STRIDE : STRIDE, r = walkTo(to), u = Math.min(dt * pace, r); walkOn(u + 1e-7); dt -= u / pace; continue; }
+      if (m.at !== to || m.walk) { const pace = inPrologue() ? NIGHT_STRIDE : STRIDE, r = walkTo(to), u = Math.min(dt * pace, r); walkOn(u + 1e-7); dt -= u / pace; if (MW.reading && MW.atShelf()) break; continue; }
       if (m.goal) { m.goal = null; continue; }
       if (e.at) { const held = holding(), w = moveNow(e); noticed(held); if (w) MW.said.push(`Skipped ${MW.moveWords(e)}: ${w}.`); finish(e); continue; }
       if (!stillWanted(e)) { finish(e); continue; }
@@ -10964,6 +10977,15 @@ settleLore();
 const PILES_ON = true;
 const boxOf = k => (MATERIALS[k] ? L.mat = L.mat || {} : L.inv), thingOf = k => MATERIALS[k] || ITEMS[k], canPut = k => !!thingOf(k) && !NOT_CARRIED.has(k) && (boxOf(k)[k] || 0) > 0;
 const pileAt = p => Object.entries((L.piles || {})[p] || {}).filter(([, n]) => n > 0), freeRoom = () => (U('basket') ? Math.max(0, capacity() - carried()) : 1e9);
+let roomSaid = {};
+function noRoomFor(a, withBear) {
+  if (carried() < capacity()) return false; let pays = {}; try { pays = (a.uses && a.uses()) || {}; } catch (e) {   } if (!Object.keys(pays).length) return true;
+  const can = withBear && a.bear && a.bear.can ? a.bear.can : a.can; if (can && can()) return false;
+  const sig = JSON.stringify([a.id, !!withBear, S.loop, L.inv, L.mat, L.worn, L.twos, knack(a.id), did(a.id)]); if (roomSaid.sig === sig) return roomSaid.no;
+  const pop = showModal, had = carried(); showModal = () => {}; let no = true;
+  try { no = onCopy(JSON.parse(JSON.stringify(S, (k, v) => (k === 'journal' || k === 'beats' || k === 'routes' ? [] : v))), copyOf(L), () => { L.withBear = !!withBear; complete(a, { uid: -1, id: a.id, n: 1 }); return carried() > had; }); } finally { showModal = pop; }
+  roomSaid = { sig, no }; return no;
+}
 const goodsWords = l => l.map(([k, n]) => `${n} ${itemOrMat(k, n)}`).join(', '), itemOrMat = (k, n) => (ITEMS[k] ? itemWord(k, n) : MATERIALS[k].name.toLowerCase());
 for (const [id, icon, name] of [['put', '🧺', 'Put Something Down'], ['take', '🧺', 'Pick Up What You Left']]) def({ id, icon, name, zone: 0, cost: 1, stats: { hop: 1 }, visible: () => false, desc: '' });
 function moveNow(e) {
@@ -11003,7 +11025,7 @@ Object.assign(MW, {
   moveWords: s => (s.id === 'put' ? `Put down ${goodsWords(Object.entries(s.goods))}` : s.goods ? `Pick up ${goodsWords(Object.entries(s.goods))}` : 'Pick up what you left') + ', ' + PLACES[s.at].name,
 });
 const copyOf = x => JSON.parse(JSON.stringify(x)), atDawn = () => !(L.today || []).length && !(L.time > 0);
-const met = id => !!A[id] && !A[id].pro && !!PLACE_OF[id] && (visible(A[id]) || did(id) > 0);
+const met = id => !!A[id] && !A[id].pro && !!PLACE_OF[id] && bookOf(A[id].zone) === bookNow() && (visible(A[id]) || did(id) > 0);
 const hadBefore = k => !!((S.gotOnce || {})[k] || (L.inv || {})[k] || ORDER.some(id => A[id].gives === k && did(id)));
 function onCopy(s, l, fn) {
   const s0 = S, l0 = L, p0 = PRED, g0 = Object.assign({}, gifts), z0 = viewZone;
@@ -11018,7 +11040,7 @@ function planAhead(steps) {
   const today = atDawn(), had = {}, known = k => (k in had ? had[k] : had[k] = false); for (const k in ITEMS) had[k] = hadBefore(k);
   const s = JSON.parse(JSON.stringify(S, (k, v) => (k === 'journal' || k === 'beats' || k === 'routes' ? [] : v))), l = today ? copyOf(L) : null;
   return onCopy(s, l, () => {
-    if (!today) { S.loop++; L = { zone: 0, inv: {}, flags: {} }; L = freshLoop(); L.today = []; morning(); }
+    if (!today) { if (inBook()) S.books[S.away.id].day = (S.books[S.away.id].day || 0) + 1; else S.loop++; L = { zone: 0, inv: {}, flags: {} }; L = freshLoop(); L.today = []; morning(); }
     const rows = steps.map(x => ({ id: x.id, at: x.at, n: x.n, bear: x.bear, until: x.until || 0, done: 0, state: '', why: '', crosses: [], left: null, bag: null, room: null, about: false })), of = new Map();
     steps.forEach((x, i) => { const r = rows[i], a = A[x.id]; if (!a || !x.at && (spentForGood(a) || endedFor(a))) { r.state = 'over'; r.why = 'Finished for good'; return; }
       const n0 = L.today.length, last = L.today[n0 - 1], from = last ? last.n : 0;
@@ -11090,7 +11112,7 @@ Object.assign(MW, {
   canPlan: () => !inPrologue() && !S.revisit,
 });
 function tellPlanning() { if (PRED || S.revisit || inPrologue() || S.flags.planTold) return; S.flags.planTold = true; story('🗺️ You can plan a whole day before you live it. Open <b>Routes</b> and choose <b>Plan a route</b>. The day waits while you tap places on the map, and you\'ll see how far the daylight goes.'); }
-{ const orig = endDay; endDay = function (reason) { const was = PRED ? null : S.nextRoute, every = PRED ? null : S.every, d = PRED ? 0 : S.loop; if (was != null && !inPrologue() && reason !== 'prologue' && reason !== 'revisit') S.every = was; orig(reason); tellPlanning(); if (was != null && !PRED && S.loop > d) { delete S.nextRoute; S.every = every; } }; }
+{ const orig = endDay; endDay = function (reason) { const was = PRED ? null : S.nextRoute, every = PRED ? null : S.every, d = PRED ? 0 : dayNo(); if (was != null && !inPrologue() && reason !== 'prologue' && reason !== 'revisit') S.every = was; orig(reason); tellPlanning(); if (was != null && !PRED && dayNo() > d) { delete S.nextRoute; S.every = every; } }; }
 const routeOf = id => (S.routes || []).find(r => r.id === id && !r.chain), DAISIES = 20;
 const layOut = steps => { const out = []; steps.forEach((x, i) => { if (x.r == null) return out.push([x, i, 0]); const r = routeOf(x.r); for (let k = 0; r && k < Math.min(DAISIES, x.n); k++) r.steps.forEach((s, j) => out.push([copyOf(s), i, j])); }); return out; };
 const isChained = steps => steps.some(x => x.r != null), partName = x => (x.r != null ? (routeOf(x.r) || { name: 'Route' }).name : x.at ? MW.moveWords(x) : A[x.id] ? A[x.id].name : '');
@@ -11104,7 +11126,7 @@ const isChained = steps => steps.some(x => x.r != null), partName = x => (x.r !=
       return Object.assign({}, last || l[0] || { crosses: [], left: null, bag: null, room: null }, { r: x.r, n: x.n, done: done.length, took, sub, crosses: [], free: false, later: false, first: l.some(r => r.first), state: !l.length ? 'skip' : !bad ? 'ok' : done.length ? 'part' : bad.state, why: !l.length ? 'This route is empty' : bad ? `${partName(flat.filter(y => y[1] === i)[l.indexOf(bad)][0])}: ${bad.why.replace(/^[A-Z](?=[a-z])/, c => (/^The Moon/.test(bad.why) ? c : c.toLowerCase()))}` : '' }); });
     return f; }; MW.planAhead = planAhead; }
 { const orig = MW.changes; MW.changes = steps => { if (!isChained(steps)) return orig(steps); const flat = layOut(steps), c = orig(flat.map(x => x[0])); return steps.map((x, i) => (x.r != null ? '' : c[flat.findIndex(y => y[1] === i)])); }; }
-{ const orig = endDay; endDay = function (reason) { const e = !PRED && reason === 'moonrise' && !inPrologue() ? currentEntry() : null, z = e && e.dz, d = S.loop; orig(reason); if (z && !PRED && S.loop > d) story(`🌼 The day ran out at daisy ${z[0]} of ${z[1]}.`, 'loop'); }; }
+{ const orig = endDay; endDay = function (reason) { const e = !PRED && reason === 'moonrise' && !inPrologue() ? currentEntry() : null, z = e && e.dz, d = dayNo(); orig(reason); if (z && !PRED && dayNo() > d) story(`🌼 The day ran out at daisy ${z[0]} of ${z[1]}.`, 'loop'); }; }
 Object.assign(MW, {
   routeOf, partName, planPlaces: steps => layOut(steps).map(([s, i]) => [s, i]),
   chainsWith: id => (S.routes || []).filter(r => r.chain && r.steps.some(x => x.r === id)).map(r => r.name),
@@ -11204,7 +11226,7 @@ if (ACT2_ON) {
     return `<p>Bear watches you come in with ${l.length ? listJoin(l) : 'your cloak over one arm and your lantern in your teeth'}. "Do you do this every morning?" "Every morning." He looks at the empty wall by the bed for a while. Then he goes to find his hammer.</p>`; };
   const full = () => { const l = ['overalls', 'dress', 'crown', 'mortarboard'].filter(hangs).map(the); return `<p>You hang up your cloak.${l.length ? ` You hang up ${listJoin(l)}, and shut the door.` : ' You shut the door.'} Then the Moon comes up, and tries, and the day folds back.</p><p>At dawn you don't put the cider on first. You open the wardrobe. Everything is there.</p><p>You reach past the cloak and knock on the back, just to check. It's only a wall. Bear, blinking on the doormat, asks what you were expecting.</p><p>"Snow," you say.</p>`; };
   { const orig = complete; complete = function (a, e) { orig(a, e); if (a.id !== 'wakebear' || S.flags.wardrobeOn || !S.flags.footbridge || S.flags.cider === S.loop) return; if (!S.flags.cider) { S.flags.cider = S.loop; return; } S.flags.wardrobeOn = true; if (!PRED) showModal('The empty wall', idea(), [['Hand him a nail', null]]); }; }
-  { const orig = morning; morning = function () { orig(); if (inPrologue() || inBook() || !S.flags.wardrobe) return; L.hung = {}; for (const k of hung()) { pickUp(k); L.hung[k] = 1; } }; }
+  { const orig = morning; morning = function () { orig(); if (inPrologue() || !S.flags.wardrobe) return; L.hung = {}; for (const k of hung()) { pickUp(k); L.hung[k] = 1; } }; }
   { const orig = endDay; endDay = function (reason) { const d = S.loop; orig(reason); if (PRED || S.loop === d || !S.flags.wardrobeNew) return; delete S.flags.wardrobeNew; showModal('The wardrobe', full(), [['Get dressed', null]]); story('The Moon whispers: Hang it up, little one, and I\'ll remember where you put it. I can\'t promise the same for the floor.', 'moon'); }; }
   { const orig = keepsakes; keepsakes = function () { const K = orig(); if (joined()) K.push({ g: 0, name: 'The wardrobe', effect: 'Every piece you\'ve ever picked up is waiting at dawn.', have: !!S.flags.wardrobe }); return K; }; }
 }
@@ -11440,13 +11462,106 @@ if (ACT2_ON) {
   ACTS[1].intro = OPENING;
   const CITY_END = '<p>The new gate hums in the clover, next to the old one. Nyla has a sniff of it, and sits down to wait. It isn\'t ready yet. One morning soon.</p><p><i>This is as far as the map goes for now. The Hollow, Pixie Hollow and Element City are still yours to wander.</i></p>';
   { const orig = showModal; showModal = function (title, html, btns) { if (title === 'Fire and water' && !PRED && /^Act III/.test(btns[0][0])) btns = [['Hold on to him', () => { const end = () => orig('A new gate', CITY_END, [['Keep wandering', null]]), i = modalQ.findIndex(q => /^Constellation/.test(q[0])); if (i < 0) return end(); const [q] = modalQ.splice(i, 1); orig(q[0], q[1], [['Lovely', end]]); }]]; return orig(title, html, btns); }; }
-  for (const h of MOON_HINTS) if (/S\.act === 2\b|florin/.test(String(h[0]))) h[0] = () => false;
+  for (const h of MOON_HINTS) { const src = String(h[0]), was = h[0]; if (/S\.act === 2\b/.test(src)) h[0] = () => false; else if (/florin/.test(src)) h[0] = () => bookReady('florin') && was(); }
   for (const p of STICKER_PAGES) if (p.name === 'The Long Road' || p.name === 'Side Stories') p.open = () => false;
   for (const id of ['bw_homerun', 'bw_ringPrize']) STICKERS.find(s => s.id === id).page = 'Later';
-  { const section = loreSection; loreSection = (g, head, open) => (g === 2 || g === 'florin' ? '' : section(g, head, open)); }
+  { const section = loreSection; loreSection = (g, head, open) => (g === 2 ? '' : section(g, head, open)); }
 }
-Object.assign(MW, { nightJar, jarLine: () => (S.flags.goodNight ? JAR_LINE() : '') });
+Object.assign(MW, { nightJar, jarLine: () => (S.flags.goodNight && !inBook() ? JAR_LINE() : '') });
 { const c = ROAD_BOOK.find(x => x.id === 'act2'); if (!c) throw new Error('the road book has no act2 chapter'); c.title = 'Element City'; c.html = "<p>You wake up in your burrow, the morning after the picnic. Actually after it.</p><p>Nyla is curled at the foot of your bed. She didn't slip off to the ferns at dawn. The light touched her too: she remembers, and she's staying.</p><p>And somebody very large is snoring on the doormat. Bear walked you home last night, and this is as far as he got.</p><h4>A new kind of morning</h4><p>Bear is not a morning bear. It takes a mug of hot apple cider and a gentle poke. \"Mmf,\" he says. Then he smells the cider. He takes the mug in both paws and blinks at you. \"For me? You're the best, my sweet. I'd follow you anywhere, on all four feet.\"</p><p>He's halfway down the mug before his eyes are properly open. Then he stops. \"The picnic,\" he says. \"I remember it.\"</p><p>When the shard passed through his paws on its way home, a little of its light stayed on him. \"So this happens every day?\" he says. \"Every day,\" you say. He thinks about it for a while. \"Is there more cider?\"</p><p>It's a new day: Day 2, not Day 1. The Moon has bought the world one more. But it repeats just the same, and now every morning starts with Bear asleep on your doormat. And every morning, he remembers. You aren't the only one anymore. The Moon notices too: <em>\"He remembers now. Do you see how he looks at you every morning, like it's the first time and also not?\"</em></p><p><em>\"Every road I make starts at your door,\"</em> she says. <em>\"Step through the moongate in the meadow.\"</em></p><p>It's a ring of silver light, humming in the clover, and it tickles your whiskers. Bear ducks, though he has plenty of room. He ducks every time.</p><p>On the other side, the towers steam and sparkle and drift. This is Element City, where fire folk, water folk, air folk and earth folk all live side by side. Mostly. Somebody has strung up a banner: THE FIREPLACE. BIG ANNIVERSARY SALE. TODAY ONLY.</p><p>\"Today only,\" says Bear. You look at each other.</p><h4>Firetown</h4><p>Everything in Firetown smells like toasted marshmallow, and everybody is a little too warm and a little too friendly. You like it at once. Bear walks down the middle of the street, so nobody brushes his fur. Somebody brushes his fur. He smells toasted all day.</p><p>At the top of the street is the Fireplace, the oldest shop in Firetown. Bernie built it with his own hands. He looks you up and down, and hands you a broom. You seem to work here now. He grumbles at you exactly as much as at everyone else. Bear stacks the kindling by size, and Bernie leaves it that way.</p><p>The shop's old brass scales are out on the step, weighing kindling. In one pan sits a little star that nobody has ever noticed. You notice.</p><p>One day Bernie jerks his head for you to come in, and shows you the Blue Flame, the one his family carried from the old country. \"Since the night a star fell into it,\" he says, \"it burns silver at the heart.\" That's where this world's piece of the Moon is. And you can't take a family's heart away.</p><p>His daughter Ember works the counter, glowing hotter with every customer. When the line ends, she slips through a door at the back, and leaves it open a crack. Back there, where her father never looks, she makes glass: lamps, beads, a vase like frozen fire. \"Don't tell Dad,\" she says. And another day: \"He built this shop for me. What if I don't want it?\" Bear pats her shoulder and singes his paw a little.</p><h4>The Canals</h4><p>A coin buys a water taxi. The driver is a water lady who hums the whole way. It might be a lullaby.</p><p>Boats, bubbles, and everyone here is completely waterproof. Except you. Outside the Canal Café, a water boy reads the specials board and bursts into tears. \"They're just so special.\"</p><p>His name is Wade Ripple. He inspects pipes for the city. \"Something's wrong with the old floodgate,\" he says, and his eyes well up. He and Bear hit it off at once. In no time they're describing their favorite sandwiches, and Wade has a handkerchief out. He tells you about a flower he has always wanted to show to someone. Then, another morning: \"I met a fire girl today,\" Wade says. \"She yelled at me.\" He sighs happily.</p><p>At a café table, a scruffy grey squirrel in a coat too big for him is telling a story to some water folk, his tail drooping at the sad parts. They're all crying. He tips his hat to you. A boat goes by on its way uptown, and when it's passed, his chair is empty.</p><p>At dusk the canals hold stars that aren't in the sky above. Together they make the shape of a scorpion.</p><h4>The Crying Game</h4><p>Past the café there's a house that's half waterfall, and a water lady leaning out of it to ask if you've eaten. That's Brook, Wade's mother. After dessert comes the family tradition: tell a story that makes them cry.</p><p>Three guests, one after another: Brook, Grandpa Ripple, then Wade. Each one cries at a different kind of story, sweet, sad or true, and one wrong story ends the game for the night. Bear can't play. He always cries first, and gets disqualified.</p><p>So you lose, evening after evening. Brook listens politely to the wrong kind of story and doesn't shed a drop. But you remember which story each guest cried at, and the Ripples never do. You tell a sweet story. Somebody sniffles. It's a start. You tell a sad story. Grandpa Ripple's lip wobbles. Bear is already gone.</p><p><em>\"Win the Crying Game with a true story,\"</em> the Moon whispers. <em>\"You have a good one.\"</em></p><p>You tell the last one a true story: a bunny, a bear, and a picnic blanket that is always saved for you.</p><p>Wade goes first. Then the whole table goes, one after another, until even Grandpa Ripple is dabbing his eyes with the tablecloth. Bear was disqualified long ago, for crying first. He is still crying.</p><p>Brook's tear lands on the table and doesn't soak in. It shines. A star, like the one in the Fireplace scales.</p><p>\"Anyone who can make us cry like that,\" she sniffles, \"can borrow my son. Wade, go help them with that floodgate.\"</p><p>Brook gives Bear a little umbrella, \"for the tears.\" He uses it at every meal.</p><h4>Up through the city</h4><p>A canal boat runs straight into the roots of the biggest tree you've ever seen: Garden Central, a train station inside a tree, and commuters with daisies growing out of their ears. An earth boy named Clod gives you a flower. He gives Bear one too. Bear wears it all day.</p><p>The train to Cyclone Stadium is made of vines. It is also on time, which surprises everyone. Airball! Bear doesn't understand the rules and loves it anyway. The crowd does the wave, and the wave picks Bear up and passes him all the way around the stadium.</p><p>Right at the top of the clouds there's a ticket window, with a sign: GALE, CITY WORKS. BACK AFTER THE MATCH. The one cheering loudest beside you is Gale. She's Wade's boss, and she keeps the passes for the floodgate. Two coins each. She's saving for a new airball.</p><p>Then she puffs out her cheeks, and down you go on the breeze, with the whole city going by under your feet. Somebody on a balcony waves a spoon. Halfway down, Bear takes one enormous breath of sea air, and says \"Ahh.\" Every morning.</p><h4>The Old Floodgate</h4><p>The breeze sets you down at the Canal Bend, and the guard at the end of it looks at your pass. Behind his coat, framed on the wall, are the floodgate's old plans. They're all arrows. For a while you think one of them is a fish. It's a stair, and it goes all the way down to Firetown. Good to know.</p><p>The gate is older than it should be, and it leaks. \"That's not supposed to do that,\" says Wade, frowning. Bear listens to it with his ear against the cold stone, very serious, like a doctor. \"She's tired,\" he says. He leans on the gate, and the drip stops. \"I'll just stay here,\" he says, \"for a bit.\"</p><p>You learn the floodgate the way you learned the meadow, one morning at a time, until you know exactly which crack goes first at moonrise. Someone will have to hold it.</p><p><em>\"The floodgate will not hold,\"</em> says the Moon. <em>\"Not alone. Sandbags, a little every day.\"</em></p><p>Where she shines on the bend at night, the sand turns pale and fine. It only holds the moonlight for a day, but every sandbag you fill with it stays filled. You fill, Bear stacks. He hums. The first sandbags are still there the next morning. Bear stares at them like they're a miracle. A good many mornings later, the wall of them is up to his shoulders, and Gale brings everyone airball snacks.</p><h4>The lantern</h4><p><em>\"They say fire and water can't touch,\"</em> the Moon whispers. <em>\"They say a lot of things. Ember is making something in the back room.\"</em></p><p>It's a glass lantern, thick and clear as ice. \"Something precious will need carrying one day,\" says Ember. \"Fire can live in glass.\" She says you can borrow it. \"Bring it back,\" she says. \"Bring it back full.\"</p><p>Bear offers to carry the lantern. Ember looks at his paws, then at the lantern, and hands it to you.</p><h4>The days between</h4><p>Not every hour is the floodgate. Some evenings you go back to Honey Hollow with a hamper, and sit on the blanket while the Moon tries to rise. Bear has saved you the good spot again. Nyla waits so politely for her share of the honey that she gets the biggest one. \"Same spot tomorrow?\" says Bear. \"Same spot today,\" you say.</p><h4>Fire and water</h4><p><em>\"At moonrise, hold the gate,\"</em> the Moon says. <em>\"Bring Wade, and bring Ember's lantern.\"</em></p><p>At moonrise the floodgate gives way. Bear plants his paws and holds it, roaring, as the sea pushes back. Water pours past him into Firetown.</p><p>Wade runs for the Fireplace, down the old iron stair, and you run after him with Ember's lantern in your arms. The door at the top isn't there anymore. Inside, just as the water reaches the counter, Ember snatches the Blue Flame out of its old iron bowl and into the glass lantern she made herself.</p><p>When the water drains, Ember and Wade are standing very close. Slowly, they touch hands. Nobody goes out. Nobody boils away. Where their hands meet, the light bends into a little rainbow.</p><p>The Blue Flame flares, and a sliver of silver lifts out of its heart and floats up and up until it clicks back into the Moon. She shines brighter.</p><p>On the counter, the old brass scales swing level, fire on one side and water on the other. The last star of the scales lights above the shop: <strong>Libra</strong>.</p><p>Bear, still dripping from the floodgate, takes your paw. \"Everyone says opposites can't touch,\" he says. \"Everyone's wrong a lot,\" you say.</p><p>And in the meadow back home, a new gate begins to hum: the one to a long road.</p><p>Two pieces home. The Moon is brighter than she was on the night she cracked, and the world is two days further on than it was. Tomorrow, it will be Day 3.</p>"; }
+const BOOKS_ON = false;
+const OWN_DAYS = ['queue', 'lastDay', 'routes', 'every', 'nextRoute'];
+const BOOK_MAPS = {};
+const bookNow = () => (inBook() ? S.away.id : null), bookReady = id => BOOKS_ON && !!BOOK_MAPS[id] && !!SIDES[id] && SIDES[id].open(), mapBook = map => Object.keys(BOOK_MAPS).find(id => BOOK_MAPS[id].maps.includes(map)) || null;
+const dayNo = () => S.loop + (inBook() ? S.books[S.away.id].day || 0 : 0);
+const homeSpot = () => (inBook() ? BOOK_MAPS[S.away.id].start : 'burrow');
+const swapDays = to => { const was = {}; for (const k of OWN_DAYS) { if (S[k] !== undefined) was[k] = S[k]; if (to && to[k] !== undefined) S[k] = to[k]; else delete S[k]; } if (!S.queue) S.queue = []; return was; };
+openFloor = openFloorLate = () => {};
+Object.assign(SIDES.florin, { open: () => BOOKS_ON && !!(S && S.flags.florinBook) }); Object.assign(SIDES.floor, { open: () => BOOKS_ON && !!(S && S.flags.floorOpen) });
+function dressIn() { const h = (S.home && S.home.L) || {}, c = x => JSON.parse(JSON.stringify(x || {})); L.got = c(h.got); L.worn = c(h.worn); L.hung = c(h.hung); if (S.flags.wardrobe) for (const k of hung()) { pickUp(k); L.hung[k] = 1; } }
+{ const orig = morning; morning = function () { orig(); if (inBook()) dressIn(); }; }
+bookVisible = function (a) { const of = bookOf(a.zone), id = bookNow(), out = a.travel && a.to != null ? bookOf(a.to) : of; return id ? of === id && out === id : !(a.travel && out) && (!of || !!a.anyZone && bookDone(of)); };
+openBook = function (id, fromIntro) {
+  if (!bookReady(id) || S.away || inPrologue() || S.revisit || bearLostNow() || PRED) return false;
+  const b = BOOKS[id], all = S.books = S.books || {}, bk = all[id] = all[id] || { cal: null }, first = !bk.opens;
+  if (!bk.cal) bk.cal = Object.fromEntries(SKILLS.map(([k]) => [k, skillN(k)]));
+  bk.opens = (bk.opens || 0) + 1; S.reached[bookStart(id)] = true; if (b.onOpen) b.onOpen();
+  S.home = Object.assign({ L }, swapDays(bk.own)); delete bk.own; awayEnter({ kind: 'book', id }); sfx('page');
+  if (bk.L) L = bk.L; else { L = freshLoop(); dressIn(); } delete bk.L; if (!L.today) L.today = []; viewZone = L.zone; ahead = null; if (L.map && !PLACES[L.map.at]) delete L.map; mapAt(); mendWalk();
+  for (const r of bookRoutes(id)) if (bookOf(A[r].to) === id && A[r].effect) A[r].effect();
+  if (first && b.intro) b.intro(); else if (first && !fromIntro && BOOK_INTRO[id]) { markSeen(id + 'Page'); showModal(BOOK_INTRO[id][0], firstPage(BOOK_INTRO[id][1]()), [['Begin', null]]); }
+  const lines = bookOpeningLines(id); if (bookDone(id) && !bk.ended) { bk.ended = 1; story('It\'s the same morning on the first page. It always will be. But you know how it ends now.', 'big'); } else if (lines.length) story('📖 ' + lines[(bk.opens - 1) % lines.length], 'story');
+  return true;
+};
+leaveBook = function () { if (!inBook()) return false; sfx('page'); const id = S.away.id, h = S.home || {}, bk = S.books[id]; bk.L = L; S.away = null; bk.own = swapDays(h); L = h.L || freshLoop(); delete S.home; viewZone = L.zone; ahead = null;
+  if (!S.flags.bookHome) { S.flags.bookHome = true; story('Bear looks at the window. "It\'s still this morning," he says. He\'s delighted. He has had two lunches.', 'big'); } return true; };
+settleAway = function () {
+  if (!S.loreRead) { S.loreRead = {}; for (const id of ORDER) { const n = loreSeenN(A[id]); if (n) S.loreRead[id] = n; } }
+  if (S.away && !(S.away.kind === 'book' && bookReady(S.away.id) && S.home)) S.away = null;
+};
+function comeHome(d) {
+  const s = d && d.S; if (!s || !s.home) return d; const id = s.away && s.away.id, open = BOOKS_ON && !!BOOK_MAPS[id] && s.away.kind === 'book' && !!(s.books && s.books[id]) && !!s.flags[{ florin: 'florinBook', floor: 'floorOpen' }[id]]; if (open) return d;
+  const S2 = Object.assign({}, s, { away: null }), h = s.home; delete S2.home; for (const k of OWN_DAYS) if (h[k] !== undefined) S2[k] = h[k]; else delete S2[k];
+  if (id && s.books && s.books[id]) S2.books = Object.assign({}, s.books, { [id]: Object.assign({}, s.books[id], { L: d.L, own: Object.fromEntries(OWN_DAYS.filter(k => s[k] !== undefined).map(k => [k, s[k]])) }) });
+  return Object.assign({}, d, { S: S2, L: h.L });
+}
+{ const start = MW.start; MW.start = d => { start(comeHome(d)); if (!PRED) buntingTold(); }; }
+{ const frame = MW.frame, speed = MW.speed; MW.speed = () => (inBook() ? 1 : speed());
+  MW.frame = (dt, paused) => { if (!inBook() || paused || !$('modal').hidden || !MW.busy()) return frame(dt, paused); S.bank = Math.min(maxBank(), S.bank + dt); MW.tick(dt); }; }
+const opened = id => !!(S.books && S.books[id] && S.books[id].opens);
+Object.assign(MW, {
+  storybooks: () => (inPrologue() || S.revisit ? [] : Object.keys(BOOK_MAPS).filter(bookReady).map(id => ({ id, name: SIDES[id].name, button: `${opened(id) ? 'Go back to' : 'Open'} ${SIDES[id].name}`, day: opened(id) ? (S.books[id].day || 0) + 1 : 0, state: bookDone(id) ? 'done' : opened(id) ? 'open' : 'new', off: bearLostNow() ? 'Bear\'s not home. The books can wait.' : L.zone !== 0 ? 'It\'s on the shelf at home' : '' }))),
+  inBook: () => { const id = bookNow(); return id ? { id, name: SIDES[id].name, maps: BOOK_MAPS[id].maps, done: bookDone(id), day: (S.books[id].day || 0) + 1 } : null; },
+  booksNew: () => !(S.books && Object.keys(S.books).some(opened)),
+  atShelf: () => { const m = mapAt(); return m.at === 'hshelf' && !m.walk && !m.goal; },
+  toShelf(id) { if (inBook() || L.zone !== 0) return false; MW.reading = id; if (!MW.atShelf()) mapAt().goal = 'hshelf'; return true; },
+  openStory(id) { const ok = MW.atShelf() && openBook(id); MW.reading = null; render(); return ok; }, reading: null, closeStory() { const ok = leaveBook(); render(); return ok; },
+  homeSpot, mapBook, mapSeen: m => Object.keys(PLACES).some(p => PLACES[p].map === m && !!(S.found && S.found[p])),
+});
+{ const label = MW.label; MW.label = () => { const b = MW.inBook(); return b ? `${b.name}, day ${b.day}` : label(); }; }
+const BUNTING = 12, PAIRS = 12;
+function buntingTold() {
+  if (!BOOKS_ON || PRED || S.revisit || inPrologue() || inBook()) return;
+  if (S.flags.act2 && !S.flags.buntingTold && atDawn()) { S.flags.buntingTold = true; story('Brook has a box of bunting and no ladder. She\'d love a paw, whenever you\'re next in Element City.', 'big'); }
+}
+if (BOOKS_ON) {
+  const held = () => (bearLostNow() ? 'Not without him.' : null), para = (...p) => p.map(t => `<p>${t}</p>`).join('');
+  const withHim = (id, key, at, need, text) => { const r = [at, text]; Object.defineProperty(r, 0, { enumerable: true, get: () => S.flags[key] || (L && L.withBear ? Math.max(at, S.proj[id] || 0) : need) }); return r; };
+  const project = (id, step, p, name, key, need, third, two, first, done, button, o) => { const eff = o.effect; PROJECTS[id] = { name, need }; PROJECT_BEATS[id] = [[Math.round(need / 3), third], withHim(id, key, Math.round(need * 2 / 3), need, two)]; PROJECT_DONE_TEXT[id] = () => done.join(' ');
+    PROJECT_DONE[id] = () => { if (PRED) return; const t = o.name, h = para(...done); story(done.join(' '), 'big'); (S.beats = S.beats || []).push(Object.assign({ t, h, pop: true }, nowStamp())); showModal(t, h, [[button, null]]); };
+    def(Object.assign({ id: step, project: id }, o, { effect: () => { const n = S.proj[id]; if (!S.flags[key] && (n >= need || L.withBear && n >= Math.round(need * 2 / 3))) S.flags[key] = n; if (eff) eff(); } })); ACTION_LORE[step] = [first]; PLACES[p].steps.push(step); PLACE_OF[step] = p; };
+  project('bunting', 'hangBunting', 'ripples', 'Strings of bunting', 'ladderAt', BUNTING, 'Every string has to dry before you hang the next one. It was dry when you started. The Ripples are helping.', 'Bear holds the ladder. He asks who the couple is. Nobody knows. "Are they happy?" he asks. Nobody knows that, either.',
+    [1, 'Brook found the box floating in the canal. "Somebody\'s getting <i>married</i>," she says, and has to sit down.'], ['It goes all the way across. Everyone cheers, and everyone cries.', 'Then the wind picks up. One end comes loose, and then the other, and the whole string sails off over the rooftops toward the moongate, ringing faintly, like bells practicing.'], 'Wave it off',
+    { zone: 15, icon: '🎏', name: 'Hang the Wedding Bunting', cost: 25, stats: { hop: .5, charm: .5 }, bear: { tag: 'calm' }, visible: () => !!S.flags.act2 && !S.flags.bunting, limited: () => 4, can: held, desc: 'Brook has a whole box of bunting and nobody will say whose wedding it\'s for. Hang it over the canal, one string at a time.' });
+  const toe = [1, '']; Object.defineProperty(toe, 1, { enumerable: true, get: () => ((S.flags.toeWith ? S.flags.toeWith === 'bear' : L && L.withBear) ? 'There\'s a hole right through the toe. "That\'s not walking," says Bear, who has thought about it. "That\'s <i>dancing</i>."' : 'There\'s a hole right through the toe. You don\'t get a hole like that from walking.') });
+  project('lostSlippers', 'mendSlippers', 'gtree', 'Dancing slippers mended', 'earAt', PAIRS, 'Each pair has a tiny set of stars stitched inside. You find the Ram, and put that pair on top.', 'Clod puts a flower in each one, so they won\'t be lonely. Bear tries one on his ear.',
+    toe, ['Twelve pairs in a row, as good as new. Nobody comes for them. You wait as long as you can.', 'At the door, you look back. The counter is empty. Where the slippers were, there\'s one gold leaf.'], 'Pick up the leaf',
+    { zone: 16, icon: '🩰', name: 'Mend the Lost Slippers', cost: 25, stats: { smarts: .6, charm: .4 }, bear: { tag: 'calm' }, visible: () => !!S.flags.act2 && !!S.flags.slippersTold && !S.flags.lostSlippers, limited: () => 3, uses: () => ({ coins: 1 }), can: () => held() || (inv().coins < 1 ? 'Needs 1 coin' : null), effect: () => { inv().coins--; if (!S.flags.toeWith) S.flags.toeWith = L.withBear ? 'bear' : 'alone'; }, desc: 'Someone keeps handing in dancing slippers with holes in the toes. Clod can\'t bear to throw them out. Mend a pair.' });
+  Object.assign(SKILL_OF, { hangBunting: 'balance', mendSlippers: 'crafting' });
+  const says = (p, when, text) => { const was = PLACES[p].blurb; PLACES[p].blurb = mw => (when() ? text : typeof was === 'function' ? was(mw) : was); };
+  says('ripples', () => (S.proj.bunting || 0) > 0 && !S.flags.bunting, 'Half of it is a waterfall. The other half is bunting.');
+  says('gtree', () => !!S.flags.slippersTold && !S.flags.lostSlippers, 'A whole train station inside one tree. Clod has a counter by the roots now, and a great many slippers.');
+  says('hshelf', () => S.flags.bookMorning === S.loop, 'There\'s a book here that wasn\'t here last night.');
+  BOOK_INTRO.florin[1] = () => FLORIN_INTRO.replace(/^<p>[\s\S]*?<\/p>/, para('The book is tied shut with bunting. You hung every string of it yourself, so you know which knot to pull.', 'On the first page there\'s a little gate, trimmed with the rest. You step through. Bear ducks through after you, and the bunting catches on his ears.'));
+  const FLOOR_NIGHT = (() => { const h = firstPage(FLOOR_INTRO), p = h.indexOf('</p>', h.indexOf('</p>') + 4) + 4, at = 'lit up like a lantern.</p>'; if (!h.includes(at)) throw new Error('The Dancing Floor\'s first page has changed');
+    return para('Last night, just before moonrise, you dozed off on the burrow rug, and Nyla curled up beside you, very neatly.', 'You woke to music. It was coming from under the floor.') + h.slice(p).replace(at, at + para('You look at the slippers. There are twelve pairs, as good as new. The stitching is yours.')) + para('In the morning there\'s a book on the shelf with a silver cover. When you hold it up to your ear, it hums.'); })(); delete BOOK_INTRO.floor;
+  { const orig = morning; morning = function () { orig(); if (PRED || S.revisit || inPrologue() || inBook()) return; buntingTold();
+      if (S.flags.bunting && !S.flags.slippersTold) { S.flags.slippersTold = true; story('Clod has a counter full of dancing slippers and nobody to give them back to. Every one has a hole in the toe.', 'big'); }
+      if (S.flags.bunting && !S.flags.florinBook && BOOK_MAPS.florin) { S.flags.florinBook = true; S.flags.bookMorning = S.loop; showModal('A new book', para('There\'s a book on the shelf that wasn\'t there last night. It\'s tied shut with bunting, and the bunting is still a bit damp.', 'Nyla sniffs it. Then she goes and sits on the rug, in the reading spot, and waits for the two of you.'), [['Take it down', null]]); }
+      if (S.flags.lostSlippers && !S.flags.floorOpen && BOOK_MAPS.floor) { S.flags.floorOpen = true; S.flags.bookMorning = S.loop; markSeen('floorIntro'); showModal('The Dancing Floor', FLOOR_NIGHT, [['Follow the music', followMusic], ['Later', later]]); } }; }
+  STICKER_PAGES.find(p => p.name === 'Side Stories').open = () => Object.keys(BOOK_MAPS).some(bookReady);
+  for (const s of STICKERS) if (s.page === 'Side Stories' && !['as_you_wish', 'never_go_in_against_a_bunny', 'on_my_own', 'thirteenth_sister'].includes(s.id)) s.page = 'Later';
+}
+const followMusic = () => { openBook('floor', true); }, later = () => { toast('It\'s on the Bookshelf, whenever you like.'); };
+if (BOOKS_ON) {
+  const standIn = (id, names) => {
+    const zs = ZONES.map((z, i) => i).filter(z => ZONES[z].side === id), at = z => `${id}${z}`, inside = new Set(bookRoutes(id)); MAPS[id] = { name: SIDES[id].name, x0: -240, w: 420 * zs.length + 200, h: 900, plain: true };
+    zs.forEach((z, i) => { const steps = ORDER.filter(s => s !== 'lean' && A[s].zone === z && !A[s].pro && !inside.has(s) && !PLACE_OF[s]); PLACES[at(z)] = { map: id, z, x: 240 + i * 420, y: i % 2 ? 330 : 580, ic: '📖', name: names[i] || ZONES[z].name, blurb: ZONES[z].blurb, steps, when: () => true }; for (const s of steps) { PLACE_OF[s] = at(z); if (A[s].travel) TRAVEL_TO[s] = at(A[s].to); } if (i) LINKS.push([at(zs[i - 1]), at(z)]); });
+    BOOK_MAPS[id] = { start: at(bookStart(id)), maps: [id] };
+  };
+  Object.assign(RATE, { village: .115, indigo: .115, rumors: .067, bog: .125, flames: .067, castle: .13, pit: .085, silverForest: .067, lake: .067, derek: .08, pavilion: .08, genevieve: .067 });
+  standIn('florin', []); standIn('floor', []);
+}
 let lastT = 0, sinceSave = 0;
 function frame() {
   const now = performance.now(), dt = Math.min(1000, now - lastT); lastT = now;
@@ -13145,16 +13260,17 @@ function busyAt(p) { const t = performance.now(), pl = planning ? planning.here 
 const areaBusy = m => Object.keys(PLACES).some(p => PLACES[p].map === m && S.seen[p] && busyAt(p));
 function openFold(on, focus) { if (foldOpen === on) return; foldOpen = on; drawTabs(); if (focus) $('maps').querySelector('[data-fold]').focus(); }
 function drawTabs(again) {
-  const box = $('maps'); if (isNight()) { foldOpen = false; if (box.dataset.key) { box.innerHTML = ''; box.dataset.key = ''; } return; }
-  const know = AREAS.filter(a => !a[2] || S.seen[a[2]]), act = Math.max(...know.map(a => a[1])), old = know.filter(a => a[1] < act), her = whereNow().map; if (!old.length) foldOpen = false;
-  const T = (m, act) => ({ m, act, name: m === 'home' ? 'Inside the burrow' : MAPS[m].name, her: her === m, busy: old.length && m !== 'home' ? areaBusy(m) : null }), tabs = [...know.filter(a => a[1] === act), ['home']].map(a => T(...a)), past = old.map(a => T(...a));
-  const key = JSON.stringify([tabs, past, viewMap, foldOpen]); if (!again && box.dataset.key === key) return; box.dataset.key = key;
+  const box = $('maps'), book = MW.inBook(); if (isNight()) { foldOpen = false; if (box.dataset.key) { box.innerHTML = ''; box.dataset.key = ''; } return; }
+  const know = book ? book.maps.filter(m => MW.mapSeen(m)).map(m => [m, 0]) : AREAS.filter(a => !a[2] || S.seen[a[2]]), act = Math.max(...know.map(a => a[1])), old = know.filter(a => a[1] < act), her = whereNow().map; if (!old.length) foldOpen = false;
+  const T = (m, act) => ({ m, act, name: m === 'home' ? 'Inside the burrow' : MAPS[m].name, her: her === m, busy: (old.length || book && know.length > 1) && m !== 'home' ? areaBusy(m) : null }), tabs = [...know.filter(a => a[1] === act), ...(book ? [] : [['home']])].map(a => T(...a)), past = old.map(a => T(...a));
+  const key = JSON.stringify([tabs, past, viewMap, foldOpen, book && book.id]); if (!again && box.dataset.key === key) return; box.dataset.key = key;
   const had = box.contains(document.activeElement) && document.activeElement.dataset, marks = q => `${q.her ? '<i aria-hidden="true">🐰</i>' : ''}${q.busy ? '<u aria-hidden="true"></u>' : ''}`, says = q => [q.her && 'You are here', q.busy === null ? '' : q.busy ? 'Something to do' : 'Nothing more to do right now'].filter(Boolean).join('. ');
   const tab = q => `<button data-m="${q.m}" aria-pressed="${q.m === viewMap}" data-tip="${says(q)}" aria-label="${esc(q.name + (says(q) ? '. ' + says(q) : ''))}">${esc(q.name)}${marks(q)}</button>`;
   let h = tabs.map(tab).join('');
   if (past.length) { const on = past.find(q => q.m === viewMap), all = { her: past.some(q => q.her), busy: past.some(q => q.busy) }, nm = 'Earlier acts' + (on ? ' · ' + on.name : '');
     h += `<div class="fold"><button data-fold aria-expanded="${foldOpen}" aria-controls="foldBox" aria-pressed="${!!on}" data-tip="${foldOpen ? '' : says(all)}" aria-label="${esc(nm)}. ${says(all)}">${esc(nm)}${marks(all)}<b aria-hidden="true"></b></button><div id="foldBox" ${foldOpen ? '' : 'hidden'}>${[...new Set(past.map(q => q.act))].map(n => `<div role="group" aria-label="Act ${ACT_NO[n]}"><span>Act ${ACT_NO[n]}</span><p>${past.filter(q => q.act === n).map(tab).join('')}</p></div>`).join('')}</div></div>`; }
-  box.innerHTML = h;
+  if (book) h += '<button data-shut data-tip="Close the book\nYour own day is right where you left it.">📖 Close the book</button>';
+  box.innerHTML = h; if (book) box.querySelector('[data-shut]').onclick = () => { closeStory(); };
   box.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => { const m = b.dataset.m, at = MW.pos().map === m; foldOpen = false; sel = null; look(m, at ? MW.L.map && MW.L.map.at : null); drawTabs(); cam.free = !at && m !== 'home'; }; });
   const f = box.querySelector('[data-fold]'); if (f) f.onclick = () => openFold(!foldOpen);
   if (had) { const b = had.m && box.querySelector(`[data-m="${had.m}"]`), to = b && b.offsetParent ? b : f; if (to) to.focus({ preventScroll: true }); }
@@ -13177,8 +13293,9 @@ function drawHer(c, x, y, face, hop, night) {
   c.restore();
 }
 let bloom = 0; const bloomNow = () => (MW.L.did && MW.L.did.oneTicket ? 2 : MW.S.flags.far_oneTicket ? 1 : 0);
+function paintPlain(id) { const M = MAPS[id], cv = document.createElement('canvas'); cv.width = (M.w - M.x0) * PX; cv.height = M.h * PX; const c = cv.getContext('2d'); c.fillStyle = '#d9cba6'; c.fillRect(0, 0, cv.width, cv.height); return cv; }
 function scene(id) {
-  const M = MAPS[id], art = painted[id] || (painted[id] = id === 'petal' ? paintPetal(bloom === 2 ? 1 : 0, 0, bloom === 1) : painter(id)), cv = scenes[id] || (scenes[id] = document.createElement('canvas')); if (cv.width !== art.width) { cv.width = art.width; cv.height = art.height; } const c = cv.getContext('2d', { alpha: false });
+  const M = MAPS[id], art = painted[id] || (painted[id] = MAPS[id].plain ? paintPlain(id) : id === 'petal' ? paintPetal(bloom === 2 ? 1 : 0, 0, bloom === 1) : painter(id)), cv = scenes[id] || (scenes[id] = document.createElement('canvas')); if (cv.width !== art.width) { cv.width = art.width; cv.height = art.height; } const c = cv.getContext('2d', { alpha: false });
   const up = liftOf(id); if (up < 1) paintMist(mist, id, p => { const g = growOf(p); return 1 - Math.pow(1 - g, 3); }, up); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(art, 0, 0); c.setTransform(PX, 0, 0, PX, -M.x0 * PX, 0); c.lineCap = 'round';
   for (const l of LINKS) { if (l[3] || !S.seen[l[0]] || !S.seen[l[1]] || PLACES[l[0]].map !== id) continue; const g = Math.min(growOf(l[0]), growOf(l[1]));
     c.strokeStyle = id === 'pixie' ? 'rgba(255,240,190,.75)' : 'rgba(255,250,230,.88)'; c.lineWidth = 4; c.setLineDash([.1, 11]); c.beginPath(); for (let t = .2; t <= .84 * g + .001; t += .04) { const [x, y] = along(l, t); t < .21 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); c.setLineDash([]);
@@ -13189,7 +13306,7 @@ const dayFrac = () => Math.min(1, Math.max(0, MW.L.time / MW.dayLen()));
 const glow = (r, col) => { const cv = document.createElement('canvas'); cv.width = cv.height = r * 2; const c = cv.getContext('2d'), g = c.createRadialGradient(r, r, 0, r, r, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,232,150,0)'); c.fillStyle = g; c.fillRect(0, 0, r * 2, r * 2); return cv; }, FLY = glow(18, 'rgba(255,232,150,1)');
 let planks = 0, railWas = false;
 const lift = {}, liftOf = id => (lift[id] == null ? (id === 'petal' || MW.fogGone(id) ? 1 : 0) : lift[id]);
-function fogCheck() { for (const id of ['hollow', 'pixie', 'city', 'petal']) if (!isNight() && MW.liftFog(id)) { lift[id] = calm ? 1 : 0; dirtyMist = true; } }
+function fogCheck() { for (const id of ['hollow', 'pixie', 'city', 'petal', ...((MW.inBook() || {}).maps || [])]) if (!isNight() && MW.liftFog(id)) { lift[id] = calm ? 1 : 0; dirtyMist = true; } }
 let loreW = 0;
 function roomForLore(dt) { const to = !$('lore').hidden && cardMode === 'dock' && W > 1000 ? 354 : 0; loreW = calm || Math.abs(to - loreW) < 1 ? to : loreW + (to - loreW) * Math.min(1, dt * 9); }
 function showPlace() { const p = sel && spotsNow()[sel]; cam.slide = 0; if (!cam.free || !p || viewMap === 'home' || cardMode !== 'dock' || W <= 1000) return; const x = toS(p.x, p.y)[0]; if (x < 790) cam.slide = (x - 790) / cam.z; }
@@ -13446,7 +13563,7 @@ function actListen(c, on) {
 }
 let popped = null;
 let shut = new Set();
-let cardSig = '', page = null, lines = [], amt = 1, lastBeat = null, nightWas = null, mapWas = '', skip = 0;
+let bookWas = null, cardSig = '', page = null, lines = [], amt = 1, lastBeat = null, nightWas = null, mapWas = '', skip = 0;
 const redrawCard = () => { cardSig = ''; };
 const tell = (t, k = '') => { lines.push([t, k]); lines = lines.slice(-12); drawLog(); };
 let toastT = 0; const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 3600); };
@@ -13462,7 +13579,7 @@ function load() {
 }
 function showOriginal() {
   const m = MW.modal(), d = $('beat'); if (!m || d.open || $('night').classList.contains('on') || starBusy()) return; hold = true;
-  $('beatT').textContent = m.title; $('beatB').innerHTML = songCards(m.html); songFirst(); $('beatGo').textContent = m.buttons[0] || 'Close'; d.showModal(); $('beatGo').focus({ preventScroll: true }); $('beatB').scrollTop = d.scrollTop = 0;
+  $('beatT').textContent = m.title; $('beatB').innerHTML = songCards(m.html); songFirst(); $('beatGo').textContent = m.buttons[0] || 'Close'; $('beatAlt').hidden = !m.buttons[1]; $('beatAlt').textContent = m.buttons[1] || ''; beatWas = 0; d.showModal(); $('beatGo').focus({ preventScroll: true }); $('beatB').scrollTop = d.scrollTop = 0;
 }
 $('beat').addEventListener('cancel', e => { if ((MW.modal() || {}).buttons?.join() !== 'Close') e.preventDefault(); });
 MW.openPhotos = () => MW.openPage('Your photos', photoWall(MW.photos()));
@@ -13473,16 +13590,23 @@ function inPop(e) {
   const f = $('beatB').querySelector('.sb-tabs .primary, #roadPick') || $('beatGo'); f.focus({ preventScroll: true }); if (f.closest('.sb-tabs')) f.scrollIntoView({ block: 'nearest', inline: 'nearest' }); save();
 }
 for (const t of ['click', 'change', 'toggle']) $('beatB').addEventListener(t, inPop, true);
-$('beat').addEventListener('close', () => { hold = false; MW.press(0); settle(); if (MW.modal()) showOriginal(); else save(); });
+let beatWas = 0;
+$('beatAlt').onclick = () => { beatWas = 1; };
+$('beat').addEventListener('close', () => { hold = false; const n = beatWas; beatWas = 0; MW.press(n); settle(); if (MW.modal()) showOriginal(); else save(); });
 function dawnCheck() {
-  const d = MW.dawn; if (!d) return; MW.dawn = null; sel = null; redrawCard(); amt = 1; look('hollow', 'burrow'); cam.free = false; mapWas = '';
+  const d = MW.dawn; if (!d) return; MW.dawn = null; sel = null; redrawCard(); amt = 1; look(PLACES[MW.homeSpot()].map, MW.homeSpot()); cam.free = false; mapWas = '';
   if (d.reason === 'act') { save(); return; }
-  hold = true; $('night').textContent = d.reason === 'restart' ? 'You curl up early, and the day folds back.' : MW.healed() ? 'The Moon rises, almost.' : 'The Moon tries to rise.'; $('night').classList.add('on');
+  hold = true; $('night').textContent = MW.inBook() ? `The day in ${MW.inBook().name} ends, and starts again from its own dawn.` : d.reason === 'restart' ? 'You curl up early, and the day folds back.' : MW.healed() ? 'The Moon rises, almost.' : 'The Moon tries to rise.'; $('night').classList.add('on');
   setTimeout(() => { $('night').classList.remove('on'); hold = false; if (MW.modal()) showOriginal(); }, calm ? 500 : d.loop <= 2 ? 1900 : 1100); save();
 }
+const storyRows = () => { const l = MW.storybooks(); return l.map(b => `<button class="walk book" data-story="${b.id}" ${b.off ? `disabled data-tip="${esc(b.off)}"` : ''}><b>${esc(b.button)}</b>${b.day ? `<span>Day ${b.day}</span>` : ''}</button>`).join('') + (l.length && MW.booksNew() ? '<p>Your day waits while you read. The light in the window won\'t move.</p>' : ''); };
+function toStory(id) { while (planning) closePlan(); if (MW.toShelf(id)) storyWalk(); }
+function storyWalk() {
+  const id = MW.reading; if (!id) return; if (MW.atShelf()) { MW.openStory(id); settle(); if (MW.modal()) showOriginal(); } else { const m = MW.L.map; if (MW.inBook() || !m || (m.goal || (m.walk || {}).to) !== 'hshelf') MW.reading = null; } }
+function closeStory() { while (planning) closePlan(); if (MW.closeStory()) settle(); }
 function settle() {
-  const n = isNight(); if (n === nightWas) return; nightWas = n; sel = n ? null : 'burrow'; redrawCard(); document.body.classList.toggle('night', n); $('routes').hidden = true; openMenu(null); cam.free = false; mapWas = ''; lines = [];
-  if (n) { nylaAt.x = ROOMS.window.x - 122; nylaAt.y = 462; viewMap = 'home'; } else { for (const p in PLACES) MW.known(p); viewMap = 'hollow'; cam.x = PLACES.burrow.x + 200; cam.y = PLACES.burrow.y; cam.z = 1.15; }
+  const n = isNight(), bk = n ? null : (MW.inBook() || {}).id || null; if (n === nightWas && bk === bookWas) return; const turned = nightWas === n; nightWas = n; bookWas = bk; sel = n ? null : bk ? MW.L.map.at : turned ? 'hshelf' : 'burrow'; redrawCard(); document.body.classList.toggle('night', n); $('routes').hidden = true; openMenu(null); cam.free = false; mapWas = ''; lines = [];
+  if (n) { nylaAt.x = ROOMS.window.x - 122; nylaAt.y = 462; viewMap = 'home'; } else { for (const p in PLACES) MW.known(p); const at = bk ? PLACES[MW.L.map.at] : PLACES.burrow; viewMap = at.map; cam.x = at.x + 200; cam.y = at.y; cam.z = 1.15; if (turned && !bk) viewMap = 'home'; }
   dirtyMist = true; buildNodes(); drawDock(); drawSide(); drawLog.h = ''; drawLog(); save();
 }
 const cardHead = name => `<header><h2>${esc(name)}</h2><span><button class="btn quiet" data-dock data-tip="${cardMode === 'dock' ? 'Let this card float beside its place' : 'Keep this card in the corner'}">${cardMode === 'dock' ? 'Float' : 'Dock'}</button><button class="x" aria-label="Close">✕</button></span></header>`;
@@ -13544,7 +13668,7 @@ function cardExtra(kind) {
   if (kind === 'out') return '<button class="walk" data-look="hollow">Out to the meadow</button>';
   if (kind === 'wardrobe') return MW.wardrobe() && MW.wardrobe().done ? '<button class="walk" data-dress>Open the wardrobe</button>' : '';
   if (kind === 'bed') return MW.U('restart') ? '<button class="walk" data-bed>Go to bed early</button><p>The day folds back to dawn. What you explored and learned stays.</p>' + (MW.nightJar() ? `<p>🌇 ${esc(MW.nightJar().say)}</p>` : '') : '';
-  if (kind === 'shelf') return `<button class="walk" data-book="openLoreBook">Lore book</button><button class="walk" data-book="openKeepsakes">Keepsakes</button>${MW.stickers() ? '<button class="walk" data-book="openStickerBook">The Sticker Book</button>' : ''}<button class="walk" data-night>Revisit the night before</button>`;
+  if (kind === 'shelf') return storyRows() + `<button class="walk" data-book="openLoreBook">Lore book</button><button class="walk" data-book="openKeepsakes">Keepsakes</button>${MW.stickers() ? '<button class="walk" data-book="openStickerBook">The Sticker Book</button>' : ''}<button class="walk" data-night>Revisit the night before</button>`;
   if (kind === 'photo wall') { const l = MW.photos().flatMap(w => w[1]), n = l.filter(p => p.got).length; return l.length ? `<button class="walk" data-book="openPhotos">Look at the wall</button><p>${n ? `${n} photo${n > 1 ? 's' : ''} up so far.` : 'Nothing pinned up yet.'}${n < l.length ? ' You know a spot for another.' : ''}</p>` : '<p>No spots found yet. Explore, and watch the light.</p>'; }
   if (kind === 'windowsill' && MW.jarLine()) return `<p>🌇 ${esc(MW.jarLine())}</p>` + MW.corner(kind).replace(/<h3>.*?<\/h3>/, '');
   return MW.corner(kind).replace(/<h3>.*?<\/h3>/, '');
@@ -13562,7 +13686,7 @@ function drawCard() {
     const on = (q, fn) => c.querySelectorAll(q).forEach(b => { b.onclick = () => { fn(b.dataset); redrawCard(); drawDock(); }; }), ask = (id, n, u) => { if (planning) return planAsk(id, n, u); if (!MW.ask(id, n, u)) toast(MW.no); else { MW.readLoreSeen(id); } };
     on('[data-a]', d => ask(d.a, list.find(s => s.id === d.a).once ? 1 : night ? 1 : amt)); on('[data-u]', d => ask(d.u, 1, 'find')); on('[data-m]', d => ask(d.m, 1, 'moon')); on('[data-lvl]', d => ask(d.lvl, 1, d.to)); on('[data-all]', d => ask(d.all, 1, 'all'));
     actListen(c, on); on('[data-dare]', d => { MW.dare(d.dare); }); on('[data-weartoo]', d => { MW.wearTooSet(d.weartoo); save(); }); on('[data-along]', d => { MW.alongSet(d.along); save(); if (planning) replan(); }); if (c.querySelector('[data-along]') && !c.hidden) MW.sawBear(); on('[data-lore]', d => { if (page === d.lore) return closePage(); shut.delete(d.lore); turnTo(d.lore); drawCard(); save(); }); on('[data-n]', d => { amt = +d.n; }); on('[data-look]', d => { sel = null; if (!planning && MW.door(d.look)) cam.free = false; look(d.look, d.look === 'hollow' ? 'burrow' : null); }); on('[data-bed]', () => { MW.toBed(); }); on('[data-get]', d => { if (planning) planMoveAsk({ id: 'take', at: d.get }); else if (!MW.pickUp(d.get)) toast(MW.no); }); on('[data-put]', d => planMoveAsk({ id: 'put', at: sel, goods: { [d.put]: +d.n } })); on('[data-make]', () => { openMenu('basket'); }); on('[data-dress]', () => { openMenu('clothes'); }); on('[data-lean]', () => { MW.S.flags.stickTold = true; if (!MW.ask('lean')) toast(MW.no); });
-    on('[data-book]', d => { MW[d.book](); showOriginal(); }); on('[data-night]', revisit); if (keep) { const b = c.querySelector(keep); if (b) b.focus({ preventScroll: true }); }
+    on('[data-book]', d => { MW[d.book](); showOriginal(); }); on('[data-night]', revisit); on('[data-story]', d => { toStory(d.story); }); if (keep) { const b = c.querySelector(keep); if (b) b.focus({ preventScroll: true }); }
   }
   c.hidden = false; c.querySelectorAll('.act[data-a]').forEach(b => { const s = list.find(x => x.id === b.dataset.a), go = s && s.now && MW.doing() === s.id; b.classList.toggle('on', !!go); b.firstChild.style.transform = `scaleX(${go ? Math.min(1, s.prog) : 0})`; });
   drawPage(lore); placeCard(r);
@@ -13593,7 +13717,7 @@ function drawDock() {
   }
   const back = night ? null : MW.stick(), slot = (on, cls, k, html, more = '') => `<button class="btn ${cls}${on ? '' : ' off'}" data-k="${k}" ${on ? '' : 'tabindex="-1" aria-hidden="true"'} ${more}>${html}</button>`; if (back) MW.S.flags.stickSpot = true;
   const f = slot(q.length, '', 'stop', 'Stop') + (!night && MW.S.flags.stickSpot ? slot(back, `lean ${back && back.to && !MW.S.flags.stickTold ? 'point' : ''}`, 'lean', `🦯 ${back && back.to ? `Go back to ${esc(back.to)}` : 'Lean on the stick'}<small>${!back ? '&nbsp;' : back.to ? 'No daylight, once a day.' : back.why}</small>`, (back && !back.to ? 'aria-disabled="true" ' : '') + 'data-tip="The Willow Stick\nBack over the last thing you crossed. It takes no daylight, and works once a day."') : '')
-    + (!night && MW.U('restart') ? slot((MW.L.today || []).length, '', 'bed', `Go to bed early${MW.jarLine() ? '<small id="jarAmt">&nbsp;</small>' : ''}`) : '') + (night ? '' : `<button class="btn" data-k="routes" aria-expanded="${!$('routes').hidden}">Routes</button>`);
+    + (!night && MW.U('restart') ? slot((MW.L.today || []).length, '', 'bed', MW.inBook() ? 'Turn back to the first page' : `Go to bed early${MW.jarLine() ? '<small id="jarAmt">&nbsp;</small>' : ''}`, MW.inBook() ? 'data-tip="Turn back to the first page\nIt\'ll be this morning again, in here. Your own day is right where you left it."' : '') : '') + (night ? '' : `<button class="btn" data-k="routes" aria-expanded="${!$('routes').hidden}">Routes</button>`);
   if (f !== dockF) { const k = F.contains(document.activeElement) && document.activeElement.dataset.k; dockF = f; F.innerHTML = f; if (k) { const b = F.querySelector(`[data-k="${k}"]:not(.off)`); if (b) b.focus({ preventScroll: true }); } }
   drawJar(); drawNow();
 }
@@ -13658,7 +13782,7 @@ function drawTop() {
   const ph = night ? null : MW.phase(), bk = night ? null : MW.bank(), h = (ph ? `<span data-tip="${esc(ph[1] + '\n' + ph[2])}" tabindex="0" role="img" aria-label="${esc(ph[1] + '. ' + ph[2])}">${ph[0]}</span>` : '') + (bk ? `<span data-tip="Stored moonlight
 Faster speeds spend it, and it fills while you wait." tabindex="0" aria-label="Stored moonlight, ${bk.text}" role="img">🫙 ${bk.text}</span>` : ''); if ($('pills')._h !== h) { $('pills')._h = h; $('pills').innerHTML = h; $('pills').hidden = !h; }
   drawMusic();
-  document.querySelectorAll('[data-s]').forEach(x => { const v = +x.dataset.s; x.hidden = v > 1 && !bk; x.setAttribute('aria-pressed', String(paused ? v === 0 : v === (bk ? MW.speed() : 1))); });
+  document.querySelectorAll('[data-s]').forEach(x => { const v = +x.dataset.s; x.hidden = v > 1 && !bk; const slow = v > 1 && !!MW.inBook(); if (x.disabled !== slow) { x.disabled = slow; if (slow) { x.dataset.was = x.dataset.tip || ''; x.dataset.tip = 'A book goes at its own pace\nThe Moon keeps your moonlight for the days at home.'; } else if (x.dataset.was != null) { x.dataset.tip = x.dataset.was; if (!x.dataset.was) delete x.dataset.tip; delete x.dataset.was; } } x.setAttribute('aria-pressed', String(paused ? v === 0 : v === (bk ? MW.speed() : 1))); });
 }
 function musicOpen() { return !!$('musicCard'); }
 function musicWhere() { const m = whereNow().map; return MAPS[m] ? MAPS[m].name : 'Inside the burrow'; }
@@ -13737,7 +13861,7 @@ function frame(ms) {
   if (MW.found) { const id = MW.found, r = sel && spotsNow()[sel]; MW.found = null; if (r && r.steps.includes(id) && (!isNight() || !shut.has(id))) turnTo(id); }
   if (!hold) { watchNyla(dt); showGains(); } placePops();
   for (const t of MW.said.splice(0)) tell(esc(t), 'dim');
-  settle(); dawnCheck(); if (MW.modal() && !hold) showOriginal();
+  storyWalk(); settle(); dawnCheck(); if (MW.modal() && !hold) showOriginal();
   if (MW.stepped || sel !== keptSel) save();
   const m = isNight() ? 'home' : whereNow().map; if (m !== mapWas) { if (mapWas && !cam.free && !(viewMap === 'home' && m === 'hollow' && sel)) { look(m, MW.L.map.at); if (sel && PLACES[sel] && PLACES[sel].map !== m) sel = null; } mapWas = m; }
   drawSky(ms / 1000); drawMap(ms / 1000, Math.min(.1, dt)); drawNow();
